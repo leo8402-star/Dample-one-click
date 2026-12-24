@@ -1006,7 +1006,7 @@ function blankState(){
  state.classes=[{id:"c1",grade:"",classNo:"",teacher:"",label:"새 학급",slots:clone(state.band.slots)}];
  return state;
 }
-const STORE_KEY="dample-oneclick-v16", V15_KEY="dample-oneclick-v15", V14_KEY="dample-oneclick-v14", V13_KEY="dample-oneclick-v13", V12_KEY="dample-oneclick-v12", V11_KEY="dample-oneclick-v11", V10_KEY="dample-oneclick-v10", V9_KEY="dample-oneclick-v9", V8_KEY="dample-oneclick-v8", V7_KEY="dample-oneclick-v7", V6_KEY="dample-oneclick-v6", V5_KEY="dample-oneclick-v5", V4_KEY="dample-oneclick-v4", V3_KEY="dample-oneclick-v3", OLD_KEY="schoolmaster-v1";
+const STORE_KEY="dample-oneclick-v17", V16_KEY="dample-oneclick-v16", V15_KEY="dample-oneclick-v15", V14_KEY="dample-oneclick-v14", V13_KEY="dample-oneclick-v13", V12_KEY="dample-oneclick-v12", V11_KEY="dample-oneclick-v11", V10_KEY="dample-oneclick-v10", V9_KEY="dample-oneclick-v9", V8_KEY="dample-oneclick-v8", V7_KEY="dample-oneclick-v7", V6_KEY="dample-oneclick-v6", V5_KEY="dample-oneclick-v5", V4_KEY="dample-oneclick-v4", V3_KEY="dample-oneclick-v3", OLD_KEY="schoolmaster-v1";
 function isUntouchedV2Sample(v){
  try{
   return v&&v.info&&v.info.school==="○○초등학교"&&v.info.grade===4&&v.info.classNo===2
@@ -1027,6 +1027,11 @@ let S;
 try{
  const raw=localStorage.getItem(STORE_KEY);
  if(raw){S=JSON.parse(raw);if(!S||!S.subjects)throw 0;}
+ else if(localStorage.getItem(V16_KEY)){
+  const v16=JSON.parse(localStorage.getItem(V16_KEY));
+  if(v16&&v16.subjects&&!v16.sample){S=v16;}
+  else S=sampleState();
+ }
  else if(localStorage.getItem(V15_KEY)){
   const v15=JSON.parse(localStorage.getItem(V15_KEY));
   if(v15&&v15.subjects&&!v15.sample){S=v15;}
@@ -3518,12 +3523,12 @@ ensureGrid();syncAllProgress();render();
 
 <script>
 (function(){
- const HASH="fe0663e3785250fb63f208f29b06e08f447548cb0ac466bb3ccb2ea008256fcb";
+ const HASH="fe7b749ca1350d19d1b7ab77be16f96f98b677eb4e9b066623b6fac9a7d93a47";
  const pw=document.getElementById("lockPw"),btn=document.getElementById("lockBtn"),msg=document.getElementById("lockMsg");
  async function sha(s){if(crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}return null;}
  function djb(s){let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h;}
  async function tryUnlock(){
-  if((await sha(pw.value))===HASH||djb(pw.value)===1875776645){document.getElementById("lockScreen").remove();document.body.classList.remove("locked");}
+  if((await sha(pw.value))===HASH||djb(pw.value)===1864200574){document.getElementById("lockScreen").remove();document.body.classList.remove("locked");}
   else{msg.textContent="비밀번호가 맞지 않아요.";pw.value="";pw.focus();}
  }
  btn.onclick=tryUnlock;
