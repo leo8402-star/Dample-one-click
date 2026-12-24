@@ -212,6 +212,7 @@ body.locked header,body.locked #steps,body.locked main{visibility:hidden}
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">내부 수리 중</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -1006,7 +1007,7 @@ function blankState(){
  state.classes=[{id:"c1",grade:"",classNo:"",teacher:"",label:"새 학급",slots:clone(state.band.slots)}];
  return state;
 }
-const STORE_KEY="dample-oneclick-v17", V16_KEY="dample-oneclick-v16", V15_KEY="dample-oneclick-v15", V14_KEY="dample-oneclick-v14", V13_KEY="dample-oneclick-v13", V12_KEY="dample-oneclick-v12", V11_KEY="dample-oneclick-v11", V10_KEY="dample-oneclick-v10", V9_KEY="dample-oneclick-v9", V8_KEY="dample-oneclick-v8", V7_KEY="dample-oneclick-v7", V6_KEY="dample-oneclick-v6", V5_KEY="dample-oneclick-v5", V4_KEY="dample-oneclick-v4", V3_KEY="dample-oneclick-v3", OLD_KEY="schoolmaster-v1";
+const STORE_KEY="dample-oneclick-v18", V17_KEY="dample-oneclick-v17", V16_KEY="dample-oneclick-v16", V15_KEY="dample-oneclick-v15", V14_KEY="dample-oneclick-v14", V13_KEY="dample-oneclick-v13", V12_KEY="dample-oneclick-v12", V11_KEY="dample-oneclick-v11", V10_KEY="dample-oneclick-v10", V9_KEY="dample-oneclick-v9", V8_KEY="dample-oneclick-v8", V7_KEY="dample-oneclick-v7", V6_KEY="dample-oneclick-v6", V5_KEY="dample-oneclick-v5", V4_KEY="dample-oneclick-v4", V3_KEY="dample-oneclick-v3", OLD_KEY="schoolmaster-v1";
 function isUntouchedV2Sample(v){
  try{
   return v&&v.info&&v.info.school==="○○초등학교"&&v.info.grade===4&&v.info.classNo===2
@@ -1027,6 +1028,11 @@ let S;
 try{
  const raw=localStorage.getItem(STORE_KEY);
  if(raw){S=JSON.parse(raw);if(!S||!S.subjects)throw 0;}
+ else if(localStorage.getItem(V17_KEY)){
+  const v17=JSON.parse(localStorage.getItem(V17_KEY));
+  if(v17&&v17.subjects&&!v17.sample){S=v17;}
+  else S=sampleState();
+ }
  else if(localStorage.getItem(V16_KEY)){
   const v16=JSON.parse(localStorage.getItem(V16_KEY));
   if(v16&&v16.subjects&&!v16.sample){S=v16;}
@@ -3523,12 +3529,12 @@ ensureGrid();syncAllProgress();render();
 
 <script>
 (function(){
- const HASH="fe7b749ca1350d19d1b7ab77be16f96f98b677eb4e9b066623b6fac9a7d93a47";
+ const HASH="8cf1f829b1f5b4574f09dd61379530331ad294fff889e2e2bab5dd97648f59a5";
  const pw=document.getElementById("lockPw"),btn=document.getElementById("lockBtn"),msg=document.getElementById("lockMsg");
  async function sha(s){if(crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}return null;}
  function djb(s){let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h;}
  async function tryUnlock(){
-  if((await sha(pw.value))===HASH||djb(pw.value)===1864200574){document.getElementById("lockScreen").remove();document.body.classList.remove("locked");}
+  if((await sha(pw.value))===HASH||djb(pw.value)===1389076767){document.getElementById("lockScreen").remove();document.body.classList.remove("locked");}
   else{msg.textContent="비밀번호가 맞지 않아요.";pw.value="";pw.focus();}
  }
  btn.onclick=tryUnlock;
