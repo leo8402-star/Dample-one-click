@@ -687,7 +687,7 @@ body.locked header,body.locked #steps,body.locked main{visibility:hidden}
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v27</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v28</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -970,21 +970,32 @@ const SAFETY_7_DOMAINS=[
 
 /* ---------- 범교과 학습주제 10대 영역 + 현장 법정의무교육 ---------- */
 const CROSS_CURRICULAR_PRESETS=[
- {name:"안전·건강교육",cat:"10대 범교과",req:12,kw:"안전,건강,보건,감염병,생존수영,식품,영양"},
- {name:"인성교육",cat:"10대 범교과",req:8,kw:"인성,정직,책임,배려,감사,마음,존중,예절"},
- {name:"진로교육",cat:"10대 범교과",req:6,kw:"진로,직업,꿈,적성,미래"},
- {name:"민주시민교육",cat:"10대 범교과",req:6,kw:"민주,자치,선거,토의,공공,참여,규칙"},
- {name:"인권교육",cat:"10대 범교과",req:4,kw:"인권,존중,차별,장애인식,장애이해"},
- {name:"다문화교육",cat:"10대 범교과",req:4,kw:"다문화,다양한 문화,세계,이해"},
- {name:"통일교육",cat:"10대 범교과",req:4,kw:"통일,평화,남북,한반도"},
- {name:"독도교육",cat:"10대 범교과",req:4,kw:"독도,우리 땅,영토,문화유산"},
- {name:"경제·금융교육",cat:"10대 범교과",req:4,kw:"경제,금융,소비,용돈,저축,시장"},
- {name:"환경·지속가능발전교육",cat:"10대 범교과",req:6,kw:"환경,생태,기후,재활용,지속가능,에너지"},
- {name:"학교폭력예방교육",cat:"법정의무",req:6,kw:"학교폭력,어울림,친구 사랑,갈등"},
- {name:"양성평등·성교육",cat:"법정의무",req:4,kw:"양성평등,성평등,성폭력,성교육"},
- {name:"생명존중·자살예방교육",cat:"법정의무",req:4,kw:"생명,존중,자살예방,마음,사회정서"},
- {name:"아동학대·가정폭력예방",cat:"법정의무",req:4,kw:"아동학대,가정폭력,가족,보호"},
- {name:"디지털역량·SW·AI윤리",cat:"필수권장",req:6,kw:"디지털,소프트웨어,AI,인공지능,데이터,정보통신윤리,매체"}
+ {name:"7대안전",cat:"안전",req:51,kw:"안전,교통,화재,재난,응급,폭력예방"},
+ {name:"양성평등교육",cat:"법정의무",req:15,kw:"양성평등,성평등,성교육,성폭력"},
+ {name:"보건교육",cat:"법정의무",req:17,kw:"보건,건강,위생,질병,구강"},
+ {name:"건강한식생활및영양교육",cat:"법정의무",req:2,kw:"식생활,영양,식품,급식"},
+ {name:"생명존중및자살예방교육",cat:"법정의무",req:6,kw:"생명존중,자살예방,마음,사회정서"},
+ {name:"학교폭력예방교육",cat:"법정의무",req:11,kw:"학교폭력,어울림,친구,갈등,사이버폭력"},
+ {name:"인성교육",cat:"범교과",req:15,kw:"인성,정직,책임,배려,감사,존중,예절"},
+ {name:"교육활동침해행위예방교육",cat:"법정의무",req:1,kw:"교육활동침해,교권"},
+ {name:"디지털시민교육",cat:"범교과",req:1,kw:"디지털시민,매체,미디어"},
+ {name:"진로교육",cat:"범교과",req:10,kw:"진로,직업,꿈,적성,미래"},
+ {name:"민주시민교육",cat:"범교과",req:10,kw:"민주,자치,선거,토의,공공,참여"},
+ {name:"장애인식개선교육",cat:"법정의무",req:4,kw:"장애인식,장애이해,인권,차별"},
+ {name:"다문화이해교육",cat:"범교과",req:2,kw:"다문화,다양한 문화,세계"},
+ {name:"통일교육",cat:"범교과",req:5,kw:"통일,평화,남북,한반도"},
+ {name:"독도교육",cat:"범교과",req:5,kw:"독도,영토,문화유산"},
+ {name:"경제·금융교육",cat:"범교과",req:10,kw:"경제,금융,소비,용돈,저축,시장"},
+ {name:"환경·지속가능발전교육",cat:"범교과",req:5,kw:"환경,생태,기후,재활용,지속가능,에너지"},
+ {name:"감염병예방교육",cat:"법정의무",req:8,kw:"감염병,예방,위생,마스크"},
+ {name:"마약류·흡연·음주등약물오남용예방교육",cat:"법정의무",req:4,kw:"마약,흡연,음주,약물,중독"},
+ {name:"가정폭력예방교육",cat:"법정의무",req:1,kw:"가정폭력,가족,보호"},
+ {name:"아동학대예방교육",cat:"법정의무",req:4,kw:"아동학대,보호,신고"},
+ {name:"생존수영실기교육",cat:"안전",req:10,kw:"생존수영,물놀이,수영"},
+ {name:"소프트웨어교육",cat:"범교과",req:17,kw:"소프트웨어,코딩,프로그래밍,알고리즘"},
+ {name:"SW·AI디지털시민윤리교육",cat:"범교과",req:10,kw:"AI,인공지능,디지털윤리,정보통신윤리,데이터"},
+ {name:"사제동행행복시간",cat:"학교특색",req:12,kw:"사제동행,행복,상담"},
+ {name:"도박예방교육",cat:"법정의무",req:2,kw:"도박,예방"}
 ];
 
 /* ---------- 창의적 체험활동 3대 영역 (2022 개정) ---------- */
@@ -1344,7 +1355,7 @@ function createGradeObj(grade,isSample,schoolEvents,dayAdjustments,sem1Range,sem
  const safetyTargets={};
  SAFETY_7_DOMAINS.forEach(d=>safetyTargets[d.id]=d.req);
 
- const topics=CROSS_CURRICULAR_PRESETS.slice(0,12).map(t=>({name:t.name,cat:t.cat,req:t.req,kw:t.kw}));
+ const topics=CROSS_CURRICULAR_PRESETS.map(t=>({name:t.name,cat:t.cat,req:t.req,kw:t.kw}));
 
  // 학년군 이전 학년 시수 (짝수 학년은 직전 홀수 학년 기준값 기본 탑재)
  const prevYearPlans={};
@@ -1545,7 +1556,7 @@ function sampleState(){
  }
 
  return {
-  version:26,
+  version:28,
   sample:true,
   school:{
    name:"대구경운초등학교",
@@ -1596,7 +1607,7 @@ function blankState(){
   });
  });
  return {
-  version:26,sample:false,
+  version:28,sample:false,
   school:{name:"",year:2027,coverSlogan:"",officeName:"시·도 및 지역교육청 교육의 방향",officeTasks:"",vision:"",learner:"",schoolFeatures:"",schoolFocus:"",pillars:["","","",""],sem1Start,sem1End,sem2Start,sem2End,events:[],dayAdjustments:[]},
   manual:{},grades,classes,teachers:[],rooms:[],
   ui:{grade:"4",classId:"c-4-1",semester:1},
@@ -1814,19 +1825,19 @@ function openIDB(){
   req.onerror=()=>reject(req.error);
  });
 }
-async function idbSet(val){
+async function idbSet(val,key){
  try{
   const db=await openIDB();
   const tx=db.transaction(IDB_STORE,"readwrite");
-  tx.objectStore(IDB_STORE).put(val,STORE_KEY);
+  tx.objectStore(IDB_STORE).put(val,key||STORE_KEY);
  }catch(e){}
 }
-async function idbGet(){
+async function idbGet(key){
  try{
   const db=await openIDB();
   return await new Promise((resolve,reject)=>{
    const tx=db.transaction(IDB_STORE,"readonly");
-   const req=tx.objectStore(IDB_STORE).get(STORE_KEY);
+   const req=tx.objectStore(IDB_STORE).get(key||STORE_KEY);
    req.onsuccess=()=>resolve(req.result||null);
    req.onerror=()=>reject(req.error);
   });
@@ -1836,11 +1847,12 @@ function save(){
  invalidateCache();
  idbSet(S);
  try{localStorage.setItem(STORE_KEY,JSON.stringify(S));}catch(e){}
+ try{if(typeof tmAutoDaily==="function"&&!tmGuard)tmAutoDaily();}catch(e){}
 }
 async function hydrateState(){
  const fromIdb=await idbGet();
  if(fromIdb&&fromIdb.grades&&fromIdb.classes){
-  if(fromIdb.sample&&(fromIdb.version||0)<26){S=sampleState();save();return;}
+  if(fromIdb.sample&&(fromIdb.version||0)<28){S=sampleState();save();return;}
   S=fromIdb;return;
  }
  try{
@@ -1848,7 +1860,7 @@ async function hydrateState(){
   if(raw){
    const parsed=JSON.parse(raw);
    if(parsed&&parsed.grades&&parsed.classes){
-    if(parsed.sample&&(parsed.version||0)<26){S=sampleState();save();return;}
+    if(parsed.sample&&(parsed.version||0)<28){S=sampleState();save();return;}
     S=parsed;return;
    }
   }
@@ -2154,6 +2166,8 @@ function evaluateGrade(grade){
   blankProg=(cs.progress||[]).filter(p=>!p.excess&&!String(p.title||"").trim()).length;
  }
  missingPub=gd.subjects.filter(s=>!s.publisher).length;
+ const cap1=repCls?getAnnualData(repCls,1).cap:0, cap2=repCls?getAnnualData(repCls,2).cap:0;
+ const annualCapOk=!!repCls&&cap1>=plan1Sum&&cap2>=plan2Sum;
  const allConf=allSchoolConflicts(sem);
  const gradeConf=allConf.filter(m=>m.includes(`${gStr}학년`));
  const ttOk=emptyCells===0&&gradeConf.length===0;
@@ -2191,6 +2205,9 @@ function evaluateGrade(grade){
    state:topicsOk?"ok":topicLack.length<=2?"warn":"err",
    msg:topicsOk?`${topics.length}개 주제 모두 충족`
     :`부족 ${topicLack.length}건: ${topicLack.slice(0,3).map(t=>`${t.name}(-${t.lack})`).join(", ")}`},
+  {id:"annualcap",tab:4,name:"연간 확보시수-계획시수 증감 (1·2학기)",
+   state:annualCapOk?"ok":"warn",
+   msg:`1학기 확보 ${cap1}·계획 ${plan1Sum}(${cap1-plan1Sum>=0?"+":""}${cap1-plan1Sum}) · 2학기 확보 ${cap2}·계획 ${plan2Sum}(${cap2-plan2Sum>=0?"+":""}${cap2-plan2Sum})${annualCapOk?"":" · 5단계 자동맞추기로 조정"}`},
   {id:"doc",tab:6,name:"진도표·출판사·학년경영·평가계획",
    state:docOk?"ok":blankProg===0?"warn":"err",
    msg:docOk?`출판사·진도·목표 완비 · 평가 전 ${evalCov.domTotal}개 영역 학기별 1건 이상(총 ${evalCov.total}건)`
@@ -8366,7 +8383,7 @@ function renderOperationTab(){
      </select>
      <span class="small">출판사: <b>${esc(subjObj?subjObj.publisher||"미선택":"")}</b></span>
     </div>
-    ${exportBarHtml("progress")}
+    <span class="inline-row" style="gap:6px"><button type="button" class="btn sm sub" id="progAutoSeqBtn" title="현재 순서대로 차시 번호를 1부터 다시 매깁니다">차시자동정렬</button>${exportBarHtml("progress")}</span>
    </div>
    <div class="tbl-wrap" style="max-height:460px;overflow:auto"><table>
     <thead><tr><th style="width:62px">차시</th><th style="width:105px">수업일</th><th style="width:90px">단원</th><th>학습 내용</th><th style="width:260px">안전(7대) · 범교과 태그</th></tr></thead>
@@ -8374,7 +8391,7 @@ function renderOperationTab(){
      ${rows.map(p=>{
       const sDom=SAFETY_7_DOMAINS.find(d=>d.id===p.safetyId);
       return `<tr class="${p.excess?"excess":""}">
-       <td>${p.seq}${p.excess?"(초과)":""}</td>
+       <td>${p.seq}${p.excess?"(초과)":""}<div style="white-space:nowrap"><button type="button" class="btn sm sub" style="padding:0 5px;min-height:22px" data-prog-move="${p.id}:-1" title="한칸 위로 (내용·태그 함께 이동)">▲</button><button type="button" class="btn sm sub" style="padding:0 5px;min-height:22px" data-prog-move="${p.id}:1" title="한칸 아래로 (내용·태그 함께 이동)">▼</button></div></td>
        <td>${p.excess?"-":lessonDateStr(cls,sem,p.subject,p.seq)}</td>
        <td><input data-prog-unit="${p.id}" value="${esc(p.unit||"")}"></td>
        <td class="left"><input data-prog-title="${p.id}" value="${esc(p.title||"")}" style="text-align:left"></td>
@@ -8472,7 +8489,9 @@ function renderOperationTab(){
     <div class="flex-between">
      <div class="inline-row">
       <button type="button" class="btn" id="autoAssignTopicsBtn">범교과 부족 시수 자동 배정</button>
-      <button type="button" class="btn sub" id="loadAllPresetsBtn">표준 15종 주제 탑재</button>
+      <button type="button" class="btn sub" id="loadAllPresetsBtn">기준 26종 주제 탑재</button>
+      <button type="button" class="btn navy" id="applyTopicReqBtn" title="사진으로 확인한 실제 기준시수로 요구시수만 갱신하고 없는 주제를 추가합니다 (편성 태그 보존)">기준값 적용</button>
+      <span class="small">총 기준 <b>${topics.reduce((a,t)=>a+(+t.req||0),0)}</b> · 총 편성 <b>${topics.reduce((a,t)=>a+t.actual,0)}</b> · 부족 <b>${topics.reduce((a,t)=>a+t.lack,0)}</b></span>
      </div>
      ${exportBarHtml("topics")}
     </div>
@@ -8985,8 +9004,188 @@ function renderExportTab(){
 }
 
 /* ---------- 모달 (주간학습안내 편집 / 문서 미리보기 / 개별 차시 태그 편집 / 오류 자동 개선 확인 / API 설정) ---------- */
+/* ---------- v28: 오늘의 수업 · NEIS 누가기록 · 타임머신 ---------- */
+function todayLocalStr(){const d=new Date();return fmtDateStr(d.getFullYear(),d.getMonth()+1,d.getDate());}
+function semOfDate(iso){
+ if(iso>=S.school.sem1Start&&iso<=S.school.sem1End)return 1;
+ if(iso>=S.school.sem2Start&&iso<=S.school.sem2End)return 2;
+ return iso<S.school.sem2Start?1:2;
+}
+function dailyRecordKey(clsId,iso,period){return clsId+"|"+iso+"|"+period;}
+function getDailyRecord(clsId,iso,period){return (S.dailyRecords||{})[dailyRecordKey(clsId,iso,period)]||"";}
+function setDailyRecord(clsId,iso,period,val){
+ if(!S.dailyRecords)S.dailyRecords={};
+ const k=dailyRecordKey(clsId,iso,period);
+ if(String(val||"").trim())S.dailyRecords[k]=val;else delete S.dailyRecords[k];
+}
+function lessonsOfDate(cls,iso){
+ const sem=semOfDate(iso), ann=getAnnualData(cls,sem);
+ const day=ann.lessons.find(l=>l.date===iso);
+ const evts=(S.school.events||[]).filter(e=>e.date===iso).map(e=>e.name);
+ if(!day)return {sem,rows:[],event:evts.join(", "),noClass:true};
+ const counts={};
+ ann.lessons.forEach(l=>{
+  if(l.date>iso)return;
+  l.cells.forEach((v,p)=>{
+   if(!v)return;
+   counts[v]=(counts[v]||0)+1;
+   if(l.date===iso)l._seq=l._seq||{},l._seq[p]=counts[v];
+  });
+ });
+ const cs=curClassSem(cls,sem);
+ const rows=day.cells.map((subj,p)=>{
+  const seq=day._seq?day._seq[p]||0:0;
+  const pr=(cs.progress||[]).find(x=>x.subject===subj&&x.seq===seq);
+  const asg=(cs.assignments||{})[day.day+"-"+p];
+  return {period:p+1,subj,seq,unit:pr?pr.unit||"":"",title:pr?pr.title||"":"",
+   tags:pr?(pr.tags||[]).join(", "):"",safety:pr&&pr.safetyId?(SAFETY_7_DOMAINS.find(d=>d.id===pr.safetyId)||{}).name||"":"",
+   spec:assignmentLabel(asg),record:getDailyRecord(cls.id,iso,p+1)};
+ }).filter(r=>r.subj);
+ return {sem,rows,event:day.event||evts.join(", "),adjustment:day.adjustment||"",noClass:false};
+}
+function csvCell(v){
+ let t=String(v??"");
+ if(/^[=+\-@\t\r]/.test(t))t="'"+t;
+ return '"'+t.replace(/"/g,'""')+'"';
+}
+function downloadTextFile(name,text,mime){
+ const blob=new Blob(["\ufeff"+text],{type:(mime||"text/csv")+";charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function exportNeisRecords(scope){
+ const cls=curClass(), iso=modalState&&modalState.date?modalState.date:todayLocalStr();
+ const sem=semOfDate(iso);
+ const dates=scope==="day"?[iso]:getAnnualData(cls,sem).lessons.map(l=>l.date);
+ const lines=[["날짜","교시","교과","차시","단원","학습내용","범교과·안전","누가기록"].map(csvCell).join(",")];
+ let n=0;
+ dates.forEach(d=>{
+  lessonsOfDate(cls,d).rows.forEach(r=>{
+   if(scope!=="day"&&!String(r.record||"").trim())return;
+   lines.push([d,r.period,r.subj,r.seq,r.unit,r.title,[r.safety,r.tags].filter(Boolean).join(" / "),r.record].map(csvCell).join(","));n++;
+  });
+ });
+ if(!n){showToast("내보낼 누가기록이 없습니다. 먼저 교시별 누가기록을 입력하세요.","info");render();return;}
+ downloadTextFile(`NEIS_누가기록_${classLabel(cls)}_${scope==="day"?iso:sem+"학기"}.csv`,lines.join("\r\n"));
+ showToast(`✔ NEIS 누가기록 ${n}건을 CSV로 저장했습니다. NEIS 입력 화면에 옮겨 적는 참고용 파일입니다.`,"ok");render();
+}
+const TM_KEY="dample-oneclick-timemachine-v1";
+let tmGuard=false, tmCache=null;
+function tmLoad(){return tmCache||[];}
+async function tmRefresh(){
+ try{const v=await idbGet(TM_KEY);tmCache=Array.isArray(v)?v:[];}
+ catch(e){tmCache=tmCache||[];}
+ return tmCache;
+}
+function tmSave(list){
+ const arr=list.slice(-8);
+ tmCache=arr;
+ idbSet(arr,TM_KEY);
+ return arr;
+}
+function tmSnapshot(label,quiet){
+ if(tmGuard)return false;
+ try{
+  const snap={id:Date.now(),at:new Date().toISOString(),label:label||"수동 스냅샷",data:JSON.stringify(S)};
+  const list=tmLoad();
+  if(list.length&&list[list.length-1].data===snap.data){if(!quiet)showToast("직전 스냅샷과 내용이 같아 새로 저장하지 않았습니다.","info");return false;}
+  list.push(snap);
+  const saved=tmSave(list);
+  if(!saved.length){if(!quiet)showToast("⚠ 타임머신 저장 실패: 브라우저 저장 공간이 부족합니다. 전체 JSON 백업을 먼저 받아 두세요.","err");return false;}
+  if(!quiet)showToast(`✔ 타임머신 스냅샷을 저장했습니다. (보관 ${saved.length}개)`,"ok");
+  return true;
+ }catch(e){if(!quiet)showToast("⚠ 타임머신 저장 실패: "+e.message,"err");return false;}
+}
+function tmAutoDaily(){
+ try{
+  const today=todayLocalStr(), list=tmLoad();
+  if(list.some(x=>String(x.at||"").slice(0,10)===today&&String(x.label||"").startsWith("자동")))return;
+  tmSnapshot("자동 스냅샷 ("+today+")",true);
+ }catch(e){}
+}
+function tmRestore(id){
+ const list=tmLoad(), snap=list.find(x=>x.id===id);
+ if(!snap){showToast("⚠ 스냅샷을 찾지 못했습니다.","err");render();return;}
+ if(!confirm(`[${snap.label}] 시점으로 복원할까요? 현재 상태는 복원 전에 자동으로 보관됩니다.`))return;
+ tmSnapshot("복원 전 자동 보관",true);
+ try{
+  tmGuard=true;
+  S=JSON.parse(snap.data);
+  invalidateCache();save();
+  modalState={type:"timemachine"};
+  showToast(`✔ 타임머신 복원 완료: [${snap.label}]`,"ok");
+ }catch(e){showToast("⚠ 복원 실패: "+e.message,"err");}
+ finally{tmGuard=false;}
+ render();
+}
+function renderTodayModal(){
+ const cls=curClass(), iso=(modalState&&modalState.date)||todayLocalStr();
+ const info=lessonsOfDate(cls,iso);
+ const dow=DAYS[dowOf(iso)-1]||"";
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:980px">
+  <div class="modal-head">
+   <h3>📅 오늘의 수업 — ${classLabel(cls)} · ${info.sem}학기</h3>
+   <div class="exp-row">
+    <button type="button" class="btn sm sub" id="todayPrevBtn">◀ 전날</button>
+    <input type="date" id="todayDateInp" value="${iso}" style="width:160px;min-height:32px">
+    <button type="button" class="btn sm sub" id="todayNextBtn">다음날 ▶</button>
+    <button type="button" class="btn sm sub" id="todayNowBtn">오늘</button>
+    <button type="button" class="btn sm sub" id="closeModalBtn">닫기</button>
+   </div>
+  </div>
+  <div class="modal-body">
+   <p class="small" style="margin-top:0"><b>${iso}${dow?" ("+dow+")":""}</b>${info.event?` · 행사: <b>${esc(info.event)}</b>`:""}${info.adjustment?` · ${esc(info.adjustment)}`:""} · 연간시간표와 진도표에서 자동으로 가져옵니다. 누가기록은 입력 즉시 저장됩니다.</p>
+   ${info.noClass||!info.rows.length?`<div class="notice info">이 날짜에는 배정된 정규 수업이 없습니다. (주말·공휴일·방학·휴업일 또는 학기 범위 밖)</div>`
+   :`<div class="tbl-wrap"><table>
+     <thead><tr><th style="width:52px">교시</th><th style="width:92px">교과(차시)</th><th style="width:170px">단원</th><th>학습 내용</th><th style="width:300px">누가기록 (NEIS 입력용)</th></tr></thead>
+     <tbody>${info.rows.map(r=>`<tr>
+      <td><b>${r.period}</b></td>
+      <td><b>${esc(r.subj)}</b>${r.seq?` <span class="small">(${r.seq})</span>`:""}${r.spec?`<br><span class="small">${esc(r.spec)}</span>`:""}</td>
+      <td class="left">${esc(r.unit||"-")}</td>
+      <td class="left">${esc(r.title||"(진도 미입력)")}${r.safety||r.tags?`<br><span class="small">${esc([r.safety,r.tags].filter(Boolean).join(" · "))}</span>`:""}</td>
+      <td><input data-daily-record="${r.period}" value="${esc(r.record)}" placeholder="학생 활동·관찰 기록 입력" style="text-align:left"></td>
+     </tr>`).join("")}</tbody></table></div>`}
+   <div class="flex-between" style="margin-top:14px">
+    <span class="small">누가기록 CSV는 NEIS 입력 화면에 옮겨 적는 참고용입니다.</span>
+    <span class="exp-row">
+     <button type="button" class="btn sm navy" id="neisDayCsvBtn">이 날짜 누가기록 CSV</button>
+     <button type="button" class="btn sm good" id="neisSemCsvBtn">${info.sem}학기 누가기록 전체 CSV</button>
+    </span>
+   </div>
+  </div>
+ </div></div>`;
+}
+function renderTimemachineModal(){
+ const list=tmLoad().slice().reverse();
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:760px">
+  <div class="modal-head">
+   <h3>⏳ 타임머신 — 스냅샷 저장·복원</h3>
+   <div class="exp-row">
+    <button type="button" class="btn sm navy" id="tmSnapBtn">지금 스냅샷 저장</button>
+    <button type="button" class="btn sm sub" id="closeModalBtn">닫기</button>
+   </div>
+  </div>
+  <div class="modal-body">
+   <p class="small" style="margin-top:0">하루에 한 번 자동 스냅샷이 남고, 최대 8개까지 이 브라우저에 보관됩니다. 복원하면 현재 상태가 먼저 자동 보관됩니다. PC 교체·인수인계는 1단계 전체 JSON 백업을 쓰세요.</p>
+   ${list.length?`<div class="tbl-wrap"><table>
+    <thead><tr><th>저장 시각</th><th>이름</th><th style="width:90px">용량</th><th style="width:170px">작업</th></tr></thead>
+    <tbody>${list.map(x=>`<tr>
+     <td>${esc(String(x.at||"").slice(0,16).replace("T"," "))}</td>
+     <td class="left"><b>${esc(x.label||"스냅샷")}</b></td>
+     <td>${Math.round((x.data||"").length/1024)}KB</td>
+     <td><button type="button" class="btn sm navy" data-tm-restore="${x.id}">이 시점으로 복원</button>
+     <button type="button" class="btn sm sub" data-tm-del="${x.id}">삭제</button></td>
+    </tr>`).join("")}</tbody></table></div>`
+   :`<div class="notice info">아직 스냅샷이 없습니다. [지금 스냅샷 저장]을 눌러 첫 복원 지점을 만드세요.</div>`}
+  </div>
+ </div></div>`;
+}
+
 function renderModal(){
  if(!modalState)return "";
+ if(modalState.type==="today")return renderTodayModal();
+ if(modalState.type==="timemachine")return renderTimemachineModal();
  if(modalState.type==="weeklyGuide"){
   const cls=curClass(), sem=curSem();
   const wg=buildWeeklyGuideData(cls,sem,modalState.weekMon);
@@ -9368,6 +9567,8 @@ function render(){
   <span class="status-chip ${S.sample?"":"mine"}">${S.sample?`● ${S.school.year}학년도 샘플 체험 중`:S.mixedSample?`● 실제 자료+샘플 혼합 (${S.school.year}학년도) — 샘플 잔존 확인 필요`:`● 우리 학교 자료 (${S.school.year}학년도)`}</span>
   <button type="button" class="btn sm sub" id="btnGlobalUndo" ${globalHistory.length?"":"disabled"} title="${lastSnap?`Ctrl+Z · 직전 작업 취소: ${esc(lastSnap)}`:"되돌릴 기록 없음 (Ctrl+Z)"}">↩ 되돌리기${globalHistory.length?` (${globalHistory.length})`:""}</button>
   <button type="button" class="btn sm ${geminiKey()?"good":"sub"}" data-open-api>${geminiKey()?"✔ API 연결됨":"⚙ API 설정"}</button>
+  <button type="button" class="btn sm navy" id="btnToday">📅 오늘의 수업</button>
+  <button type="button" class="btn sm sub" id="btnTimemachine">⏳ 타임머신</button>
   <button type="button" class="btn sm sub" id="btnBlankStart">새 학교로 시작</button>
   <button type="button" class="btn sm sub" id="btnRestoreSample">2027 샘플 복원</button>`;
 
@@ -9425,6 +9626,31 @@ function bindAll(){
  // 헤더 & 컨텍스트 바
  const bUndo=$("#btnGlobalUndo");
  if(bUndo)bUndo.onclick=performGlobalUndo;
+ const bToday=$("#btnToday");
+ if(bToday)bToday.onclick=()=>{modalState={type:"today",date:todayLocalStr()};render();};
+ const bTm=$("#btnTimemachine");
+ if(bTm)bTm.onclick=async()=>{modalState={type:"timemachine"};await tmRefresh();render();};
+ if(modalState&&modalState.type==="today"){
+  const setDate=d=>{modalState.date=d;render();};
+  const di=$("#todayDateInp");if(di)di.onchange=()=>{if(validDateStr(di.value))setDate(di.value);};
+  const pv=$("#todayPrevBtn");if(pv)pv.onclick=()=>setDate(addDaysStr(modalState.date,-1));
+  const nx=$("#todayNextBtn");if(nx)nx.onclick=()=>setDate(addDaysStr(modalState.date,1));
+  const nw=$("#todayNowBtn");if(nw)nw.onclick=()=>setDate(todayLocalStr());
+  $$("[data-daily-record]").forEach(inp=>inp.onchange=()=>{
+   setDailyRecord(curClass().id,modalState.date,+inp.dataset.dailyRecord,inp.value);
+   S.sample=false;save();showToast("✔ 누가기록을 저장했습니다.","ok");
+  });
+  const nd=$("#neisDayCsvBtn");if(nd)nd.onclick=()=>exportNeisRecords("day");
+  const ns=$("#neisSemCsvBtn");if(ns)ns.onclick=()=>exportNeisRecords("sem");
+ }
+ if(modalState&&modalState.type==="timemachine"){
+  const sb=$("#tmSnapBtn");if(sb)sb.onclick=()=>{tmSnapshot("수동 스냅샷 ("+todayLocalStr()+")");render();};
+  $$("[data-tm-restore]").forEach(b=>b.onclick=()=>tmRestore(+b.dataset.tmRestore));
+  $$("[data-tm-del]").forEach(b=>b.onclick=()=>{
+   tmSave(tmLoad().filter(x=>x.id!==+b.dataset.tmDel));
+   showToast("스냅샷을 삭제했습니다.","ok");render();
+  });
+ }
  const bHideG=$("#hideGuideBtn");
  if(bHideG)bHideG.onclick=()=>{guideHidden=true;render();};
  $$("[data-open-api],#openApiModalBtn").forEach(b=>b.onclick=()=>{modalState={type:"api"};render();});
@@ -9971,7 +10197,20 @@ function bindAll(){
   CROSS_CURRICULAR_PRESETS.forEach(pr=>{
    if(!gd.topics.some(t=>t.name===pr.name))gd.topics.push(clone(pr));
   });
-  save();showToast("✔ 10대 범교과 및 법정의무교육 15종 표준 프리셋을 탑재했습니다.","ok");render();
+  save();showToast("✔ 범교과 기준 26종 프리셋을 탑재했습니다.","ok");render();
+ };
+ const applyReq=$("#applyTopicReqBtn");
+ if(applyReq)applyReq.onclick=()=>{
+  pushGlobalSnapshot("범교과 기준값 적용");
+  const gd=curGradeObj();
+  const alias={"안전·건강교육":"7대안전","인권교육":"장애인식개선교육","다문화교육":"다문화이해교육","학교폭력예방교육":"학교폭력예방교육","양성평등·성교육":"양성평등교육","생명존중·자살예방교육":"생명존중및자살예방교육","아동학대·가정폭력예방":"아동학대예방교육","디지털역량·SW·AI윤리":"SW·AI디지털시민윤리교육","환경·지속가능발전교육":"환경·지속가능발전교육"};
+  let updated=0,added=0;
+  CROSS_CURRICULAR_PRESETS.forEach(pr=>{
+   let t=gd.topics.find(x=>x.name===pr.name)||gd.topics.find(x=>alias[x.name]===pr.name);
+   if(t){if(t.name!==pr.name){(curClassSem(curClass(),1).progress||[]).concat(curClassSem(curClass(),2).progress||[]).forEach(pg=>{pg.tags=(pg.tags||[]).map(x=>x===t.name?pr.name:x);});t.name=pr.name;}t.req=pr.req;t.cat=pr.cat;if(!t.kw)t.kw=pr.kw;updated++;}
+   else{gd.topics.push(clone(pr));added++;}
+  });
+  S.sample=false;save();showToast(`✔ 범교과 기준값 적용 완료: ${updated}종 요구시수 갱신 · ${added}종 추가 (편성 태그 보존)`,"ok");render();
  };
  $$("[data-topic-req]").forEach(inp=>inp.onchange=()=>{curGradeObj().topics[+inp.dataset.topicReq].req=Math.max(0,+inp.value||0);save();render();});
  $$("[data-topic-kw]").forEach(inp=>inp.onchange=()=>{curGradeObj().topics[+inp.dataset.topicKw].kw=inp.value;save();});
@@ -9992,6 +10231,24 @@ function bindAll(){
  // 탭 6: 진도표 · 출판사 · 프로젝트
  $$("[data-pub-idx]").forEach(sel=>sel.onchange=()=>{curGradeObj().subjects[+sel.dataset.pubIdx].publisher=sel.value;save();render();});
  const ps=$("#progSubjSel");if(ps)ps.onchange=()=>{progSubject=ps.value;render();};
+ $$("[data-prog-move]").forEach(b=>b.onclick=()=>{
+  const [pid,dir]=b.dataset.progMove.split(":").map(Number);
+  const rows=(curClassSem().progress||[]).filter(x=>x.subject===progSubject).sort((a,c)=>a.seq-c.seq);
+  const idx=rows.findIndex(x=>x.id===pid), j=idx+dir;
+  if(idx<0||j<0||j>=rows.length){showToast("더 이상 이동할 수 없습니다.","info");return;}
+  pushGlobalSnapshot("진도 한칸 이동");
+  const a=rows[idx],c=rows[j];
+  ["unit","pages","title","tags","safetyId","safetySub"].forEach(k=>{const t=a[k];a[k]=c[k];c[k]=t;});
+  S.sample=false;save();showToast(`✔ ${progSubject} 진도를 한칸 ${dir<0?"위로":"아래로"} 이동했습니다. (Ctrl+Z 되돌리기 가능)`,"ok");render();
+ });
+ const pas=$("#progAutoSeqBtn");
+ if(pas)pas.onclick=()=>{
+  pushGlobalSnapshot("차시자동정렬");
+  const rows=(curClassSem().progress||[]).filter(x=>x.subject===progSubject).sort((a,c)=>a.seq-c.seq);
+  rows.forEach((x,i)=>{x.seq=i+1;});
+  syncProgressForClass(curClass(),curSem());
+  S.sample=false;save();showToast(`✔ ${progSubject} ${rows.length}차시 번호를 1부터 다시 매겼습니다.`,"ok");render();
+ };
  $$("[data-prog-unit]").forEach(inp=>inp.onchange=()=>{const p=curClassSem().progress.find(x=>x.id===+inp.dataset.progUnit);if(p){p.unit=inp.value;save();}});
  $$("[data-prog-title]").forEach(inp=>inp.onchange=()=>{const p=curClassSem().progress.find(x=>x.id===+inp.dataset.progTitle);if(p){p.title=inp.value;save();}});
  $$("[data-edit-tags]").forEach(b=>b.onclick=()=>{modalState={type:"tags",progId:+b.dataset.editTags};render();});
@@ -10670,6 +10927,7 @@ window.addEventListener("keydown",e=>{
 /* ---------- 부트스트랩 ---------- */
 (async function init(){
  await hydrateState();
+ await tmRefresh();
  render();
 })();
 
