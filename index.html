@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v38 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v39 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -680,102 +680,23 @@ td.cell.tt-hm-busy{
 #lockMsg{min-height:24px;margin-top:12px;color:var(--err);font-weight:700;font-size:15px}
 body.locked{overflow:hidden}
 body.locked header,body.locked #steps,body.locked main{visibility:hidden}
-
-/* ===== v38 UI 최적화: 접기·요약·단순화·큰 글씨·색·여백 ===== */
-:root{
- --bg:#f3f5f8;--paper:#fff;--paper2:#f7f8fa;--paper3:#eef1f5;
- --ink:#1f2a40;--ink2:#3d4a61;--muted:#5f6b7a;--line:#dde3ec;--line2:#c3ccd9;
- --navy:#24385c;--navy-d:#1a2944;--navy-soft:#eef2f8;
- --terra:#2f4f7f;--terra-d:#24385c;--terra-soft:#e8eef7;
- --good-bg:#fff;--warn-bg:#fff;--err-bg:#fff;
- --shadow:0 1px 3px rgba(31,42,64,.05),0 14px 32px -24px rgba(31,42,64,.25);
-}
-body{font-size:17px;line-height:1.7;background:var(--bg)}
-.app-header{padding:20px max(20px,calc((100vw - 1180px)/2)) 16px}
-.brand h1{font-size:26px}
-.brand .sub{font-size:15px}
-.status-chip{font-size:14px;padding:6px 12px}
-.context-bar{background:#fff;padding:12px 16px}
-.ctx-label{font-size:14.5px}
-.seg-btns button{font-size:15px;padding:7px 12px}
-.ctx-select{font-size:15px;min-height:38px}
-#steps{max-width:1180px;padding:14px 20px 12px;gap:8px}
-#steps button{font-size:14.5px;padding:10px 10px;border-radius:11px}
-main{max-width:1180px;padding:8px 20px 72px}
-section.tab{padding:32px 36px 40px;border-radius:18px}
-.page-head{margin-bottom:22px;padding-bottom:18px}
-.page-head h2{font-size:29px;line-height:1.3}
-.page-head .hint,.hint{font-size:16px;line-height:1.65}
-h3{font-size:20px;margin:28px 0 12px;line-height:1.4}
-.small{font-size:15px;line-height:1.65}
-.grid2{gap:22px}.grid3{gap:18px}.grid4{gap:16px}.grid6{gap:12px}
-.card{padding:24px;background:#fff}
-.card.white{background:#fff}
-label{font-size:15px;margin:12px 0 5px}
-input,select,textarea{font-size:15.5px;padding:10px 12px;min-height:44px}
-button.btn{font-size:15.5px;min-height:42px;padding:8px 16px}
-button.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
-th,td{font-size:14.5px;padding:8px 10px}
-th{font-size:14px;background:#eef1f5}
-tbody tr:nth-child(even)>td{background:#fbfcfd}
-tbody tr:hover>td{background:#f3f6fa}
-.pill{font-size:13px;padding:3px 10px}
-.notice{background:#fff!important;border-color:var(--line);border-left-width:5px;font-size:15.5px;line-height:1.6;padding:12px 16px;color:var(--ink)}
-.notice.ok{border-left-color:var(--good);color:#235234}
-.notice.warn{border-left-color:var(--warn);color:#6c4510}
-.notice.info{border-left-color:var(--navy);color:var(--navy-d)}
-.guide-bar{background:#fff;border-color:var(--line);font-size:15.5px;padding:12px 16px;margin:0}
-.log{background:#fff;font-size:15px}
-#drop{background:#fff;border-color:var(--line2)}
-.tag{background:#f3f5f8;border-color:var(--line2);color:var(--ink2)}
-.tag.safety{background:#fff;border-color:#d8a79c;color:#8e2e1d}
-.ui-summary{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:12px;margin:0 0 14px;padding:0 16px}
-.ui-summary>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;font-size:16.5px;font-weight:800;color:var(--navy-d)}
-.ui-summary>summary::-webkit-details-marker{display:none}
-.ui-summary>summary .ui-more{font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
-.ui-summary[open]>summary .ui-more::after{content:" 접기"}
-.ui-summary:not([open])>summary .ui-more::after{content:" 자세히 보기"}
-.ui-summary-body{padding:0 0 14px}
-.ui-fold{border:1px solid var(--line);border-left:5px solid var(--line2);border-radius:12px;background:#fff;margin:0 0 14px;padding:0 16px}
-.ui-fold.warn{border-left-color:var(--warn)}
-.ui-fold.info{border-left-color:var(--navy)}
-.ui-fold>summary{cursor:pointer;list-style:none;padding:12px 0;font-size:16px;font-weight:800;color:var(--navy-d)}
-.ui-fold>summary::-webkit-details-marker{display:none}
-.ui-fold>summary::after{content:"  자세히 보기";font-size:14px;font-weight:700;color:var(--muted)}
-.ui-fold[open]>summary::after{content:"  접기"}
-.ui-fold-body{padding:0 0 14px}
-.ui-fold-body ul{margin:4px 0 10px 20px;padding:0}
-.ui-fold-text{margin:8px 0}
-.ui-fold-text>summary{cursor:pointer;font-size:15.5px;color:var(--muted);line-height:1.6}
-.ui-fold-text>summary b{color:var(--navy-d)}
-.ui-fold-card{margin:0 0 16px}
-.ui-fold-card>summary{cursor:pointer;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:17px;font-weight:800;color:var(--navy-d)}
-.ui-fold-card>summary::-webkit-details-marker{display:none}
-.ui-fold-card>summary::after{content:"  열기";font-size:14px;font-weight:700;color:var(--muted)}
-.ui-fold-card[open]>summary::after{content:"  접기"}
-.ui-fold-card[open]>summary{margin-bottom:12px}
-.ui-onboard{padding:22px 24px!important}
-.ui-onboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.ui-onboard-grid>div{border:1px solid var(--line);border-radius:12px;padding:16px}
-.ui-onboard-grid p{font-size:15px;color:var(--muted);margin:6px 0 12px;line-height:1.6}
-@media(max-width:900px){.ui-onboard-grid{grid-template-columns:1fr}}
-@media(max-width:700px){
- body{font-size:16px}
- .app-header{padding:16px 14px}
- #steps{padding:12px 14px 10px}
- main{padding:6px 12px 56px}
- section.tab{padding:22px 18px 28px}
- .page-head h2{font-size:24px}
- .card{padding:18px}
-}
+/* v39: 경고·안내 접기만 (메뉴·구성·색·글씨·여백은 v37 그대로) */
+details.fold-notice>summary{cursor:pointer;list-style:none}
+details.fold-notice>summary::-webkit-details-marker{display:none}
+details.fold-notice>summary::after{content:" 자세히 보기";font-weight:700;opacity:.75}
+details.fold-notice[open]>summary::after{content:" 접기"}
+details.fold-text{margin:8px 0}
+details.fold-text>summary{cursor:pointer}
+details.fold-text>summary::after{content:" 자세히 보기";font-weight:700;opacity:.75}
+details.fold-text[open]>summary::after{content:" 접기"}
 </style>
 <style id="pageStyle">@page{size:A4 portrait;margin:12mm}</style>
 </head>
-<body class="locked ui-fold ui-large ui-space ui-summary ui-simple ui-color">
+<body class="locked">
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v38</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v39</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -791,7 +712,7 @@ tbody tr:hover>td{background:#f3f6fa}
     <circle cx="24" cy="23" r="5.5" fill="#2f6f47"/>
    </svg>
    <div>
-    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v38</span></h1>
+    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v39</span></h1>
     <p class="sub">2022 개정 초등 전교 시수편성 · 창체 · 안전(51) · 범교과 · 전담시간표 · 학년교육과정(Ⅰ~Ⅴ) 제작 · HWPX/XLSX/PDF 원클릭</p>
    </div>
   </div>
@@ -812,7 +733,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v38";
+const APP_VERSION="v39";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -867,7 +788,7 @@ function activeSampleResidue(){
 function sampleResidueWarningHtml(){
  const items=activeSampleResidue();
  if(!items.length)return "";
- return `<div class="notice warn" style="margin:0 0 14px;text-align:left"><b>⚠ 샘플 잔존 ${items.length}종 — 제출 전 확인이 필요합니다.</b> 아래 항목이 실제 우리 학교 자료인지 확인·교체하세요. 문서 내부에도 이 경고가 함께 들어갑니다.<ul style="margin:6px 0 6px 18px;padding:0">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn sm sub" id="confirmSampleResidueBtn">위 항목을 확인했고 실제 자료입니다 (경고 해제)</button> <span class="small">잔존 항목이 바뀌면 경고가 다시 나타납니다.</span></div>`;
+ return `<details class="notice warn fold-notice" style="margin:0 0 14px;text-align:left"><summary><b>⚠ 샘플 잔존 ${items.length}종 — 제출 전 확인이 필요합니다.</b></summary><div style="margin-top:6px">아래 항목이 실제 우리 학교 자료인지 확인·교체하세요. 문서 내부에도 이 경고가 함께 들어갑니다.<ul style="margin:6px 0 6px 18px;padding:0">${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn sm sub" id="confirmSampleResidueBtn">위 항목을 확인했고 실제 자료입니다 (경고 해제)</button> <span class="small">잔존 항목이 바뀌면 경고가 다시 나타납니다.</span></div></details>`;
 }
 function sampleResidueDocWarningHtml(){
  const items=activeSampleResidue();
@@ -5654,7 +5575,7 @@ async function buildHwpxFromHtml(html,title,landscape,opts={}){
  const hpf='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
   +`<opf:package ${HWPX_NS_DECL} version="" unique-identifier="" id="">`
   +`<opf:metadata><opf:title>${xmlEsc(title)}</opf:title><opf:language>ko</opf:language>`
-  +`<opf:meta name="creator" content="text">Dample+ 원클릭 교육과정 v38</opf:meta>`
+  +`<opf:meta name="creator" content="text">Dample+ 원클릭 교육과정 v39</opf:meta>`
   +`<opf:meta name="CreatedDate" content="text">${nowIso}</opf:meta></opf:metadata>`
   +'<opf:manifest><opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>'
   +'<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/></opf:manifest>'
@@ -13596,18 +13517,18 @@ function blockedItemsHtml(){
  const ev=evaluateGrade(curGradeStr());
  const blocked=ev.items.filter(it=>it.state!=="ok");
  if(!blocked.length)return "";
- return `<div class="notice warn" style="margin-bottom:12px;text-align:left"><b>막힌 것 ${blocked.length}건 (${curGradeStr()}학년)</b>
+ return `<details class="notice warn fold-notice" style="margin-bottom:12px;text-align:left"><summary><b>막힌 것 ${blocked.length}건 (${curGradeStr()}학년)</b></summary>
   <ul style="margin:6px 0 0 18px;padding:0">${blocked.map(it=>`<li><b>${esc(it.name)}</b> — ${esc(it.msg)}<br>
    <span class="small">왜: ${esc(it.why||"")} · 고치는 법: ${esc(it.fix||"")}</span>
-   <button type="button" class="btn sm sub" data-goto="${it.tab}" style="margin-left:6px">${it.tab+1}단계로 이동</button></li>`).join("")}</ul></div>`;
+   <button type="button" class="btn sm sub" data-goto="${it.tab}" style="margin-left:6px">${it.tab+1}단계로 이동</button></li>`).join("")}</ul></details>`;
 }
 function stepGuideHtml(idx){
  const g=STEP_GUIDE[idx];if(!g)return "";
  const hidden=(()=>{try{return localStorage.getItem("dample-guide-hidden")==="1";}catch(e){return false;}})();
  if(hidden)return "";
- return `<div class="notice info" style="margin-bottom:12px;text-align:left">
-  <b>${esc(g.title)}</b> — ${esc(g.desc)} <b>다음:</b> ${esc(g.next)}
-  <button type="button" class="btn sm sub" id="stepGuideHideBtn" aria-label="단계 안내 숨기기" style="float:right">안내 숨기기</button></div>`;
+ return `<details class="notice info fold-notice" style="margin-bottom:12px;text-align:left"><summary><b>${esc(g.title)}</b> · <b>다음:</b> ${esc(g.next)}</summary>
+  <div style="margin-top:6px">${esc(g.desc)}
+  <button type="button" class="btn sm sub" id="stepGuideHideBtn" aria-label="단계 안내 숨기기" style="float:right">안내 숨기기</button></div></details>`;
 }
 function onboardingHtml(){
  if(S.ui&&S.ui.onboardingDone)return "";
@@ -14163,115 +14084,28 @@ window.addEventListener("keydown",e=>{
  }
 });
 
-
-/* ===== v38 UI 최적화: 정보는 접어 보존, 기본 화면은 짧고 크게 ===== */
-blockedItemsHtml=function(){
- const ev=evaluateGrade(curGradeStr());
- const blocked=ev.items.filter(it=>it.state!=="ok");
- if(!blocked.length)return "";
- return `<details class="ui-fold warn"><summary>막힌 것 ${blocked.length}건 (${curGradeStr()}학년)</summary><div class="ui-fold-body">
-  <ul>${blocked.map(it=>`<li><b>${esc(it.name)}</b> — ${esc(it.msg)}
-   <button type="button" class="btn sm sub" data-goto="${it.tab}">${it.tab+1}단계로 이동</button>
-   <details class="ui-fold-text"><summary>왜 · 고치는 법</summary>
-   <p class="small">왜: ${esc(it.why||"")}<br>고치는 법: ${esc(it.fix||"")}</p></details></li>`).join("")}</ul></div></details>`;
-};
-stepGuideHtml=function(idx){
- const g=STEP_GUIDE[idx];if(!g)return "";
- const hidden=(()=>{try{return localStorage.getItem("dample-guide-hidden")==="1";}catch(e){return false;}})();
- if(hidden)return "";
- return `<details class="ui-fold info"><summary>${esc(g.title)} · 다음: ${esc(g.next)}</summary><div class="ui-fold-body">
-  <p class="small" style="margin:0 0 10px">${esc(g.desc)}</p>
-  <button type="button" class="btn sm sub" id="stepGuideHideBtn" aria-label="단계 안내 숨기기">안내 숨기기</button></div></details>`;
-};
-onboardingHtml=function(){
- if(S.ui&&S.ui.onboardingDone)return "";
- return `<div class="card ui-onboard" style="margin-bottom:16px;border:2px solid var(--navy)">
-  <h3 style="margin-top:0">처음 시작하기</h3>
-  <div class="ui-onboard-grid">
-   <div><b>샘플로 체험</b><p>전 기능을 눌러봅니다.</p>
-    <button type="button" class="btn sm navy" data-onboard="sample">샘플로 체험하기</button></div>
-   <div><b>새 학교로 시작</b><p>빈 상태로 직접 입력합니다.</p>
-    <button type="button" class="btn sm" data-onboard="blank">새 학교로 시작</button></div>
-   <div><b>자료 가져오기</b><p>엑셀·한글·JSON을 반영합니다.</p>
-    <button type="button" class="btn sm good" data-onboard="import">가져오기 마법사 열기</button></div>
-  </div>
-  <details class="ui-fold-text"><summary>자세히 보기</summary>
-   <p class="small">샘플은 경운초 기준이며 제출 전 실제 자료로 교체해야 합니다. 새 학교로 시작하면 현재 자료는 스냅샷 보관 후 교체됩니다. 자료 가져오기는 스쿨마스터·연구부장 엑셀, 한글, JSON 백업을 미리보기 후 반영합니다.</p></details>
-  <button type="button" class="btn sm sub" data-onboard="done" style="margin-top:8px">다시 보지 않기</button></div>`;
-};
-sampleResidueWarningHtml=function(){
- const items=activeSampleResidue();
- if(!items.length)return "";
- return `<details class="ui-fold warn"><summary>⚠ 샘플 잔존 ${items.length}종 · 제출 전 확인</summary><div class="ui-fold-body">
-  <p class="small">아래 항목이 실제 우리 학교 자료인지 확인·교체하세요. 문서 내부에도 이 경고가 함께 들어갑니다.</p>
-  <ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-  <button type="button" class="btn sm sub" id="confirmSampleResidueBtn">위 항목을 확인했고 실제 자료입니다 (경고 해제)</button>
-  <span class="small">잔존 항목이 바뀌면 경고가 다시 나타납니다.</span></div></details>`;
-};
-function uiV38Enhance(){
- document.body.classList.add("ui-fold","ui-large","ui-space","ui-summary","ui-simple","ui-color");
- const main=document.getElementById("main");if(!main)return;
- // 헤더 부제·상태칩 짧게(원문은 title에 보존)
- const sub=document.querySelector(".brand .sub");
- if(sub&&sub.textContent.length>24){sub.title=sub.textContent;sub.textContent="교육과정 편성부터 문서 제작까지";}
- const chip=document.querySelector(".status-chip");
- if(chip&&chip.textContent.length>18){
-  chip.title=(chip.title?chip.title+" · ":"")+chip.textContent;
-  const r=activeSampleResidue();
-  chip.textContent=S.sample?"● 샘플 체험 중":r.length?`● 샘플 잔존 ${r.length}종`:"● 우리 학교 자료";
- }
- // 상단 요약 바: 진행·막힌 것·샘플 잔존 한 줄, 안내바는 접기 안으로 이동
- if(!main.querySelector(".ui-summary")){
-  const g=curGradeStr(),ev=evaluateGrade(g);
-  const stepSt=computeStepStatuses(g,curClass(),curSem(),ev);
-  const done=stepSt.filter(x=>x.state==="ok").length;
-  const blocked=ev.items.filter(it=>it.state!=="ok").length;
-  const residue=activeSampleResidue().length;
-  const det=document.createElement("details");det.className="ui-summary";
-  det.innerHTML=`<summary><span>${g}학년 ${done}/9단계 · 막힌 것 ${blocked}건 · 샘플 잔존 ${residue}종</span><span class="ui-more"></span></summary><div class="ui-summary-body"></div>`;
-  const guide=main.querySelector(".guide-bar");
-  const body=det.querySelector(".ui-summary-body");
-  if(guide)body.appendChild(guide);
-  else body.innerHTML=`<p class="small" style="margin:0">${done>=9?"모든 단계가 준비됐습니다.":"다음 추천 작업을 단계 안내에서 확인하세요."}</p>`;
-  main.insertBefore(det,main.firstChild);
- }
- const section=main.querySelector("section.tab");if(!section)return;
- // 추가 설정·기록 카드 접기(기능 삭제 없음)
- const foldHead=/AI\(Gemini|교과서 출판사 선택|추가 설정|고급 설정|자동화 옵션|보조 패널|반영 상태판/;
- [...section.querySelectorAll(".card")].forEach(card=>{
-  if(card.closest("details"))return;
-  const h=card.querySelector("h3");if(!h||!foldHead.test(h.textContent))return;
-  const det=document.createElement("details");det.className="ui-fold-card";
-  const sum=document.createElement("summary");sum.textContent=h.textContent.trim();
-  card.parentNode.insertBefore(det,card);det.appendChild(sum);det.appendChild(card);
- });
- [...section.querySelectorAll(".log")].forEach(log=>{
-  if(log.closest("details"))return;
-  const title=(log.querySelector("b")||{}).textContent||"기록";
-  const det=document.createElement("details");det.className="ui-fold-card";
-  const sum=document.createElement("summary");sum.textContent=title.trim();
-  log.parentNode.insertBefore(det,log);det.appendChild(sum);det.appendChild(log);
- });
- // 긴 설명 문단·안내 접기(첫 문장만 요약으로)
+/* v39: 긴 설명 문단만 접기 (정보 보존, 그 외 UI 변경 없음) */
+function foldLongParagraphsV39(){
+ const section=document.querySelector("#main section.tab");if(!section)return;
  const firstSentence=t=>{
   const m=t.slice(20).match(/[.!?。]\s/);
-  let s=(m?t.slice(0,20+m.index+1):t).trim();
-  if(s.length>72)s=s.slice(0,72).trim()+"…";
-  return s;
+  let x=(m?t.slice(0,20+m.index+1):t).trim();
+  if(x.length>72)x=x.slice(0,72).trim()+"…";
+  return x;
  };
  [...section.querySelectorAll("p,.notice")].forEach(el=>{
   if(el.closest("details,.preview-sheet,table,.log,#toastBox"))return;
   if(el.querySelector("input,select,textarea,button"))return;
   const text=el.textContent.replace(/\s+/g," ").trim();
   if(text.length<=110)return;
-  const det=document.createElement("details");det.className="ui-fold-text";
+  const det=document.createElement("details");det.className="fold-text";
   const sum=document.createElement("summary");
-  sum.innerHTML=`<b>${esc(firstSentence(text))}</b> 자세히 보기`;
+  sum.innerHTML=`<b>${esc(firstSentence(text))}</b>`;
   el.parentNode.insertBefore(det,el);det.appendChild(sum);det.appendChild(el);
  });
 }
-const _renderV37=render;
-render=function(){_renderV37();try{uiV38Enhance();}catch(e){console.error("uiV38Enhance",e);}};
+const _renderV39=render;
+render=function(){_renderV39();try{foldLongParagraphsV39();}catch(e){console.error("foldLongParagraphsV39",e);}};
 
 /* ---------- 부트스트랩 ---------- */
 (async function init(){
