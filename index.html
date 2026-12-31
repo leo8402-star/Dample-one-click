@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v46 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v47 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -696,7 +696,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v46</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v47</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -712,7 +712,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
     <circle cx="24" cy="23" r="5.5" fill="#2f6f47"/>
    </svg>
    <div>
-    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v46</span></h1>
+    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v47</span></h1>
     <p class="sub">2022 개정 초등 전교 시수편성 · 창체 · 안전(51) · 범교과 · 전담시간표 · 학년교육과정(Ⅰ~Ⅴ) 제작 · HWPX/XLSX/PDF 원클릭</p>
    </div>
   </div>
@@ -733,7 +733,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v46";
+const APP_VERSION="v47";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -1052,10 +1052,10 @@ const GRADE_PRESETS_2022={
 /* ---------- 학교안전교육 7대 표준안 (연간 51차시 이상, 영역별 ±20% 조정 허용) ---------- */
 const SAFETY_7_DOMAINS=[
  {id:"life",name:"생활안전",req:12,minSem:2,subcats:["시설 및 제품이용 안전","신체활동 안전","식품·물놀이 안전"],kw:"생활안전,신체활동,운동,물놀이,시설,제품,놀이,식품"},
- {id:"traffic",name:"교통안전",req:11,minSem:2,subcats:["보행자 안전","자전거·이륜차 안전","대중교통 안전"],kw:"교통,횡단보도,보행,자전거,어린이 보호구역,표지판,대중교통"},
+ {id:"traffic",name:"교통안전",req:11,minSem:3,subcats:["보행자 안전","자전거·이륜차 안전","대중교통 안전"],kw:"교통,횡단보도,보행,자전거,어린이 보호구역,표지판,대중교통"},
  {id:"violence",name:"폭력예방 및 신변보호",req:8,minSem:2,subcats:["학교폭력 예방","성폭력·유괴 예방","가정폭력·아동학대 예방"],kw:"폭력,학교폭력,유괴,신변,아동학대,가정폭력,성폭력,성교육,생명"},
  {id:"drug",name:"약물 및 사이버중독 예방",req:10,minSem:2,subcats:["약물·흡연·음주 오남용 예방","사이버·스마트폰·도박 중독 예방"],kw:"약물,흡연,음주,사이버,스마트폰,인터넷,도박,중독,디지털윤리"},
- {id:"disaster",name:"재난안전",req:6,minSem:1,subcats:["화재 안전","지진·풍수해·자연재난","사회재난·감염병"],kw:"재난,화재,대피,지진,화산,태풍,감염병,훈련"},
+ {id:"disaster",name:"재난안전",req:6,minSem:2,subcats:["화재 안전","지진·풍수해·자연재난","사회재난·감염병"],kw:"재난,화재,대피,지진,화산,태풍,감염병,훈련"},
  {id:"job",name:"직업안전",req:2,minSem:1,subcats:["실험·실습 안전","직업 안전 수칙"],kw:"실험실,실습,직업안전,안전 수칙,공구,조리"},
  {id:"firstaid",name:"응급처치",req:2,minSem:1,subcats:["응급상황 대처","심폐소생술(CPR)"],kw:"응급,처치,심폐소생,구급,119,화상,골절"}
 ];
@@ -1065,11 +1065,11 @@ const CROSS_CURRICULAR_PRESETS=[
  {name:"7대안전",cat:"안전",req:51,kw:"안전,교통,화재,재난,응급,폭력예방",source:"교육부고시 제2021-21호(학교안전교육 실시 기준) 전 학년 51시간"},
  {name:"양성평등교육",cat:"법정의무",req:15,kw:"양성평등,성평등,성교육,성폭력",source:"교육부 범교과 편성·운영 안내 15시간(안전·인성 등과 통합 운영 가능)"},
  {name:"보건교육",cat:"법정의무",req:17,kw:"보건,건강,위생,질병,구강",applicableGrades:["5"],source:"교육부 범교과 안내: 학교급별 1개 학년 이상 연간 17차시(기본 적용 5학년, 학교 계획으로 변경 가능)"},
- {name:"건강한식생활및영양교육",cat:"법정의무",req:2,kw:"식생활,영양,식품,급식",source:"학교 편성값"},
+ {name:"건강한식생활및영양교육",cat:"법정의무",req:2,kw:"식생활,영양,식품,급식",source:"교육부 범교과 안내: 영양·식생활교육 연 2회 이상 (횟수를 차시로 환산해 점검)"},
  {name:"생명존중및자살예방교육",cat:"법정의무",req:6,kw:"생명존중,자살예방,마음,사회정서",source:"교육부 범교과 안내 6시간(통합 운영 시 시수 인정)"},
  {name:"학교폭력예방교육",cat:"법정의무",req:11,kw:"학교폭력,어울림,친구,갈등,사이버폭력",source:"교육부 범교과 안내 11차시(안전·인성 등 통합 운영 시 시수 인정)"},
  {name:"인성교육",cat:"범교과",req:15,kw:"인성,정직,책임,배려,감사,존중,예절",source:"학교 편성값(교육부 안내는 의무·시수 미지정)"},
- {name:"교육활동침해행위예방교육",cat:"법정의무",req:1,kw:"교육활동침해,교권",source:"학교 편성값"},
+ {name:"교육활동침해행위예방교육",cat:"법정의무",req:1,kw:"교육활동침해,교권",source:"교육부 범교과 안내: 연 1회 이상 (횟수를 차시로 환산해 점검)"},
  {name:"디지털시민교육",cat:"범교과",req:1,kw:"디지털시민,매체,미디어",source:"학교 편성값"},
  {name:"진로교육",cat:"범교과",req:10,kw:"진로,직업,꿈,적성,미래",source:"학교 편성값(교육부 안내는 의무·시수 미지정)"},
  {name:"민주시민교육",cat:"범교과",req:10,kw:"민주,자치,선거,토의,공공,참여",source:"학교 편성값(대구 민주시민 연 4회 이상)"},
@@ -1084,7 +1084,7 @@ const CROSS_CURRICULAR_PRESETS=[
  {name:"가정폭력예방교육",cat:"법정의무",req:1,kw:"가정폭력,가족,보호",source:"학교 편성값"},
  {name:"아동학대예방교육",cat:"법정의무",req:4,kw:"아동학대,보호,신고",source:"학교 편성값"},
  {name:"생존수영실기교육",cat:"안전",req:10,reqByGrade:{"1":4,"2":4,"3":10,"4":10,"5":4,"6":4},kw:"생존수영,물놀이,수영",applicableGrades:["1","2","3","4","5","6"],source:"대구교육청 초등 생존수영 추진계획: 3·4학년 실기 10시간, 1·2·5·6학년 이론 4시간 필수"},
- {name:"소프트웨어교육",cat:"범교과",req:17,recommended:34,kw:"소프트웨어,코딩,프로그래밍,알고리즘",applicableGrades:["5","6"],source:"실과 내 SW 17시간은 5·6학년군 편성분. 학교자율시간 포함 34시간 이상은 권장(부족 판정 아님)"},
+ {name:"소프트웨어교육",cat:"범교과",req:17,recommended:34,kw:"소프트웨어,코딩,프로그래밍,알고리즘",applicableGrades:["5","6"],source:"교육부 고시 제2022-33호 총론: 정보교육은 실과 정보영역 17시간 포함 5·6학년군 총 34시간 이상 편성·운영(학년군 합산 판정)"},
  {name:"SW·AI디지털시민윤리교육",cat:"범교과",req:10,kw:"AI,인공지능,디지털윤리,정보통신윤리,데이터",source:"학교 편성값"},
  {name:"사제동행행복시간",cat:"학교특색",req:12,kw:"사제동행,행복,상담",applicableGrades:[],defaultApplyMode:"exclude",source:"범교과 의무 항목 아님 — 창체 자율·자치 예시 활동, 학교 재량(점검 제외 기본값)"},
  {name:"도박예방교육",cat:"법정의무",req:2,kw:"도박,예방",source:"학교 편성값"}
@@ -1275,14 +1275,17 @@ function applyPublisherChange(grade,subjectName){
    const targetRows=rows.filter(p=>!isPreservedProgressRow(p));
    preserved+=rows.length-targetRows.length;
    if(!targetRows.length)return;
-   const virtual={...subj,plan1:targetRows.length,plan2:targetRows.length};
-   const genAll=generateProgressForSem([virtual],sem,grade,true).filter(p=>p.subject===subjectName);
-   const gen=genAll.filter(p=>!isPreservedProgressRow(p));
-   const pool=gen.length?gen:genAll;
-   targetRows.forEach((p,i)=>{
-    const g=pool[Math.min(i,pool.length-1)];
+   const virtual={...subj,plan1:rows.length,plan2:rows.length};
+   const genAll=generateProgressForSem([virtual],sem,grade,true).filter(p=>p.subject===subjectName)
+    .sort((a,b)=>a.seq-b.seq);
+   rows.forEach((p,i)=>{
+    if(isPreservedProgressRow(p))return;
+    const g=genAll[i]||genAll[genAll.length-1];
     if(!g)return;
-    p.unit=g.unit;p.title=g.title;p.pages=g.pages||"";p.prep=g.prep||"";changed++;
+    if(p.unit!==g.unit||p.title!==g.title||(p.pages||"")!==(g.pages||"")||(p.prep||"")!==(g.prep||"")){
+     p.unit=g.unit;p.title=g.title;p.pages=g.pages||"";p.prep=g.prep||"";changed++;
+     if(p.safetyId||(p.tags||[]).length)p.publisherTagCheck=true;
+    }
    });
   });
  });
@@ -1750,7 +1753,8 @@ function topicSummaryOfState(state,cls){
   const actual=i1.length+i2.length;
   const applyMode=t.applyMode||"check";
   const unconfirmed=t.confirmed===false&&applyMode!=="include";
-  const notApplicable=applyMode==="exclude"||(!unconfirmed&&Array.isArray(t.applicableGrades)&&t.applicableGrades.length
+  const emptyApplicable=Array.isArray(t.applicableGrades)&&t.applicableGrades.length===0&&applyMode!=="exclude";
+  const notApplicable=applyMode==="exclude"||emptyApplicable||(!unconfirmed&&Array.isArray(t.applicableGrades)&&t.applicableGrades.length
     &&!t.applicableGrades.map(String).includes(String(cls.grade)));
   const req=t.userReq!=null?+t.userReq:+t.req||0;
   return {...t,req,applyMode,sem1:i1.length,sem2:i2.length,actual,
@@ -1833,7 +1837,9 @@ function planCompletion(state,grade,opts){
  // 시뮬레이션용 복제 (대표 학급 기준, 적용은 전 학급 동일 위치)
  const simCls=clone(classes[0]);
  const proposals=[];let pid=1;
- const entriesOf=()=>[1,2].flatMap(sm=>(simCls.sem[sm].progress||[]).map(p=>({p,sem:sm})));
+ const entriesOf=()=>[1,2].flatMap(sm=>(simCls.sem[sm].progress||[])
+  .filter(p=>!/진단검사|기초학력/.test(String(p.unit||"")+" "+String(p.title||"")))
+  .map(p=>({p,sem:sm})));
  // 1) 재태깅: 안전 영역 재배정 (여유 영역 → 부족 영역, 근거 있는 차시만)
  for(let guard=0;guard<60;guard++){
   const sum=safetySummaryOfState({grades:{[grade]:gd}},simCls);
@@ -2098,7 +2104,7 @@ function evaluationCoverage(grade){
    else if(c1<1||c2<1||list.length<2)short.push(`${subj.name}·${dom}(${list.length}건)`);
   });
  });
- return {domTotal,total:evals.length,missing,short,ok:domTotal>0&&!missing.length&&!short.length};
+ return {domTotal,total:evals.length,missing,short,ok:domTotal>0&&!missing.length&&!short.length,note:"창체·학교자율시간은 영역 평가 판정에서 제외하고, 영역 목록은 학년군 기준입니다(앱 자체 점검 기준)."};
 }
 
 function createGradeObj(grade,isSample,schoolEvents,dayAdjustments,sem1Range,sem2Range){
@@ -2585,6 +2591,7 @@ function getAnnualData(cls,sem){
      :adj?Math.max(1,Math.min(10,+adj.periods||base)):base;
    cap+=total;
    if(total>maxP)maxP=total;
+   // blankCells counted below via cells
    const cells=[], cellMeta=[];
    const dayOv=overrides[iso]||{};
    for(let p=0;p<total;p++){
@@ -2620,7 +2627,9 @@ function getAnnualData(cls,sem){
   const addA=Math.max(0,crUnassigned-addC-addR);
   crSubCounts.auto+=addA;crSubCounts.club+=addC;crSubCounts.career+=addR;
  }
- const res={lessons,counts,seqDateMap,cap,maxP,crSubCounts};
+ const capAssigned=Object.values(counts).reduce((a,b)=>a+b,0);
+ const blankCells=Math.max(0,cap-capAssigned);
+ const res={lessons,counts,seqDateMap,cap,capTotal:cap,capAssigned,blankCells,maxP,crSubCounts};
  annualCache.set(key,res);
  return res;
 }
@@ -2776,6 +2785,18 @@ async function hydrateState(){
    if(parsed&&parsed.grades&&parsed.classes){
     if(parsed.sample&&(parsed.version||0)<28){S=sampleState();save();return;}
     S=normalizeLoadedState(parsed);return;
+   }
+  }
+ }catch(e){}
+ try{
+  const rawPrev=localStorage.getItem(PREV_KEY);
+  if(rawPrev){
+   const parsedPrev=JSON.parse(rawPrev);
+   if(parsedPrev&&parsedPrev.grades&&parsedPrev.classes){
+    S=normalizeLoadedState(parsedPrev);
+    S.migratedFromV20=true;
+    save();
+    return;
    }
   }
  }catch(e){}
@@ -3127,20 +3148,31 @@ function getSafetySummary(cls){
   const maxAllowed=Math.ceil(dom.req*1.2);
   const actual=items1.length+items2.length;
   const semSpreadOk=items1.length>=dom.minSem&&items2.length>=dom.minSem;
-  const inRange=actual>=minAllowed;
+  const inRange=actual>=minAllowed&&actual<=maxAllowed;
+  const over=actual>maxAllowed;
   return {
    ...dom, target, actual, sem1:items1.length, sem2:items2.length,
-   minAllowed, maxAllowed, semSpreadOk,
-   ok:actual>=target&&semSpreadOk,
+   minAllowed, maxAllowed, semSpreadOk, inRange, over,
+   ok:actual>=target&&actual<=maxAllowed&&semSpreadOk,
    items1, items2
   };
  });
  const totalActual=rows.reduce((a,r)=>a+r.actual,0);
  const totalTarget=rows.reduce((a,r)=>a+r.target,0);
  const drills=(gd.safety&&Array.isArray(gd.safety.drills))?gd.safety.drills.filter(Boolean):[];
- const drillsOk=drills.length>=2;
- const totalOk=totalActual>=51&&rows.every(r=>r.actual>=r.minAllowed)&&drillsOk;
- return {rows,totalActual,totalTarget,drills,drillsOk,totalOk};
+ const drillKinds=[...new Set(drills.map(d=>{
+  const t=String(d);
+  if(/화재|소방/.test(t))return "화재";
+  if(/지진/.test(t))return "지진";
+  if(/풍수해|태풍|홍수/.test(t))return "풍수해";
+  if(/감염병/.test(t))return "감염병";
+  if(/대피/.test(t))return "대피";
+  return t.replace(/\s*\(.*\)\s*/g,"").trim();
+ }))];
+ const drillsOk=drillKinds.length>=2;
+ const overRows=rows.filter(r=>r.over);
+ const totalOk=totalActual>=51&&rows.every(r=>r.actual>=r.minAllowed&&r.actual<=r.maxAllowed)&&drillsOk;
+ return {rows,totalActual,totalTarget,drills,drillKinds,drillsOk,overRows,totalOk};
 }
 
 /* ---------- 범교과 시수 집계 (연간: 1+2학기 합산) ----------
@@ -3171,10 +3203,11 @@ function getTopicSummary(cls){
   const actual=i1.length+i2.length;
   const applyMode=t.applyMode||"check";
   const unconfirmed=t.confirmed===false&&applyMode!=="include";
-  const notApplicable=applyMode==="exclude"||(!unconfirmed&&Array.isArray(t.applicableGrades)&&t.applicableGrades.length
+  const emptyApplicable=Array.isArray(t.applicableGrades)&&t.applicableGrades.length===0&&applyMode!=="exclude";
+  const notApplicable=applyMode==="exclude"||emptyApplicable||(!unconfirmed&&Array.isArray(t.applicableGrades)&&t.applicableGrades.length
     &&!t.applicableGrades.map(String).includes(String(cls.grade)));
   const req=t.userReq!=null?+t.userReq:+t.req||0;
-  return {...t,req,applyMode,sem1:i1.length,sem2:i2.length,actual,unconfirmed,notApplicable,
+  return {...t,req,applyMode,sem1:i1.length,sem2:i2.length,actual,unconfirmed,notApplicable,emptyApplicable,
    lack:notApplicable?0:Math.max(0,req-actual),items1:i1,items2:i2};
  });
 }
@@ -3208,7 +3241,7 @@ function classSemHours(cls,sem){
   const rows=progActive.filter(y=>y.subject===x.name).length;
   return {name:x.name,plan:pl,rows,diff:rows-pl};
  }).filter(x=>x.diff!==0);
- return {sem,cap:ann.cap,plan,diff:ann.cap-plan,counts:ann.counts,
+ return {sem,cap:ann.cap,capTotal:ann.capTotal,capAssigned:ann.capAssigned,blankCells:ann.blankCells||0,plan,diff:ann.cap-plan,counts:ann.counts,
   actualSum:Object.values(ann.counts).reduce((a,b)=>a+b,0),
   deficits,deficitTotal:deficits.reduce((a,x)=>a-x.diff,0),
   progRows:progActive.length,progExcess:progExcess.length,
@@ -3474,7 +3507,7 @@ function evaluateGrade(grade){
  const topicsOk=gClasses.length>0&&classTopics.every(x=>x.lack.length===0);
  const confirmedLackCnt=classTopics.reduce((a,x)=>a+x.lack.filter(t=>!t.unconfirmed).length,0);
  const unconfirmedLackCnt=classTopics.reduce((a,x)=>a+x.lack.filter(t=>t.unconfirmed).length,0);
- const topicsState=topicsOk?"ok":confirmedLackCnt===0?"warn":classTopics.every(x=>x.lack.filter(t=>!t.unconfirmed).length<=2)?"warn":"err";
+ const topicsState=topicsOk?"ok":confirmedLackCnt===0?"warn":"err";
 
  // 6. 시간표·전담·확보: 전 학급·1·2학기 기준 (학기를 바꿔도 판정이 풀리지 않는다)
  let emptyCells=0, unassignedCells=0, blankProg=0, rowMismatchCnt=0;
@@ -3507,7 +3540,8 @@ function evaluateGrade(grade){
  const capMsg=[1,2].map(sm=>{
   const cap=sm===1?cap1:cap2, plan=sm===1?plan1Sum:plan2Sum, diff=cap-plan;
   const def=hoursByClassSem.filter(h=>h.sem===sm).reduce((a,h)=>a+h.deficitTotal,0);
-  return `${sm}학기 확보 ${cap}·계획 ${plan}(${hoursDiffLabel(diff)})`+(def?` · 부족 교과 합계 ${def}시간(전 학급)`:" · 부족 교과 없음");
+  const blank=repCls?(getAnnualData(repCls,sm).blankCells||0):0;
+  return `${sm}학기 확보 ${cap}·계획 ${plan}(${hoursDiffLabel(diff)})`+(blank?` · 빈 연간 칸 ${blank}개(확보에 포함되나 아직 과목 미배정)`:"")+(def?` · 부족 교과 합계 ${def}시간(전 학급)`:" · 부족 교과 없음");
  }).join(" · ")+(structuralLack?" · 확보가 계획보다 적어 자동맞추기로는 해결 불가(계획 감축 또는 수업일·교시 조정 필요)"
    :deficitTotal>0?" · 5단계 자동맞추기로 여유 칸을 부족 교과에 돌릴 수 있습니다"
    :" · 여유분은 행사·보충 운영으로 쓰며 증감 합계가 +인 것이 정상입니다");
@@ -3535,8 +3569,10 @@ function evaluateGrade(grade){
   {id:"safety",tab:5,name:"학교안전교육 7대 표준안 (51차시, 전 학급)",
    state:safetyState,
    msg:classSafety.map(x=>`${classLabel(x.cls)} ${x.sum.totalActual}/51`).join(" · ")
-    +` · 재난훈련 ${safety.drills.length}/2종`
-    +(classSafety.some(x=>x.sum.rows.some(r=>r.actual<r.minAllowed))?" · 부족 영역 있음":"")},
+    +` · 재난훈련 ${(safety.drillKinds||safety.drills).length}/2종`
+    +(classSafety.some(x=>x.sum.rows.some(r=>r.actual<r.minAllowed))?" · 부족 영역 있음":"")
+    +(classSafety.some(x=>x.sum.rows.some(r=>r.over))?" · 영역 상한(+20%) 초과 있음":"")
+    +(!safety.drillsOk?" · 재난훈련 종류 2종 미만(같은 종류 중복은 1종)":"")},
   {id:"topics",tab:5,name:"범교과 학습주제·의무교육 이수 (전 학급)",
    state:topicsState,
     msg:topicsOk?`전 학급 ${topics.length}개 주제 모두 충족`
@@ -4438,6 +4474,15 @@ function parseEventCell(text,weekDates,year){
  });
  return out;
 }
+function dedupeEvents(list){
+ const seen=new Map();let dup=0;
+ (list||[]).forEach(e=>{
+  const key=[e.date||"",String(e.name||"").replace(/\s+/g," ").trim(),e.mode||"",e.grades||"",e.period||""].join("|");
+  if(seen.has(key)){dup++;return;}
+  seen.set(key,e);
+ });
+ return {events:[...seen.values()],dup};
+}
 function analyzeResearchWorkbook(sheets,fileName){
  const byName={};sheets.forEach(s=>byName[s.name]=s);
  const isResearch=!!(byName["1학기"]&&byName["2학기"]);
@@ -4637,6 +4682,14 @@ function analyzeResearchWorkbook(sheets,fileName){
  });
  const undated=P.events.filter(e=>e.dateNote).length;
  if(undated)P.warnings.push(`날짜가 정확히 기재되지 않은 행사 ${undated}건은 해당 주 시작일로 넣었습니다. 2단계에서 확인하세요.`);
+ {
+  const dd=dedupeEvents(P.events);
+  P.duplicateEvents=dd.dup;
+  if(dd.dup){
+   P.events=dd.events;
+   P.warnings.push(`같은 날짜·제목·대상 행사가 ${dd.dup}건 중복돼 하나로 합쳤습니다(원본 중복인지 파싱 중복인지 2단계에서 확인하세요). 같은 이름이라도 대상학년·교시가 다르면 유지했습니다.`);
+  }
+ }
  return P;
 }
 function applyResearchProposal(P,fileName){
@@ -4645,7 +4698,7 @@ function applyResearchProposal(P,fileName){
   if(P.schoolName&&(P.schoolNameConfirmed||!S.manual.name)){S.school.name=P.schoolName;if(P.schoolNameConfirmed)S.manual.name=true;}
  // 행사 교체: 기존 샘플 행사 제거 후 실제 행사 투입 (수동 행사는 보존 표시가 없으므로 투입분으로 교체하되 이력 기록)
  const before=S.school.events.length;
-  S.school.events=P.events.map(e=>({date:e.date,name:e.name+(e.mode?` (${e.mode})`:""),
+  S.school.events=dedupeEvents(P.events).events.map(e=>({date:e.date,name:e.name+(e.mode?` (${e.mode})`:""),
     type:/현장체험|수련|체육대회/.test(e.name)?"전일행사":"행사",
     hours:e.hours,grades:e.grades,period:e.period,theme:e.theme,dateNote:e.dateNote||"",estimated:!!e.dateNote,source:"연구엑셀"}));
  counts.events=S.school.events.length;
@@ -4714,6 +4767,25 @@ function applyResearchProposal(P,fileName){
 function intakePreviewHtml(){
  if(!pendingIntake)return "";
  const p=pendingIntake;
+ if(p.kind==="json"){
+  let diff=[];
+  try{diff=typeof v43MergeDiff==="function"?v43MergeDiff(p.data||{}):[];}catch(e){diff=[];}
+  const same=diff.filter(r=>r.same).length;
+  const change=diff.filter(r=>!r.same);
+  const grades=Object.keys((p.data&&p.data.grades)||{}).length;
+  const classes=((p.data&&p.data.classes)||[]).length;
+  return `<div class="notice warn" style="margin-top:12px;text-align:left">
+   <b>JSON 백업 복원 미리보기 — ${esc(p.fileName)}</b> (아직 적용 안 됨)<br>
+   파일 안 학년 ${grades}개 · 학급 ${classes}개 · 현재와 동일 ${same}건 · 교체/추가 ${change.length}건
+   ${change.length?`<br>${change.slice(0,12).map(r=>`· ${esc(r.label)} — ${esc(r.detail)}`).join("<br>")}${change.length>12?`<br>외 ${change.length-12}건`:""}`:"<br>현재 자료와 동일합니다."}
+   <br><b>반영되는 것:</b> 선택한 학년 편제·범교과·평가와 학급 시간표·진도, 전담교사·특별실 명단(중복 제외).
+   <br><b>반영되지 않는 것:</b> 학교명·학사일정 등 학교 기본정보와 누가기록은 현재 값을 유지합니다.
+   <br>적용하면 교체 항목 선택 창이 열리고, 적용 직전 상태는 타임머신에 자동 보관됩니다(Ctrl+Z 되돌리기 가능).
+   <div class="inline-row" style="margin-top:8px;gap:6px">
+    <button type="button" class="btn sm" id="intakeApplyBtn">복원 항목 선택해 적용</button>
+    <button type="button" class="btn sm sub" id="intakeCancelBtn">취소 (적용 안 함)</button>
+   </div></div>`;
+ }
  if(p.kind==="research"){
   const P=p.proposal;
   const ftCount=Object.values(P.fieldTrips).reduce((a,x)=>a+x.length,0);
@@ -4729,7 +4801,7 @@ function intakePreviewHtml(){
    <b>반영 전 미리보기 — ${esc(p.fileName)}</b> (아직 적용 안 됨)<br>
    <label style="display:inline-block;margin:6px 0">학교명(추정값, 고쳐서 적용 가능) <input id="intakeSchoolNameInp" value="${esc(P.schoolName||"")}" placeholder="학교명 직접 입력" style="width:220px;min-height:32px"></label>
    <span class="small">${esc(P.schoolNameNote||"")} · 학년도: <b>${P.year}</b></span><br>
-   행사 <b>${P.events.length}건</b> (◦반별 ${P.events.filter(e=>e.mode==="반별").length} · ♣외부강사 ${P.events.filter(e=>e.mode==="외부강사").length} · ◆담당교사 ${P.events.filter(e=>e.mode==="담당교사").length} · ★현장체험 ${P.events.filter(e=>e.mode==="현장체험").length}) ·
+   행사 <b>${P.events.length}건</b>${P.duplicateEvents?` (중복 ${P.duplicateEvents}건 합침)`:""} (◦반별 ${P.events.filter(e=>e.mode==="반별").length} · ♣외부강사 ${P.events.filter(e=>e.mode==="외부강사").length} · ◆담당교사 ${P.events.filter(e=>e.mode==="담당교사").length} · ★현장체험 ${P.events.filter(e=>e.mode==="현장체험").length}) ·
    대상학년 인식 ${gradeCnt}건 · 날짜 추정 ${estCnt}건(2단계에서 '날짜 추정'으로 표시·필터 가능) ·
    확보시수 표기 ${P.events.filter(e=>e.hours).length}건 · 주간표 ${P.weekly.length}주 ·
    현장체험 <b>${ftCount}건</b> · 프로젝트 주제 ${pjCount}개 · 동아리 ${P.clubs.length}건 · 특별실 ${P.rooms.length}곳(${esc(P.rooms.join(", "))})<br>
@@ -4748,7 +4820,7 @@ function intakePreviewHtml(){
  }
  return `<div class="notice warn" style="margin-top:12px;text-align:left">
   <b>반영 전 미리보기 — ${esc(p.fileName)}</b> (아직 적용 안 됨)<br>
-  추출 ${p.text.length}자. 적용하면 인식 가능한 항목만 분배됩니다.
+  추출 ${(p.text||"").length}자. 적용하면 인식 가능한 항목만 분배됩니다.
   <br><label style="display:inline-block;margin:6px 0">학교명(비우면 본문에서 자동 추정) <input id="intakeSchoolNameInp" value="" placeholder="예: ○○초등학교" style="width:220px;min-height:32px"></label>
   <br><b>반영되는 것:</b> 학교명·학년도·교육비전·학급조직표(담임 등)·학사일정·현장체험·학년특색·범교과 요구시수·출판사, 그리고 <b>과목별 계획시수는 시수표 형식(과목·기준·증감·배당 숫자 행)일 때만</b> 반영됩니다.
   <br><b>반영되지 않는 것:</b> 전담교사 명단·기초시간표 배정, 진도표·평가계획 본문. 인식되지 않은 항목은 기존(샘플 포함) 자료가 남고 "혼합"으로 표시됩니다.
@@ -5005,7 +5077,10 @@ async function handleIntakeFiles(files){
    rec.ok=false;rec.status="지원 형식: hwpx, xlsx, docx, json(취합), txt, csv (구형 hwp/xls는 hwpx/xlsx로 저장 후 투입)";
    render();
   }catch(e){
-   rec.ok=false;rec.status="실패: "+e.message;
+   rec.ok=false;
+   rec.status=ext==="json"
+    ?"실패: JSON 파일을 읽지 못했습니다. 원클릭 교육과정 백업 JSON인지, 파일이 깨지지 않았는지 확인하세요."
+    :"실패: "+e.message;
    render();
   }
  }
@@ -5064,7 +5139,7 @@ async function buildZipArchive(entries,mimeType){
   let method=0, payload=item.data;
   if(!item.store){
    const compressed=await compressRawDeflate(item.data);
-   if(compressed&&compressed.length<item.data.length){method=8;payload=compressed;}
+   if(compressed&&(isHwpx||compressed.length<item.data.length)){method=8;payload=compressed;}
   }
   const crc=calcCrc32(item.data);
 
@@ -5157,7 +5232,7 @@ function buildXlsxSheetXml(rows){
   return `<row r="${ri+1}" ht="${ht}" customHeight="1">${cellsXml}</row>`;
  }).join("");
 
- return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
   +colsXml+`<sheetData>${rowsXml}</sheetData></worksheet>`;
 }
@@ -5172,7 +5247,7 @@ async function buildXlsxBlob(sheets){
   rows:sh.rows&&sh.rows.length?sh.rows:[{kind:"data",cells:["내용 없음"]}]
  }));
 
- const contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
   +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
   +'<Default Extension="xml" ContentType="application/xml"/>'
@@ -5181,25 +5256,25 @@ async function buildXlsxBlob(sheets){
   +normSheets.map(s=>`<Override PartName="/xl/worksheets/sheet${s.idx}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")
   +'</Types>';
 
- const rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
   +'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
   +'</Relationships>';
 
- const workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
   +'<sheets>'
   +normSheets.map(s=>`<sheet name="${xmlEsc(s.name)}" sheetId="${s.idx}" r:id="rId${s.idx}"/>`).join("")
   +'</sheets></workbook>';
 
- const wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
   +normSheets.map(s=>`<Relationship Id="rId${s.idx}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${s.idx}.xml"/>`).join("")
   +`<Relationship Id="rId${normSheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`
   +'</Relationships>';
 
  // styles: 0=default, 1=header(bold+fill+border+center), 2=data(border+center), 3=title(bold 13pt), 4=sum(bold+warmfill+border), 5=data-left(border+left+wrap)
- const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
   +'<fonts count="3">'
   +'<font><sz val="10"/><name val="맑은 고딕"/></font>'
@@ -5247,18 +5322,24 @@ const HWPX_NS_DECL='xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" '
  +'xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section" '
  +'xmlns:hc="http://www.hancom.co.kr/hwpml/2011/core" '
  +'xmlns:hh="http://www.hancom.co.kr/hwpml/2011/head" '
+ +'xmlns:hhs="http://www.hancom.co.kr/hwpml/2011/head" '
+ +'xmlns:hm="http://www.hancom.co.kr/hwpml/2011/master-page" '
  +'xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf" '
+ +'xmlns:dc="http://purl.org/dc/elements/1.1/" '
  +'xmlns:opf="http://www.idpf.org/2007/opf/" '
+ +'xmlns:ooxmlchart="http://www.hancom.co.kr/hwpml/2016/ooxmlchart" '
+ +'xmlns:epub="http://www.idpf.org/2007/ops" '
  +'xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"';
 
 function makeHwpxHeaderXml(){
  const langs=["HANGUL","LATIN","HANJA","JAPANESE","OTHER","SYMBOL","USER"];
  // 참조 문서(경운초 학년교육과정 HWPX)와 동일한 폰트 매핑: 0=굴림, 1=맑은 고딕, 2=HY울릉도M, 3=함초롬돋움
+ const ti=(w,pr,ct,sv)=>`<hh:typeInfo familyType="FCAT_GOTHIC" weight="${w}" proportion="${pr}" contrast="${ct}" strokeVariation="${sv}" armStyle="1" letterform="1" midline="1" xHeight="1"/>`;
  const fontList=[
-  '<hh:font id="0" face="굴림" type="TTF" isEmbedded="0"/>',
-  '<hh:font id="1" face="맑은 고딕" type="TTF" isEmbedded="0"/>',
-  '<hh:font id="2" face="HY울릉도M" type="TTF" isEmbedded="0"/>',
-  '<hh:font id="3" face="함초롬돋움" type="TTF" isEmbedded="0"/>'
+  '<hh:font id="0" face="굴림" type="TTF" isEmbedded="0">'+ti(6,0,0,1)+'</hh:font>',
+  '<hh:font id="1" face="맑은 고딕" type="TTF" isEmbedded="0"><hh:typeInfo familyType="FCAT_GOTHIC" weight="5" proportion="3" contrast="2" strokeVariation="0" armStyle="0" letterform="2" midline="0" xHeight="4"/></hh:font>',
+  '<hh:font id="2" face="HY울릉도M" type="TTF" isEmbedded="0">'+ti(6,0,0,1)+'</hh:font>',
+  '<hh:font id="3" face="함초롬돋움" type="TTF" isEmbedded="0">'+ti(6,4,0,1)+'</hh:font>'
  ].join("");
  const fonts=langs.map(l=>`<hh:fontface lang="${l}" fontCnt="4">${fontList}</hh:fontface>`).join("");
  const bf=(id,border,bg,opts={})=>{
@@ -5267,29 +5348,33 @@ function makeHwpxHeaderXml(){
   const col=opts.color||"#222222";
   const fill=bg==="none"?"":`<hc:fillBrush><hc:winBrush faceColor="${bg}" hatchColor="#999999" alpha="0"/></hc:fillBrush>`;
   return `<hh:borderFill id="${id}" threeD="0" shadow="0" centerLine="NONE" breakCellSeparateLine="0">`
+   +'<hh:slash type="NONE" Crooked="0" isCounter="0"/><hh:backSlash type="NONE" Crooked="0" isCounter="0"/>'
    +`<hh:leftBorder type="${lt}" width="${lw}" color="${col}"/>`
    +`<hh:rightBorder type="${rt}" width="${rw}" color="${col}"/>`
    +`<hh:topBorder type="${tt}" width="${tw}" color="${col}"/>`
    +`<hh:bottomBorder type="${bt}" width="${bw}" color="${col}"/>`
+   +'<hh:diagonal type="SOLID" width="0.12 mm" color="#000000"/>'
    +fill+`</hh:borderFill>`;
  };
  const cp=(id,h,bold,fontId=1,color="#000000")=>
-  `<hh:charPr id="${id}" height="${h}" textColor="${color}" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1">${bold?"<hh:bold/>":""}`
+  `<hh:charPr id="${id}" height="${h}" textColor="${color}" shadeColor="none" useFontSpace="0" useKerning="0" symMark="NONE" borderFillIDRef="1">`
   +`<hh:fontRef hangul="${fontId}" latin="${fontId}" hanja="${fontId}" japanese="${fontId}" other="${fontId}" symbol="${fontId}" user="${fontId}"/>`
   +'<hh:ratio hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>'
   +'<hh:spacing hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>'
   +'<hh:relSz hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>'
-  +'<hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/></hh:charPr>';
+  +'<hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>'
+  +(bold?"<hh:bold/>":"")+'</hh:charPr>';
  const pp=(id,align,ls,spPrev=0,spNext=0)=>
   `<hh:paraPr id="${id}" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="1" suppressLineNumbers="0" checked="0">`
   +`<hh:align horizontal="${align}" vertical="BASELINE"/>`
   +'<hh:heading type="NONE" idRef="0" level="0"/>'
   +'<hh:breakSetting breakLatinWord="KEEP_WORD" breakNonLatinWord="BREAK_WORD" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>'
+  +'<hh:autoSpacing eAsianEng="0" eAsianNum="0"/>'
   +`<hh:margin><hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="${spPrev}" unit="HWPUNIT"/><hc:next value="${spNext}" unit="HWPUNIT"/></hh:margin>`
   +`<hh:lineSpacing type="PERCENT" value="${ls}" unit="HWPUNIT"/>`
   +'<hh:border borderFillIDRef="1" offsetLeft="0" offsetRight="0" offsetTop="0" offsetBottom="0" connect="0" ignoreMargin="0"/></hh:paraPr>';
 
- return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +`<hh:head ${HWPX_NS_DECL} version="1.2" secCnt="1">`
   +'<hh:beginNum page="1" footnote="1" endnote="1" pic="1" tbl="1" equation="1"/>'
   +'<hh:refList>'
@@ -5464,7 +5549,7 @@ function makeHwpxBox(text,bg,contentWidth,tblId,pageBreak,onePage){
   +'</hp:subList><hp:cellAddr colAddr="0" rowAddr="0"/><hp:cellSpan colSpan="1" rowSpan="1"/>'
   +`<hp:cellSz width="${w}" height="${boxH}"/><hp:cellMargin left="${padLR}" right="${padLR}" top="${padTB}" bottom="${padTB}"/></hp:tc>`;
  return `<hp:p id="${++hwpxPid}" paraPrIDRef="${onePage?9:1}" styleIDRef="0" pageBreak="${pageBreak?1:0}" columnBreak="0" merged="0"><hp:run charPrIDRef="0">`
-  +`<hp:tbl id="${tblId}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="1" colCnt="1" cellSpacing="0" borderFillIDRef="${bfId}" noAdjust="0">`
+  +`<hp:tbl id="${tblId}" zOrder="${tblId}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="1" colCnt="1" cellSpacing="0" borderFillIDRef="${bfId}" noAdjust="0">`
   +`<hp:sz width="${w}" widthRelTo="ABSOLUTE" height="${boxH}" heightRelTo="ABSOLUTE" protect="0"/>`
   +'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="CENTER" vertOffset="0" horzOffset="0"/>'
   +`<hp:outMargin left="0" right="0" top="${outTop}" bottom="${outBot}"/><hp:inMargin left="${padLR}" right="${padLR}" top="${padTB}" bottom="${padTB}"/>`
@@ -5485,7 +5570,7 @@ function makeHwpxSubjectBanner(name,band,contentWidth,tblId,pageBreak){
   +'</hp:subList><hp:cellAddr colAddr="1" rowAddr="0"/><hp:cellSpan colSpan="1" rowSpan="1"/>'
   +`<hp:cellSz width="${w1}" height="1700"/><hp:cellMargin left="140" right="100" top="100" bottom="80"/></hp:tc>`;
  return `<hp:p id="${++hwpxPid}" paraPrIDRef="0" styleIDRef="0" pageBreak="${pageBreak?1:0}" columnBreak="0" merged="0"><hp:run charPrIDRef="0">`
-  +`<hp:tbl id="${tblId}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="1" colCnt="2" cellSpacing="0" borderFillIDRef="20" noAdjust="0">`
+  +`<hp:tbl id="${tblId}" zOrder="${tblId}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="0" rowCnt="1" colCnt="2" cellSpacing="0" borderFillIDRef="20" noAdjust="0">`
   +`<hp:sz width="${contentWidth}" widthRelTo="ABSOLUTE" height="1700" heightRelTo="ABSOLUTE" protect="0"/>`
   +'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
   +'<hp:outMargin left="0" right="0" top="140" bottom="80"/><hp:inMargin left="120" right="120" top="80" bottom="80"/>'
@@ -5564,7 +5649,7 @@ function makeHwpxTable(block,contentWidth,tblId,pageBreak,onePage){
  const outTop=onePage?20:(borderless?40:60);
  const outBot=onePage?60:(borderless?40:140);
  return `<hp:p id="${++hwpxPid}" paraPrIDRef="${onePage?11:0}" styleIDRef="0" pageBreak="${pageBreak?1:0}" columnBreak="0" merged="0"><hp:run charPrIDRef="0">`
-  +`<hp:tbl id="${tblId}" zOrder="0" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="${borderless||onePage?0:1}" rowCnt="${placedRows.length}" colCnt="${colCnt}" cellSpacing="0" borderFillIDRef="${tblBf}" noAdjust="0">`
+  +`<hp:tbl id="${tblId}" zOrder="${tblId}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="${borderless||onePage?0:1}" rowCnt="${placedRows.length}" colCnt="${colCnt}" cellSpacing="0" borderFillIDRef="${tblBf}" noAdjust="0">`
   +`<hp:sz width="${contentWidth}" widthRelTo="ABSOLUTE" height="${totalH}" heightRelTo="ABSOLUTE" protect="0"/>`
   +'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
   +`<hp:outMargin left="0" right="0" top="${outTop}" bottom="${outBot}"/><hp:inMargin left="${padLR}" right="${padLR}" top="${padTB}" bottom="${padTB}"/>`
@@ -5584,7 +5669,7 @@ async function buildHwpxFromHtml(html,title,landscape,opts={}){
  const secPr='<hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" outlineShapeIDRef="0" memoShapeIDRef="1" textVerticalWidthHead="0" masterPageCnt="0">'
   +'<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>'
   +'<hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>'
-   +'<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="1" hideFirstEmptyLine="0" showLineNumber="0"/>'
+   +'<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="0" hideFirstEmptyLine="1" showLineNumber="0"/>'
   +'<hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>'
   +`<hp:pagePr landscape="${landscape?"NARROWLY":"WIDELY"}" width="${pageW}" height="${pageH}" gutterType="LEFT_ONLY">`
    +`<hp:margin header="${mHF}" footer="${mHF}" gutter="0" left="${mLR}" right="${mLR}" top="${mTop}" bottom="${mBot}"/></hp:pagePr>`
@@ -5596,7 +5681,7 @@ async function buildHwpxFromHtml(html,title,landscape,opts={}){
   +'<hp:presentation effect="none" soundIDRef="" invertText="1" autoshow="0" showtime="0" applyto="WholeDoc"><hc:fillBrush><hc:gradation type="LINEAR" angle="0" centerX="50" centerY="0" step="100" colorNum="2" stepCenter="50" alpha="0"><hc:color value="#0000FF"/><hc:color value="#000000"/></hc:gradation></hc:fillBrush></hp:presentation>'
   +'</hp:secPr>';
  const firstP=`<hp:p id="${++hwpxPid}" paraPrIDRef="${onePage?11:0}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${onePage?7:0}">${secPr}<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl>${onePage?"":'<hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT" sideChar="-"/></hp:ctrl>'}</hp:run></hp:p>`;
- let tblId=1000;
+ let tblId=900000;
  let pendingPb=false;
  const bodyParts=[];
  blocks.forEach(b=>{
@@ -5620,31 +5705,31 @@ async function buildHwpxFromHtml(html,title,landscape,opts={}){
   }
  });
  const bodyXml=bodyParts.join("");
- const secXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+`<hs:sec ${HWPX_NS_DECL}>${firstP}${bodyXml}</hs:sec>`;
+ const secXml='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+`<hs:sec ${HWPX_NS_DECL}>${firstP}${bodyXml}</hs:sec>`;
  const prvText=blocks.filter(b=>b.type!=="pagebreak"&&b.type!=="spacer").map(b=>b.type==="table"?b.rows.map(r=>r.cells.map(c=>c.text.replace(/\n/g," ")).join("\t")).join("\n"):b.type==="subjbanner"?`${b.name} ${b.band}`:b.text).join("\n");
  const nowIso=new Date().toISOString().replace(/\.\d+Z$/,"Z");
  const enc=new TextEncoder();
 
- const hpf='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const hpf='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +`<opf:package ${HWPX_NS_DECL} version="" unique-identifier="" id="">`
   +`<opf:metadata><opf:title>${xmlEsc(title)}</opf:title><opf:language>ko</opf:language>`
-  +`<opf:meta name="creator" content="text">Dample+ 원클릭 교육과정 v46</opf:meta>`
+  +`<opf:meta name="creator" content="text">Dample+ 원클릭 교육과정 "+APP_VERSION+"</opf:meta>`
   +`<opf:meta name="CreatedDate" content="text">${nowIso}</opf:meta></opf:metadata>`
   +'<opf:manifest><opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>'
   +'<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/>'
   +'<opf:item id="settings" href="settings.xml" media-type="application/xml"/></opf:manifest>'
   +'<opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine></opf:package>';
- const container='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const container='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf">'
   +'<ocf:rootfiles><ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/>'
   +'<ocf:rootfile full-path="Preview/PrvText.txt" media-type="text/plain"/>'
   +'<ocf:rootfile full-path="META-INF/container.rdf" media-type="application/rdf+xml"/></ocf:rootfiles></ocf:container>';
- const version='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const version='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="0" buildNumber="1" os="1" xmlVersion="1.2" application="Dample+ 원클릭 교육과정" appVersion="1, 0, 0, 0"/>';
- const settings='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const settings='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"><ha:CaretPosition listIDRef="0" paraIDRef="0" pos="0"/>'
   +'<config:config-item-set name="PrintInfo"><config:config-item name="PrintAutoFootNote" type="boolean">false</config:config-item><config:config-item name="PrintAutoHeadNote" type="boolean">false</config:config-item><config:config-item name="PrintMethod" type="short">3</config:config-item><config:config-item name="OverlapSize" type="short">0</config:config-item><config:config-item name="PrintCropMark" type="short">0</config:config-item><config:config-item name="BinderHoleType" type="short">0</config:config-item><config:config-item name="ZoomX" type="short">100</config:config-item><config:config-item name="ZoomY" type="short">100</config:config-item></config:config-item-set></ha:HWPApplicationSetting>';
- const manifest='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+ const manifest='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
   +'<odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>';
 
  return buildZipArchive([
@@ -5886,8 +5971,22 @@ function _rebuildDynamicRows(tbl,headerCnt,footerCnt,rowsData,bfSpec){
  _reindexTable(tbl);
 }
 
+function _rowHeights(tbl){
+ return _getTrs(tbl).map(tr=>{
+  let rowH=0;
+  _getTcs(tr).forEach(tc=>{
+   const sp=_firstChild(tc,"cellSpan"), sz=_firstChild(tc,"cellSz");
+   if(sz&&(!sp||sp.getAttribute("rowSpan")==="1")){
+    const h=+sz.getAttribute("height")||0;
+    if(h>0&&(!rowH||h<rowH))rowH=h;
+   }
+  });
+  return rowH||1800;
+ });
+}
 /* [startRow, endRowExcl) 구간에서 colAddr의 셀을 단일 라벨로 전체 세로 병합 */
 function _mergeSingleSpan(tbl,startRow,endRowExcl,colAddr,label){
+ const rhs=_rowHeights(tbl);
  const trs=_getTrs(tbl);
  const span=endRowExcl-startRow;
  if(span<=0||startRow>=trs.length)return;
@@ -5897,8 +5996,8 @@ function _mergeSingleSpan(tbl,startRow,endRowExcl,colAddr,label){
   if(sp)sp.setAttribute("rowSpan",String(span));
   const sz=_firstChild(firstTc,"cellSz");
   if(sz){
-   const baseH=+sz.getAttribute("height")||1800;
-   sz.setAttribute("height",String(baseH*span));
+   const sumH=rhs.slice(startRow,Math.min(endRowExcl,rhs.length)).reduce((a,b)=>a+b,0);
+   sz.setAttribute("height",String(sumH||1800));
   }
   if(label!==undefined)_setCellLines(firstTc,label);
  }
@@ -5910,6 +6009,7 @@ function _mergeSingleSpan(tbl,startRow,endRowExcl,colAddr,label){
 
 /* [startRow, endRowExcl) 구간에서 groupKeys[i-startRow]가 연속 동일한 행들의 colAddr 셀을 세로 병합 */
 function _mergeByGroupKey(tbl,startRow,endRowExcl,colAddr,groupKeys){
+ const rhs=_rowHeights(tbl);
  const trs=_getTrs(tbl);
  let i=startRow;
  while(i<endRowExcl&&i<trs.length){
@@ -5924,8 +6024,8 @@ function _mergeByGroupKey(tbl,startRow,endRowExcl,colAddr,groupKeys){
     if(sp)sp.setAttribute("rowSpan",String(span));
     const sz=_firstChild(firstTc,"cellSz");
     if(sz){
-     const baseH=+sz.getAttribute("height")||1800;
-     sz.setAttribute("height",String(baseH*span));
+     const sumH=rhs.slice(i,Math.min(j,rhs.length)).reduce((a,b)=>a+b,0);
+     sz.setAttribute("height",String(sumH||1800));
     }
    }
    for(let r=i+1;r<j;r++){
@@ -5940,32 +6040,55 @@ function _mergeByGroupKey(tbl,startRow,endRowExcl,colAddr,groupKeys){
 /* 문서 전체 <hp:p>, <hp:tbl>, <hp:rect>, <hp:pic>의 id/instid 중복 방지 */
 function _assignUniqueIds(root){
  let seq=1000001;
- const seenP=new Set();
+ const seen=new Set();
+ const fresh=()=>{let v;do{v=String(seq++);}while(seen.has(v));return v;};
  elsByLocal(root,"p").forEach(p=>{
   const id=p.getAttribute("id");
-  if(!id||id==="0"||seenP.has(id)){
-   p.setAttribute("id",String(seq++));
-  }
-  seenP.add(p.getAttribute("id"));
+  if(!id||id==="0"||seen.has(id))p.setAttribute("id",fresh());
+  seen.add(p.getAttribute("id"));
  });
- let objSeq=2000001;
- const seenObj=new Set();
- ["tbl","rect","pic","container","line"].forEach(tag=>{
+ const seenInst=new Set();
+ let zSeq=1;const seenZ=new Set();
+ ["tbl","rect","pic","container","line","polygon","ellipse","curve","arc","compose","equation","ole","textart"].forEach(tag=>{
   elsByLocal(root,tag).forEach(el=>{
-   const id=el.getAttribute("id");
-   if(!id||seenObj.has(id)){
-    el.setAttribute("id",String(objSeq++));
+   if(el.hasAttribute("id")){
+    const id=el.getAttribute("id");
+    if(!id||id==="0"||seen.has(id))el.setAttribute("id",fresh());
+    seen.add(el.getAttribute("id"));
    }
-   seenObj.add(el.getAttribute("id"));
    if(el.hasAttribute("instid")){
     const iid=el.getAttribute("instid");
-    if(!iid||seenObj.has("i:"+iid)){
-     el.setAttribute("instid",String(objSeq++));
-    }
-    seenObj.add("i:"+el.getAttribute("instid"));
+    if(!iid||iid==="0"||seenInst.has(iid)){let v;do{v=String(seq++);}while(seenInst.has(v));el.setAttribute("instid",v);}
+    seenInst.add(el.getAttribute("instid"));
+   }
+   if(el.hasAttribute("zOrder")){
+    const z=el.getAttribute("zOrder");
+    if(z==null||z===""||seenZ.has(z)){while(seenZ.has(String(zSeq)))zSeq++;el.setAttribute("zOrder",String(zSeq));}
+    seenZ.add(el.getAttribute("zOrder"));
    }
   });
  });
+}
+function _setHpfMeta(hpf,title){
+ let out=hpf||"";
+ const escX=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const now=new Date(),pad=n=>String(n).padStart(2,"0");
+ const dt=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate())+"T"+pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds())+"Z";
+ const setMeta=(name,val)=>{
+  const re=new RegExp('(<opf:meta name="'+name+'"[^>]*>)[^<]*(</opf:meta>)');
+  const reSelf=new RegExp('<opf:meta name="'+name+'"[^>]*/>');
+  if(re.test(out))out=out.replace(re,"$1"+escX(val)+"$2");
+  else if(reSelf.test(out))out=out.replace(reSelf,'<opf:meta name="'+name+'">'+escX(val)+"</opf:meta>");
+  else if(out.includes("</opf:metadata>"))out=out.replace("</opf:metadata>",'<opf:meta name="'+name+'">'+escX(val)+"</opf:meta></opf:metadata>");
+ };
+ if(/<opf:title\s*\/>/.test(out))out=out.replace(/<opf:title\s*\/>/,"<opf:title>"+escX(title)+"</opf:title>");
+ else if(/<opf:title[^>]*>[^<]*<\/opf:title>/.test(out))out=out.replace(/<opf:title[^>]*>[^<]*<\/opf:title>/,"<opf:title>"+escX(title)+"</opf:title>");
+ else out=out.replace(/(<opf:metadata[^>]*>)/,"$1<opf:title>"+escX(title)+"</opf:title>");
+ setMeta("creator","Dample+ 원클릭 교육과정 "+APP_VERSION);
+ setMeta("ModifiedDate",dt);
+ if(!/name="CreatedDate"/.test(out))setMeta("CreatedDate",dt);
+ out=out.replace(/<opf:itemref([^>]*?)\/>/g,(m,a)=>/\blinear=/.test(a)?m:"<opf:itemref"+a+' linear="yes"/>');
+ return out;
 }
 
 /* 3~6학년 Ⅲ-2 연간시간운영표(19열)용 5개 교과 그룹 매핑 */
@@ -6285,8 +6408,8 @@ function _buildEvalTableParagraph(protoFieldTripP,doc,grade){
  const pos=_firstChild(tbl,"pos");
  if(pos)pos.setAttribute("treatAsChar","0");
 
- // 7열 너비 재조정 (합계 48220 유지 — 원본 A4 세로 표 너비와 100% 일치)
- const colWidths=[4000,4600,7200,8800,5200,14620,3800];
+ // 7열 너비 재조정 (합계 = 표 너비 47088)
+ const colWidths=[3906,4492,7031,8594,5078,14278,3709];
  _getTrs(tbl).forEach(tr=>{
   _getTcs(tr).forEach((tc,ci)=>{
    const sz=_firstChild(tc,"cellSz");
@@ -6294,6 +6417,7 @@ function _buildEvalTableParagraph(protoFieldTripP,doc,grade){
   });
  });
 
+ const _tsz=_firstChild(tbl,"sz");if(_tsz)_tsz.setAttribute("width",String(colWidths.reduce((a,b)=>a+b,0)));
  const hdr=_getTrs(tbl)[0];
  ["교과","영역","단원·평가요소","성취기준(2022)","평가방법","성취수준 (상·중·하)","시기"].forEach((h,ci)=>_setCell(hdr,ci,h));
 
@@ -6358,6 +6482,18 @@ async function buildCurriculumHwpxFromTemplate(grade){
 
  // Ⅴ-1 수행평가 표 복제용 원본 7열 표 스냅샷 (Ⅳ-4 수정 전 확보)
  const evalTableProtoP=P.sec4FieldTripP.cloneNode(true);
+ // F-01: sec3AutoHoursP와 sec3AutoDiffP가 같은 표(문단156/표25)를 가리키므로 복제해 분리
+ {
+  const srcP=P.sec3AutoHoursP;
+  const titleSrc=srcP.previousElementSibling;
+  const diffTitleP=titleSrc?titleSrc.cloneNode(true):null;
+  const diffP=srcP.cloneNode(true);
+  const ref=srcP.nextSibling;
+  if(diffTitleP){secRoot.insertBefore(diffTitleP,ref);_setDirectParaText(diffTitleP,"라. 과목별 증감 운영 계획");}
+  secRoot.insertBefore(diffP,ref);
+  P.sec3AutoDiffP=diffP;
+  T.sec3AutoDiffP=elsByLocal(diffP,"tbl")[0];
+ }
 
  // ===== [표지] =====
  // P000: 2026학년도 초록 배지
@@ -6629,25 +6765,26 @@ async function buildCurriculumHwpxFromTemplate(grade){
  _setCell(progTrs[1],1,gd.autonomy&&gd.autonomy.enabled?(gd.autonomy.desc||"학교자율시간 중심 탐구 활동"):(doc.slogan||"협력 프로젝트 중심 교육과정 재구성 운영"));
 
  // TBL#21: 자율화 시수 운영
+ const _bfRemap=spec=>{if(!spec)return spec;const out={};for(const k of Object.keys(spec)){const m=spec[k]||{};out[k]={"0":m["0"],"1":m["1"],"3":m["2"],"4":m["3"],"5":m["4"],"6":m["5"]};}return out;};
  let autoBaseSum=0, autoAnnSum=0;
  const autoRows=subjOnly.map(s=>{
   const b=+s.base||0, a=(+s.plan1||0)+(+s.plan2||0), d=a-b;
   autoBaseSum+=b;autoAnnSum+=a;
-  return {0:"교과",1:s.name,2:String(b),3:(d>0?"+":"")+d,4:String(a),5:b?Math.round((d/b)*100)+"%":"0%"};
+  return {0:"교과",1:s.name,3:String(b),4:(d>0?"+":"")+d,5:String(a),6:b?Math.round((d/b)*100)+"%":"0%"};
  });
- _rebuildDynamicRows(T.sec3AutoHoursP,1,2,autoRows,BF.sec3AutoHoursP);
+ _rebuildDynamicRows(T.sec3AutoHoursP,1,2,autoRows,_bfRemap(BF.sec3AutoHoursP));
  _mergeSingleSpan(T.sec3AutoHoursP,1,1+autoRows.length,0,"교과");
  const ahTrs=_getTrs(T.sec3AutoHoursP);
  const creB=+creObj.base||0, creA=cCurAnn, creD=creA-creB;
- _setCell(ahTrs[1+autoRows.length],2,String(creB));
- _setCell(ahTrs[1+autoRows.length],3,(creD>0?"+":"")+creD);
- _setCell(ahTrs[1+autoRows.length],4,String(creA));
- _setCell(ahTrs[1+autoRows.length],5,creB?Math.round((creD/creB)*100)+"%":"0%");
+ _setCell(ahTrs[1+autoRows.length],3,String(creB));
+ _setCell(ahTrs[1+autoRows.length],4,(creD>0?"+":"")+creD);
+ _setCell(ahTrs[1+autoRows.length],5,String(creA));
+ _setCell(ahTrs[1+autoRows.length],6,creB?Math.round((creD/creB)*100)+"%":"0%");
  const allB=autoBaseSum+creB, allA=autoAnnSum+creA, allD=allA-allB;
- _setCell(ahTrs[2+autoRows.length],2,String(allB));
- _setCell(ahTrs[2+autoRows.length],3,(allD>0?"+":"")+allD);
- _setCell(ahTrs[2+autoRows.length],4,String(allA));
- _setCell(ahTrs[2+autoRows.length],5,allB?Math.round((allD/allB)*100)+"%":"0%");
+ _setCell(ahTrs[2+autoRows.length],3,String(allB));
+ _setCell(ahTrs[2+autoRows.length],4,(allD>0?"+":"")+allD);
+ _setCell(ahTrs[2+autoRows.length],5,String(allA));
+ _setCell(ahTrs[2+autoRows.length],6,allB?Math.round((allD/allB)*100)+"%":"0%");
 
  // TBL#22: 과목별 증감 운영 계획
  const diffSubjs=gd.subjects.filter(s=>((+s.plan1||0)+(+s.plan2||0))!==(+s.base||0));
@@ -6655,12 +6792,16 @@ async function buildCurriculumHwpxFromTemplate(grade){
   ?diffSubjs.map((s,i)=>{
    const b=+s.base||0, a=(+s.plan1||0)+(+s.plan2||0), d=a-b;
    return {
-    0:String(i+1),1:s.name,2:String(b),3:String(a),4:(d>0?"+":"")+d,
-    5:d>0?`${s.name} 시수 증배를 통한 기초·탐구 역량 강화`:`${s.name} 시수 조정 및 ${gd.autonomy&&gd.autonomy.enabled?gd.autonomy.title:"교육과정 재구성"} 연계 운영`
+    0:String(i+1),1:s.name,3:String(b),4:String(a),5:(d>0?"+":"")+d,
+    6:d>0?`${s.name} 시수 증배를 통한 기초·탐구 역량 강화`:`${s.name} 시수 조정 및 ${gd.autonomy&&gd.autonomy.enabled?gd.autonomy.title:"교육과정 재구성"} 연계 운영`
    };
   })
-  :[{0:"1",1:"전 교과",2:String(allB),3:String(allA),4:"0",5:"2022 개정 교육과정 기준 시수 준수 운영"}];
- _rebuildDynamicRows(T.sec3AutoDiffP,2,0,diffRows,BF.sec3AutoDiffP);
+  :[{0:"1",1:"전 교과",3:String(allB),4:String(allA),5:"0",6:"2022 개정 교육과정 기준 시수 준수 운영"}];
+ _rebuildDynamicRows(T.sec3AutoDiffP,1,0,diffRows,_bfRemap(BF.sec3AutoDiffP));
+ {
+  const hdr=_getTrs(T.sec3AutoDiffP)[0];
+  _setCell(hdr,0,"과 목");_setCell(hdr,3,"기준시수");_setCell(hdr,4,"배당시수");_setCell(hdr,5,"증감");_setCell(hdr,6,"운영 방안");
+ }
 
  // ===== [Ⅳ-1. 교과 운영 계획 (2022 개정 실제 교과별 배너 + 성취기준·핵심아이디어)] =====
  const curBand=(typeof SUBJECT_CURRICULUM_2022!=="undefined"&&SUBJECT_CURRICULUM_2022[bKey])||{};
@@ -6881,7 +7022,7 @@ async function buildCurriculumHwpxFromTemplate(grade){
    data=enc.encode(prvText);
   }else if(name==="Contents/content.hpf"){
    let hpf=new TextDecoder("utf-8").decode(await zip.read(name));
-   hpf=hpf.replace(/<opf:title>[^<]*<\/opf:title>/,`<opf:title>${xmlEsc(docTitle)}</opf:title>`);
+   hpf=_setHpfMeta(hpf,docTitle);
    data=enc.encode(hpf);
   }else{
    data=await zip.read(name);
@@ -6914,7 +7055,6 @@ function _clonePageTablePara(protoP,isFirst){
  const tbl=elsByLocal(p,"tbl")[0];
  if(tbl){
   tbl.setAttribute("pageBreak","CELL");
-  tbl.setAttribute("repeatHeader","1");
   const pos=_firstChild(tbl,"pos");
   if(pos)pos.setAttribute("treatAsChar","0");
  }
@@ -7005,7 +7145,6 @@ async function buildAssessmentHwpxFromTemplate(grade,semScope="both"){
   tbl.appendChild(r2);
 
   let rowIdx=3;
-  let totalH=5500;
   grp.items.forEach(ev=>{
    const lv=ev.levels||{};
    const linkTxt=(ev.lessonLink&&ev.lessonLink.trim())
@@ -7038,7 +7177,6 @@ async function buildAssessmentHwpxFromTemplate(grade,semScope="both"){
    _setRowAddr(rb,rowIdx++);
    tbl.appendChild(rb);
 
-   totalH+=12500;
   });
 
   const rSum=rowSumProto.cloneNode(true);
@@ -7047,8 +7185,7 @@ async function buildAssessmentHwpxFromTemplate(grade,semScope="both"){
   tbl.appendChild(rSum);
 
   tbl.setAttribute("rowCnt",String(rowIdx));
-  const sz=_firstChild(tbl,"sz");
-  if(sz)sz.setAttribute("height",String(totalH+1500));
+  _reindexTable(tbl);
   secRoot.appendChild(pNode);
  });
 
@@ -7069,7 +7206,7 @@ async function buildAssessmentHwpxFromTemplate(grade,semScope="both"){
   else if(name==="Preview/PrvText.txt")data=enc.encode(prvText);
   else if(name==="Contents/content.hpf"){
    let hpf=new TextDecoder("utf-8").decode(await zip.read(name));
-   hpf=hpf.replace(/<opf:title>[^<]*<\/opf:title>/,`<opf:title>${xmlEsc(docTitle)}</opf:title>`);
+   hpf=_setHpfMeta(hpf,docTitle);
    data=enc.encode(hpf);
   }else data=await zip.read(name);
   outEntries.push({name,data,store:name==="mimetype"});
@@ -7255,8 +7392,7 @@ async function buildProgressHwpxFromTemplate(cls,semScope="both",subjectFilter="
 
   const totalRows=3+dataRows.length+1;
   tbl.setAttribute("rowCnt",String(totalRows));
-  const sz=_firstChild(tbl,"sz");
-  if(sz)sz.setAttribute("height",String(5800+dataRows.length*2200+1400));
+  _reindexTable(tbl);
   secRoot.appendChild(pNode);
  });
 
@@ -7278,7 +7414,7 @@ async function buildProgressHwpxFromTemplate(cls,semScope="both",subjectFilter="
   else if(name==="Preview/PrvText.txt")data=enc.encode(prvText);
   else if(name==="Contents/content.hpf"){
    let hpf=new TextDecoder("utf-8").decode(await zip.read(name));
-   hpf=hpf.replace(/<opf:title>[^<]*<\/opf:title>/,`<opf:title>${xmlEsc(docTitle)}</opf:title>`);
+   hpf=_setHpfMeta(hpf,docTitle);
    data=enc.encode(hpf);
   }else data=await zip.read(name);
   outEntries.push({name,data,store:name==="mimetype"});
@@ -7365,7 +7501,8 @@ function docPlanHtml(grade,semScope="both"){
    ${semCells}<td>${s.weekly}</td><td>${esc(s.publisher||"미선택")}</td></tr>`;
  }).join("");
  const sumPct=sumB>0?(((sumAnn-sumB)/sumB)*100).toFixed(1)+"%":"-";
- const capTxt=sems.map(sm=>`${sm}학기 확보 가능 시수 ${ann[sm].cap}시간(수업일 ${ann[sm].lessons.length}일)`).join(" · ");
+ const capTxt=sems.map(sm=>`${sm}학기 확보 가능 시수 ${ann[sm].cap}시간(운영일 ${ann[sm].lessons.length}일, 전일행사 제외 · 빈 칸 ${ann[sm].blankCells||0}개 포함)`).join(" · ")
+  +` · 법정 수업일수 ${typeof v47SchoolDays==="function"?v47SchoolDays().days:"-"}일(전일행사 포함, 190일 기준)`;
  const capExplain=sems.map(sm=>{
   const planSum=sm===1?sum1:sum2, diff=ann[sm].cap-planSum;
   return `${sm}학기 배당 합계 ${planSum}시간 · 확보 가능 ${ann[sm].cap}시간 · 차이 ${diff>0?"+":""}${diff}시간`
@@ -7395,7 +7532,7 @@ function docPlanHtml(grade,semScope="both"){
  }
  return `<h2>${grade}학년 ${semLbl} 교육과정 편제와 시간 배당 (2022 개정)</h2>
   <p>${capTxt} · 학교자율시간: ${gd.autonomy.enabled?`${esc(gd.autonomy.title)} (${gd.autonomy.hours}시간)`:"미편성"}</p>
-  <p>※ 기준시수 출처: 2022 개정 교육과정 학년군 기준시수(학교 편제 기준값으로 탑재). 학년별 배당은 학교 편제를 확인하세요. 자율화 증감율은 기준시수 대비 배당시수 증감 비율(교과별 ±20% 이내)입니다.</p>
+  <p>※ 기준시수 출처: 2022 개정 교육과정(교육부 고시 제2022-33호) 학년군 기준시수(학교 편제 기준값으로 탑재). 학년별 배당은 학교 편제를 확인하세요. 자율화 증감율은 기준시수 대비 배당시수 증감 비율(교과별 ±20% 이내)입니다.</p>
   <p>※ 학기별 시수 차이 설명: ${capExplain}. 배당 합계는 교과·창체·학교자율시간 학기 배당의 합이고, 확보 가능 시수는 학사일정 수업일수×요일별 교시로 실제 운영 가능한 시간입니다. 확보가 배당보다 많으면 여유분(행사·보충 운영)으로 정상이고, 적으면 부족이라 배당 감축이나 수업일·교시 조정이 필요합니다. 진도표 행 수(초과 보관 제외)는 학기 배당 합계와 같습니다(${sems.map(sm=>`${sm}학기 진도 ${classSemHours(cls,sm).progRows}행·배당 ${sm===1?sum1:sum2}시간`).join(" · ")}).</p>
   <table><thead><tr><th>영역</th><th>교과(군)</th><th>기준시수(연간)</th>${semScope==="both"?"<th>시수증감</th><th>배당시수(연간)</th><th>자율화 증감율</th>":""}${sems.map(sm=>`<th>${sm}학기 배당</th>`).join("")}<th>주당</th><th>출판사</th></tr></thead>
   <tbody>${rows}<tr class="sum-row"><td colspan="2">계</td><td>${sumB}</td>${semScope==="both"?`<td>${sumD>0?"+":""}${sumD}</td><td>${sumAnn}</td><td>${sumPct}</td>`:""}${sems.map(sm=>`<td>${sm===1?sum1:sum2}</td>`).join("")}<td>${sumW}</td><td>-</td></tr></tbody></table>
@@ -7715,7 +7852,7 @@ function docSafetyHtml(cls,semScope="both"){
  const semTotal=sm=>sum.rows.reduce((a,r)=>a+(sm===1?r.sem1:r.sem2),0);
  const summaryTable=`<table><thead><tr><th>7대 안전 영역</th><th>법정기준(연간)</th><th>허용범위(±20%)</th>${sems.map(sm=>`<th>${sm}학기</th>`).join("")}${semScope==="both"?"<th>연간합계</th><th>판정</th>":""}</tr></thead><tbody>
   ${sum.rows.map(r=>`<tr><td class="left"><b>${esc(r.name)}</b></td><td>${r.req}</td><td>${r.minAllowed}~${r.maxAllowed}</td>
-   ${sems.map(sm=>`<td>${sm===1?r.sem1:r.sem2}</td>`).join("")}${semScope==="both"?`<td><b>${r.actual}</b></td><td>${r.ok?"충족":r.actual>=r.minAllowed?"분산확인":"부족"}</td>`:""}</tr>`).join("")}
+   ${sems.map(sm=>`<td>${sm===1?r.sem1:r.sem2}</td>`).join("")}${semScope==="both"?`<td><b>${r.actual}</b></td><td>${r.over?"상한 초과":r.ok?"충족":r.actual>=r.minAllowed?"분산확인":"부족"}</td>`:""}</tr>`).join("")}
   <tr class="sum-row"><td>합계</td><td>51</td><td>51차시 이상</td>${sems.map(sm=>`<td>${semTotal(sm)}</td>`).join("")}${semScope==="both"?`<td>${sum.totalActual}</td><td>${sum.totalOk?"법정충족":"점검필요"}</td>`:""}</tr>
   </tbody></table>`;
 
@@ -7731,7 +7868,7 @@ function docSafetyHtml(cls,semScope="both"){
  const shownTotal=sems.reduce((a,sm)=>a+semTotal(sm),0);
  return `<h2>${cls.grade}학년 ${semLbl} 학교 안전교육 계획 (7대 표준안 · ${shownTotal}차시)</h2>
   <p>※ 기준 출처: 학교안전교육 7대 표준안 연간 51차시 기준(영역별 ±20% 조정 허용)으로 탑재한 값입니다.</p>
-  ${semScope==="both"?`<p>재난대비훈련(연 2종 이상 필수): ${sum.drills.length?sum.drills.map(esc).join(", "):"미등록"}</p>`:`<p>법정 51차시 판정은 연간 합계 기준입니다. 이 문서는 ${semLbl} 배정분만 담았습니다.</p>`}
+  ${semScope==="both"?`<p>재난대비훈련(연 2종 이상 필수, 같은 종류 중복은 1종): ${sum.drills.length?sum.drills.map(esc).join(", "):"미등록"} — 종류 ${(sum.drillKinds||[]).length}종${sum.drillsOk?"":" (2종 미만)"}</p>`:`<p>법정 51차시 판정은 연간 합계 기준입니다. 이 문서는 ${semLbl} 배정분만 담았습니다.</p>`}
   ${summaryTable}
   <h3>${semLbl} 안전교육 7대 표준안 세부 지도 계획</h3>
   <table><thead><tr><th>영역</th><th>학기</th><th>중분류</th><th>과목</th><th>단원</th><th>학습 내용</th><th>쪽수</th><th>일시</th></tr></thead>
@@ -7743,7 +7880,7 @@ function docTopicsHtml(cls,semScope="both"){
  const list=getTopicSummary(cls);
  const sems=semListOf(semScope), semLbl=semLabelOf(semScope);
  const sumTbl=`<table><thead><tr><th>구분</th><th>범교과·의무교육 주제</th><th>요구시수(연간)</th>${sems.map(sm=>`<th>${sm}학기</th>`).join("")}${semScope==="both"?"<th>연간합계</th><th>판정</th>":""}</tr></thead><tbody>
-  ${list.map(t=>`<tr><td>${esc(t.cat||"범교과")}</td><td class="left"><b>${esc(t.name)}</b>${t.recommended?` <span class="pill info">권장 ${t.recommended}시간</span>`:""}${t.source?`<div class="small" style="margin-top:2px">${esc(t.source)}</div>`:""}</td><td>${t.req}</td>${sems.map(sm=>`<td>${sm===1?t.sem1:t.sem2}</td>`).join("")}${semScope==="both"?`<td><b>${t.actual}</b></td><td>${t.notApplicable?"적용 제외":t.lack===0?"충족":t.unconfirmed?"기준 미확인 ("+t.lack+"시간)":t.lack+"시간 부족"}</td>`:""}</tr>`).join("")}
+  ${list.map(t=>`<tr><td>${esc(t.cat||"범교과")}</td><td class="left"><b>${esc(t.name)}</b>${t.name==="소프트웨어교육"?` <span class="pill info">학년군 합산 34시간 기준</span>`:t.recommended?` <span class="pill info">권장 ${t.recommended}시간</span>`:""}${t.emptyApplicable?` <span class="pill warn">적용 학년 미지정 — 의무 소실 주의</span>`:""}${t.source?`<div class="small" style="margin-top:2px">${esc(t.source)}</div>`:""}</td><td>${t.req}</td>${sems.map(sm=>`<td>${sm===1?t.sem1:t.sem2}</td>`).join("")}${semScope==="both"?`<td><b>${t.actual}</b></td><td>${t.notApplicable?"적용 제외":t.lack===0?"충족":t.unconfirmed?"기준 미확인 ("+t.lack+"시간)":t.lack+"시간 부족"}</td>`:""}</tr>`).join("")}
   </tbody></table>`;
  const details=list.map(t=>{
   const all=sems.flatMap(sm=>(sm===1?t.items1:t.items2).map(p=>({...p,sem:sm})));
@@ -7753,7 +7890,7 @@ function docTopicsHtml(cls,semScope="both"){
    ${all.map(p=>`<tr><td>${p.sem}학기</td><td>${lessonKoreanWhen(cls,p.sem,p.subject,p.seq)}</td><td>${esc(p.subject)}</td><td>${esc(p.unit||"")}</td><td class="left">${esc(p.title)}</td><td>${p.seq}차시</td></tr>`).join("")||'<tr><td colspan="6">배정된 차시가 없습니다.</td></tr>'}
    </tbody></table>`;
  }).join("");
- return `<h2>${cls.grade}학년 ${semLbl} 범교과 학습주제 및 법정의무교육 지도 계획</h2><p>※ 요구시수 출처: 앱에 탑재된 법정의무·범교과 현장 기준값입니다. 제출 전 학교·교육청 지침으로 최종 확인하세요.</p>${sumTbl}${details}`;
+ return `<h2>${cls.grade}학년 ${semLbl} 범교과 학습주제 및 법정의무교육 지도 계획</h2><p>※ 요구시수 출처: 앱에 탑재된 법정의무·범교과 현장 기준값입니다. 제출 전 학교·교육청 지침으로 최종 확인하세요. 사제동행행복시간은 범교과 의무 항목이 아닌 학교특색 예시라 기준표에서 제외하고 점검 제외가 기본값입니다(전체 ${list.length}종 중 의무·범교과 기준 ${list.filter(t=>t.name!=="사제동행행복시간").length}종).</p>${sumTbl}${details}`;
 }
 
 function docProgressHtml(cls,sem){
@@ -7867,9 +8004,9 @@ function docProjectsHtml(grade,semScope="both"){
  if(!projects.length)return `<h2>${grade}학년 ${semLbl} 프로젝트 학습 계획</h2><p>${semLbl}에 등록된 프로젝트가 없습니다.</p>`;
  return `<h2>${grade}학년 ${semLbl} 교육과정 재구성·프로젝트 학습 계획 (총 ${projects.length}건)</h2>`
   +`<table><thead><tr><th>순</th><th>프로젝트 주제</th><th>시기</th><th>목표/묶인 차시</th><th>핵심역량</th></tr></thead><tbody>
-   ${projects.map((pr,i)=>`<tr><td>${i+1}</td><td class="left"><b>${esc(pr.title)}</b></td><td>${esc(pr.term||"1학기")}</td><td>${pr.ids.length}/${pr.target}차시</td><td>${esc(pr.competency||"")}</td></tr>`).join("")}
+   ${projects.map((pr,i)=>{const ok=projectItems(cls,pr).length;const broken=(pr.ids||[]).length-ok;return `<tr><td>${i+1}</td><td class="left"><b>${esc(pr.title)}</b></td><td>${esc(pr.term||"1학기")}</td><td>${ok}/${pr.target}차시${broken?` (깨진 연결 ${broken}건)`:""}</td><td>${esc(pr.competency||"")}</td></tr>`;}).join("")}
   </tbody></table>`
-  +projects.map((pr,i)=>`<h3>${i+1}. ${esc(pr.title)} (${pr.ids.length}/${pr.target}차시)</h3>
+  +projects.map((pr,i)=>`<h3>${i+1}. ${esc(pr.title)} (${projectItems(cls,pr).length}/${pr.target}차시${(pr.ids||[]).length-projectItems(cls,pr).length?` · 깨진 연결 ${(pr.ids||[]).length-projectItems(cls,pr).length}건은 표에서 제외됨`:""})</h3>
    <table><thead><tr><th>학기</th><th>과목</th><th>차시</th><th>단원</th><th>학습내용</th></tr></thead><tbody>
    ${projectItems(cls,pr).map(p=>`<tr><td>${p._sem}학기</td><td>${esc(p.subject)}</td><td>${p.seq}</td><td>${esc(p.unit||"")}</td><td class="left">${esc(p.title)}</td></tr>`).join("")||'<tr><td colspan="5">묶인 차시가 없습니다.</td></tr>'}
    </tbody></table>`).join("");
@@ -8598,7 +8735,7 @@ function buildDocHtml(kind,opts={}){
   case "teachers":return `<h1>${esc(S.school.name)} 전담교사별 시간표 (${semLbl})</h1>`+sems.map((sm,i)=>(i?'<div class="page-break"></div>':"")+docTeachersHtml(sm)).join("");
   case "rooms":return `<h1>${esc(S.school.name)} 특별실별 시간표 (${semLbl})</h1>`+sems.map((sm,i)=>(i?'<div class="page-break"></div>':"")+docRoomsHtml(sm)).join("");
   case "annual":return `<h1>${esc(S.school.name)} 연간시간표 (${semLbl})</h1>`+docAnnualHtml(cls,sem,semScope);
-  case "weekly":return docWeeklyHtml(cls,sem,opts.weekStart,opts);
+  case "weekly":return sems.map((sm,i)=>(i?'<div class="page-break"></div>':"")+docWeeklyHtml(cls,sm,opts.weekStart&&sems.length===1?opts.weekStart:undefined,opts)).join("");
   case "creative":return `<h1>${esc(S.school.name)} ${g}학년 창체 운영계획 (${semLbl})</h1>`+docCreativeHtml(g,semScope);
   case "safety":return `<h1>${esc(S.school.name)} ${g}학년 ${semLbl} 학교안전교육(51차시)</h1>`+docSafetyHtml(cls,semScope);
   case "topics":return `<h1>${esc(S.school.name)} ${g}학년 ${semLbl} 범교과 지도계획</h1>`+docTopicsHtml(cls,semScope);
@@ -8944,7 +9081,7 @@ async function fillSchoolHwpxTemplate(file){
     if(changed){ts[0].textContent=out;ts.slice(1).forEach(t=>t.textContent="");}
    });
    let xml=new XMLSerializer().serializeToString(doc);
-   if(!xml.startsWith("<?xml"))xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+xml;
+   if(!xml.startsWith("<?xml"))xml='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+xml;
    data=enc.encode(xml);
   }
   entries.push({name,data,store:name==="mimetype"});
@@ -13074,13 +13211,18 @@ function auditHoursState(state,grade){
    const pl=sem===1?+x.plan1||0:+x.plan2||0, ac=counts[x.name]||0;
    return {name:x.name,plan:pl,actual:ac,diff:ac-pl};
   }).filter(x=>x.diff<0);
-  return {sem,cap,plan,diff:cap-plan,counts,deficits,
+  const capAssigned=Object.values(counts).reduce((a,b)=>a+b,0);
+  return {sem,cap,capTotal:cap,capAssigned,blankCells:Math.max(0,cap-capAssigned),plan,diff:cap-plan,counts,deficits,
    deficitTotal:deficits.reduce((a,x)=>a-x.diff,0)};
  });
  const cap=sems.reduce((a,x)=>a+x.cap,0), plan=sems.reduce((a,x)=>a+x.plan,0);
- return {grade,sems,cap,plan,diff:cap-plan,
+ return {grade,sems,cap,capTotal:cap,
+  capAssigned:sems.reduce((a,x)=>a+x.capAssigned,0),
+  blankCells:sems.reduce((a,x)=>a+x.blankCells,0),
+  plan,diff:cap-plan,
   structuralLack:sems.some(x=>x.cap<x.plan),
-  deficitTotal:sems.reduce((a,x)=>a+x.deficitTotal,0)};
+  deficitTotal:sems.reduce((a,x)=>a+x.deficitTotal,0),
+  deficitTotalRep:sems.reduce((a,x)=>a+x.deficitTotal,0)};
 }
 function auditHours(grade){
  grade=String(grade||curGradeStr());
@@ -13089,15 +13231,18 @@ function auditHours(grade){
   cls:c,label:classLabel(c),
   sems:[1,2].map(sm=>classSemHours(c,sm))
  }));
- return {...base,perClass};
+ const deficitTotalAll=perClass.reduce((a,x)=>a+x.sems.reduce((b,h)=>b+h.deficitTotal,0),0);
+ const blankCellsAll=perClass.reduce((a,x)=>a+x.sems.reduce((b,h)=>b+(h.blankCells||0),0),0);
+ return {...base,perClass,deficitTotalAll,blankCellsAll};
 }
 function auditHoursHtml(grade){
  const a=auditHours(grade);
- const rows=a.sems.map(x=>`<tr><td>${x.sem}학기</td><td>${x.cap}</td><td>${x.plan}</td>
+ const rows=a.sems.map(x=>`<tr><td>${x.sem}학기</td><td>${x.cap}${x.blankCells?` (빈 칸 ${x.blankCells})`:""}</td><td>${x.plan}</td>
   <td><b>${x.diff>0?"+":""}${x.diff}</b> (${hoursDiffLabel(x.diff)})</td>
   <td class="left">${x.deficits.length?x.deficits.map(d=>`${esc(d.name)} ${d.diff}`).join(", "):"부족 교과 없음"}</td></tr>`).join("");
  return `<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">확보·계획 감사 (auditHours · ${grade}학년, 5·8단계 동일 기준)</h3>
-  <div class="tbl-wrap"><table><thead><tr><th>학기</th><th>확보</th><th>계획</th><th>차이</th><th>부족 교과</th></tr></thead>
+  <p class="small">확보는 대표 학급 운영 가능 칸 수이며 빈 연간 칸 ${a.blankCells}개가 포함됩니다(빈 칸은 아직 과목이 배정되지 않은 칸이라 실제 배정 확보는 ${a.capAssigned}시간). 교과별 부족 합계는 대표 학급 ${a.deficitTotalRep}시간, 전 학급 합계 ${a.deficitTotalAll}시간입니다.</p>
+  <div class="tbl-wrap"><table><thead><tr><th>학기</th><th>확보(대표 학급)</th><th>계획</th><th>차이</th><th>부족 교과(대표 학급)</th></tr></thead>
   <tbody>${rows}<tr class="sum-row"><td>연간</td><td>${a.cap}</td><td>${a.plan}</td><td>${a.diff>0?"+":""}${a.diff}</td>
   <td class="left">${a.structuralLack?"확보가 계획보다 적어 자동맞추기로 해결 불가 — 아래 확보 선택지에서 결정하세요":"구조적 부족 없음"}</td></tr></tbody></table></div></div>`;
 }
@@ -13351,6 +13496,12 @@ async function verifyHwpxOrThrow(blob,label){
 function tsvCell(v){return String(v??"").replace(/[\t\r\n]+/g," ").trim();}
 function toTsv(rows){return rows.map(r=>r.map(tsvCell).join("\t")).join("\n");}
 async function copyTextWithFallback(text,label){
+ const lines=String(text||"").split(/\r?\n/).filter(x=>x.trim());
+ if(lines.length<=1){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText("");}catch(e){}
+  showToast(`⚠ ${label}: 복사할 데이터 행이 없어 복사하지 않았습니다. 클립보드를 비웠으니 이전 내용을 붙여넣지 마세요.`,"warn");
+  render();return false;
+ }
  try{
   if(navigator.clipboard&&navigator.clipboard.writeText){
    await navigator.clipboard.writeText(text);
@@ -13801,6 +13952,7 @@ function gatedExport(fn,label){
    try{return await fn(...args);}finally{exportGatePrefix="";}
   };
   modalState={type:"exportGate",issues,label};
+  showToast("");
   render();
  };
 }
@@ -14078,7 +14230,7 @@ function bindV36(){
    }
    else if(kind==="progress"){const r=neisProgressTsv();save();await copyTextWithFallback(r.tsv,`과목별 진도 ${r.added}차시 TSV`);}
    else if(kind==="progress-new"){const r=neisProgressTsv(null,true);save();
-    if(!r.added){showToast("새로 복사할 진도 차시가 없습니다(이미 복사됨).","warn");render();}
+    if(!r.added){try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText("");}catch(e){}showToast("새로 복사할 진도 차시가 없습니다(이미 복사됨). 클립보드를 비웠습니다.","warn");render();}
     else await copyTextWithFallback(r.tsv,`진도 증분 ${r.added}차시 TSV`);}
    else if(kind==="records-subject")await copyTextWithFallback(neisRecordsBySubjectTsv(),"누가기록 과목별 묶음 TSV");
    else if(kind==="timetable")await copyTextWithFallback(neisTimetableTsv(),"기초시간표 TSV");
@@ -14188,6 +14340,7 @@ function aiFixAllRows(grade){
  const cls=aiFixRepClass(grade), rows=[];
  [1,2].forEach(sem=>(curClassSem(cls,sem).progress||[]).forEach(p=>{
   if(p.excess)return;
+  if(/진단검사|기초학력/.test(String(p.unit||"")+" "+String(p.title||"")))return;
   rows.push({sem,p,key:aiFixLessonKey(sem,p)});
  }));
  return rows;
@@ -14253,6 +14406,8 @@ function aiFixValidateLackProposals(raw,grade,lack,candidates){
   const type=pr.type==="new"?"new":"link";
   const cand=candMap.get(String(pr.lessonKey||""));
   if(!cand)return reject("후보에 없는 차시 id: "+String(pr.lessonKey||"(빈 값)"));
+  if(/진단검사|기초학력/.test(String(cand.p.unit||"")+" "+String(cand.p.title||"")))
+   return reject("기초학력 진단검사 차시는 보강 후보로 쓸 수 없습니다");
   const dedupe=kind+"|"+itemName+"|"+cand.key;
   if(seen.has(dedupe))return reject("중복 제안: "+item.label+" · "+cand.key);
   if((perItem[dedupe.split("|").slice(0,2).join("|")]||0)>=item.lack)
@@ -14809,18 +14964,18 @@ function buildReportItems(){
   ev.items.filter(it=>it.state==="warn"&&it.id!=="origin").forEach(it=>
    push("check",`evw-${g}-${it.id}`,`${g}학년 ${it.name} (확인 필요)`,it.msg,it.tab,
     it.id==="topics"||it.id==="safety"?"ai-lacks":"",{grade:g}));
-  const cls=classesOfGrade(g)[0];
-  if(cls){
-   getTopicSummary(cls).filter(t=>t.lack>0).forEach(t=>{
-    if(t.unconfirmed)push("check",`topic-unconf-${g}-${t.name}`,`${g}학년 ${t.name} 기준 확인 필요`,
+  classesOfGrade(g).forEach(cls=>{
+   const lbl=classLabel(cls);
+   getTopicSummary(cls).filter(t=>t.lack>0&&!t.notApplicable).forEach(t=>{
+    if(t.unconfirmed)push("check",`topic-unconf-${g}-${cls.classNo}-${t.name}`,`${lbl} ${t.name} 기준 확인 필요`,
      `${t.actual}/${t.req}시간 · ${t.confirmNote||t.source||"학년 적용·요구시수 확인 필요"}`,5,"policy-topic",{grade:g,topic:t.name});
-    else push("rule",`topic-${g}-${t.name}`,`${g}학년 범교과 ${t.name} ${t.lack}시간 부족`,
+    else push("rule",`topic-${g}-${cls.classNo}-${t.name}`,`${lbl} 범교과 ${t.name} ${t.lack}시간 부족`,
      `${t.actual}/${t.req}시간 · 출처: ${t.source||"학교 편성값"}`,5,"ai-lacks",{grade:g,topic:t.name});
    });
    const saf=getSafetySummary(cls);
-   if(!saf.totalOk)push("rule",`safety-${g}`,`${g}학년 안전교육 ${saf.totalActual}/51차시`,
-    "영역별 하한·학기 분산·재난훈련 2종까지 함께 봅니다. 출처: 교육부고시 제2021-21호",5,"ai-lacks",{grade:g});
-  }
+   if(!saf.totalOk)push("rule",`safety-${g}-${cls.classNo}`,`${lbl} 안전교육 ${saf.totalActual}/51차시`,
+    "영역별 하한·상한(+20%)·학기 분산·재난훈련 2종까지 함께 봅니다. 출처: 교육부고시 제2021-21호",5,"ai-lacks",{grade:g});
+  });
  });
  exportGateIssues().filter(x=>x.kind==="필수열 빈칸").forEach((x,i)=>
   push("block","gate-blank-"+i,x.msg,"문서 제작 전 채워야 합니다.",0,
@@ -14865,7 +15020,7 @@ function reportModalHtml(){
   <div class="modal-head"><h3>부족 리포트 — 제출 차단 ${sum.block}건 · 규정 부족 ${sum.rule}건 · 확인 필요 ${sum.check}건${sum.held?` · 보류 ${sum.held}건`:""}</h3>
   <button type="button" class="btn sm sub" id="closeModalBtn">닫기</button></div>
   <div class="modal-body">
-   <div class="notice info" style="text-align:left"><b>규정 정책 (학교 결정)</b><br>
+   <div class="notice info" style="text-align:left"><b>건수 의미:</b> 리포트는 학년·학급·종목 단위 상세 항목 수이고, 문서 게이트는 제출을 막는 사유 수, 종합평가는 학년별 점검 항목 수라 서로 다를 수 있습니다. 같은 부족이 상세 항목과 종합 항목에 함께 보일 수 있습니다.<br><b>규정 정책 (학교 결정)</b><br>
     <label style="display:inline-flex;gap:6px;align-items:center;margin:6px 14px 0 0">
      <input type="checkbox" id="policyDoubleCount" ${pol.doubleCount!==false?"checked":""}>
      안전+범교과 중복 계상 허용 (교육부 통합 운영 시 시수 인정)</label>
@@ -17464,6 +17619,7 @@ ${esc(s.draft.lessonLink)}
     AI로 평가틀 생성 ${hasKey ? "(모델: " + esc(geminiModel()) + ", 실패한 슬롯은 규칙 기반 대체)" : "(API 키 없음 — 규칙 기반 생성)"}</label>
    <p class="small">대상 슬롯 ${slotCount}건${m.useAi && hasKey ? " · 예상 AI 호출 " + slotCount + "회" : ""}.
     창체·학교자율시간은 영역 평가 대상에서 제외합니다(기존 영역별 추천에서 따로 만들 수 있습니다).</p>
+   ${slotCount===0&&m.onlyMissing?'<div class="notice info" style="text-align:left">이미 전 영역·전 학기에 평가가 채워져 있어 만들 슬롯이 없습니다. 기존 평가를 새 추천으로 교체하려면 위 [누락된 영역·학기만 만들기] 체크를 푸세요.</div>':""}
    <div class="inline-row" style="margin-top:14px;gap:8px">
     <button type="button" class="btn good" id="v43EvalBatchStart" ${slotCount ? "" : "disabled"}>전 영역 평가 만들기 (미리보기)</button>
     <button type="button" class="btn sub" id="v43EvalBatchClose">닫기</button>
@@ -19357,7 +19513,10 @@ function markNeisCopied(result){
 }
 window.markNeisCopied=markNeisCopied;
 async function v43CopyNeisProgress(result,label){
- if(!result.added){showToast("새로 복사할 진도 차시가 없습니다(이미 복사 성공으로 표시됨).","warn");render();return false;}
+ if(!result.added){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText("");}catch(e){}
+  showToast("새로 복사할 진도 차시가 없습니다(이미 복사 성공으로 표시됨). 클립보드를 비웠으니 이전 내용을 붙여넣지 마세요.","warn");render();return false;
+ }
  const ok=await copyTextWithFallback(result.tsv,`${label} ${result.added}차시 TSV`);
  if(ok){
   const n=markNeisCopied(result);
@@ -20112,7 +20271,7 @@ getTopicSummary=function(cls){
  const g=String((cls||curClass()).grade);
  if(g!=="5"&&g!=="6")return rows;
  const sw=rows.find(t=>t.name==="소프트웨어교육");
- if(!sw||sw.notApplicable||sw.lack<=0)return rows;
+ if(!sw||sw.notApplicable||sw.lack<=0||sw.userReq!=null)return rows;
  try{
   _v44TopicGuard=true;
   const other=classesOfGrade(g==="5"?"6":"5")[0];
@@ -20146,8 +20305,8 @@ buildReportItems=function(){
  /* 확정 부족이 없는 학년의 범교과 확인 항목은 아래 통합 항목으로 대신한다 */
  items=items.filter(i=>{
   const m=String(i.id).match(/^evw-(\d)-topics$/);if(!m)return true;
-  try{const cls=classesOfGrade(m[1])[0];
-   return getTopicSummary(cls).some(t=>t.lack>0&&!t.unconfirmed&&!t.notApplicable);
+  try{
+   return classesOfGrade(m[1]).some(cls=>getTopicSummary(cls).some(t=>t.lack>0&&!t.unconfirmed&&!t.notApplicable));
   }catch(e){return true;}
  });
  const unconf=items.filter(i=>String(i.id).startsWith("topic-unconf-"));
@@ -20155,7 +20314,7 @@ buildReportItems=function(){
   const names=[...new Set(unconf.map(i=>i.topic).filter(Boolean))];
   items=items.filter(i=>!String(i.id).startsWith("topic-unconf-"));
   items.push({id:"v44-topic-unconfirmed",sev:"check",tab:5,grade:"",
-   title:`범교과 기준 미확인 ${names.length}종 — 확정 부족 판정에서 제외됨`,
+   title:`범교과 기준 미확인 ${names.length}종 · 학급×종목 ${unconf.length}건 — 확정 부족 판정에서 제외됨`,
    detail:`${names.join(", ")} — 공식 요구시수가 확인되지 않은 학교 편성값·권장값이라 오류로 판정하지 않습니다. 학교·교육청 지침으로 확인한 뒤 6단계 범교과 표에서 학년별로 '점검 반영'으로 켜면 부족으로 판정됩니다.`});
  }
  try{
@@ -20280,7 +20439,8 @@ function v45SanitizeSectionDoc(doc){
       문단마다 요소가 있는 원본 형태를 유지하고, 없는 문단에도 빈 태그를 넣는다.
     - 문단/표/개체 id, instid, zOrder, cellAddr는 원본 값을 건드리지 않는다.
       (v45의 전역 재부여가 원본과 달라지는 지점이었다) */
- v45Desc(root,"linesegarray").forEach(n=>{while(n.firstChild)n.removeChild(n.firstChild);});
+ /* F-03: 텍스트가 바뀐 문단은 빌더가 linesegarray를 제거했으므로 빈 태그를 넣고,
+    바뀌지 않은 문단의 원본 lineseg는 보존한다 */
  v45Desc(root,"p").forEach(p=>{
   if(!v45Kids(p,"linesegarray").length){
    const ns=p.namespaceURI||"http://www.hancom.co.kr/hwpml/2011/paragraph";
@@ -20316,6 +20476,97 @@ function v45SanitizeSectionDoc(doc){
   if(trs.length&&+tbl.getAttribute("rowCnt")!==trs.length)tbl.setAttribute("rowCnt",String(trs.length));
   if(maxCol&&+tbl.getAttribute("colCnt")!==maxCol)tbl.setAttribute("colCnt",String(maxCol));
  });
+ /* F-05/F-07: 루트 네임스페이스 14종 보완, secPr memoShape/presentation 보완 */
+ {
+  const NS={"ha":"http://www.hancom.co.kr/hwpml/2011/app","hp":"http://www.hancom.co.kr/hwpml/2011/paragraph","hp10":"http://www.hancom.co.kr/hwpml/2011/paragraph","hs":"http://www.hancom.co.kr/hwpml/2011/section","hc":"http://www.hancom.co.kr/hwpml/2011/core","hh":"http://www.hancom.co.kr/hwpml/2011/head","hhs":"http://www.hancom.co.kr/hwpml/2011/head","hm":"http://www.hancom.co.kr/hwpml/2011/master-page","hpf":"http://www.hancom.co.kr/schema/2011/hpf","dc":"http://purl.org/dc/elements/1.1/","opf":"http://www.idpf.org/2007/opf/","ooxmlchart":"http://www.hancom.co.kr/hwpml/2016/ooxmlchart","epub":"http://www.idpf.org/2007/ops","config":"urn:oasis:names:tc:opendocument:xmlns:config:1.0"};
+  for(const [k,v] of Object.entries(NS)){
+   if(!root.getAttribute("xmlns:"+k))root.setAttribute("xmlns:"+k,v);
+  }
+  const secPr=v45Desc(root,"secPr")[0];
+  if(secPr&&secPr.getAttribute("memoShapeIDRef")==="0")secPr.setAttribute("memoShapeIDRef","1");
+  if(!v45Kids(root,"presentation").length){
+   const ns=root.namespaceURI||"http://www.hancom.co.kr/hwpml/2011/section";
+   const pres=doc.createElementNS(ns,"hs:presentation");
+   pres.setAttribute("showMode","SLIDE_SHOW_ALL");
+   root.appendChild(pres);
+  }
+  if(typeof _assignUniqueIds==="function")_assignUniqueIds(root);
+ }
+ return doc;
+}
+function v45TruncPrv(t){
+ let out=String(t||"").replace(/\r\n|\r|\n/g,"\r\n");
+ if(out.length>1023)out=out.slice(0,1023);
+ if(out.endsWith("\r"))out=out.slice(0,-1);
+ return out;
+}
+function v45NormalizeHeaderDoc(doc){
+ const root=doc.documentElement;
+ const NS={"ha":"http://www.hancom.co.kr/hwpml/2011/app","hp":"http://www.hancom.co.kr/hwpml/2011/paragraph","hp10":"http://www.hancom.co.kr/hwpml/2011/paragraph","hs":"http://www.hancom.co.kr/hwpml/2011/section","hc":"http://www.hancom.co.kr/hwpml/2011/core","hh":"http://www.hancom.co.kr/hwpml/2011/head","hhs":"http://www.hancom.co.kr/hwpml/2011/head","hm":"http://www.hancom.co.kr/hwpml/2011/master-page","hpf":"http://www.hancom.co.kr/schema/2011/hpf","dc":"http://purl.org/dc/elements/1.1/","opf":"http://www.idpf.org/2007/opf/","ooxmlchart":"http://www.hancom.co.kr/hwpml/2016/ooxmlchart","epub":"http://www.idpf.org/2007/ops","config":"urn:oasis:names:tc:opendocument:xmlns:config:1.0"};
+ for(const [k,v] of Object.entries(NS))if(!root.getAttribute("xmlns:"+k))root.setAttribute("xmlns:"+k,v);
+ const refList=v45Kids(root,"refList")[0]||root;
+ const ns=root.namespaceURI||"http://www.hancom.co.kr/hwpml/2011/head";
+ const ensure=(name,beforeName,inner)=>{
+  let el=v45Kids(refList,name)[0];
+  if(!el){
+   el=doc.createElementNS(ns,"hh:"+name);
+   if(inner)el.innerHTML=inner;
+   const before=beforeName?v45Kids(refList,beforeName)[0]:null;
+   if(before)refList.insertBefore(el,before);else refList.appendChild(el);
+  }
+  return el;
+ };
+ ensure("bullets","paraProperties","");
+ const memo=ensure("memoProperties",null,'<hh:memoPr id="1" width="15591" lineWidth="0.12 mm" lineType="SOLID" lineColor="#000000" fillColor="#FFF8DC" activeColor="#FFE699" memoType="NORMAL"/>');
+ if(!v45Kids(memo,"memoPr").length)
+  memo.innerHTML='<hh:memoPr id="1" width="15591" lineWidth="0.12 mm" lineType="SOLID" lineColor="#000000" fillColor="#FFF8DC" activeColor="#FFE699" memoType="NORMAL"/>';
+ /* itemCnt/fontCnt를 실제 자식 수로 */
+ [["fontfaces","fontface"],["borderFills","borderFill"],["charProperties","charPr"],
+  ["tabProperties","tabPr"],["numberings","numbering"],["bullets","bullet"],
+  ["paraProperties","paraPr"],["styles","style"],["memoProperties","memoPr"]].forEach(([cn,child])=>{
+  const c=v45Kids(refList,cn)[0];if(!c)return;
+  c.setAttribute("itemCnt",String(v45Kids(c,child).length));
+ });
+ v45Desc(root,"fontface").forEach(ff=>ff.setAttribute("fontCnt",String(v45Kids(ff,"font").length)));
+ /* 폰트 typeInfo, borderFill slash/diagonal, charPr bold 순서, paraPr autoSpacing 보완 */
+ v45Desc(root,"font").forEach(f=>{
+  if(!v45Kids(f,"typeInfo").length){
+   const ti=doc.createElementNS(ns,"hh:typeInfo");
+   ti.setAttribute("familyType","FCAT_GOTHIC");ti.setAttribute("weight","6");
+   ti.setAttribute("proportion","0");ti.setAttribute("contrast","0");
+   ti.setAttribute("strokeVariation","1");ti.setAttribute("armStyle","1");
+   ti.setAttribute("letterform","1");ti.setAttribute("midline","1");ti.setAttribute("xHeight","1");
+   f.appendChild(ti);
+  }
+ });
+ v45Desc(root,"borderFill").forEach(bf=>{
+  const mk=(n,attrs,before)=>{
+   if(v45Kids(bf,n).length)return;
+   const el=doc.createElementNS(ns,"hh:"+n);
+   Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+   if(before)bf.insertBefore(el,before);else bf.appendChild(el);
+  };
+  mk("slash",{type:"NONE",Crooked:"0",isCounter:"0"},bf.firstChild);
+  const lb=v45Kids(bf,"leftBorder")[0];
+  mk("backSlash",{type:"NONE",Crooked:"0",isCounter:"0"},lb);
+  const fill=v45Kids(bf,"fillBrush")[0]||[...bf.children].find(c=>v45Local(c)==="fillBrush");
+  mk("diagonal",{type:"SOLID",width:"0.12 mm",color:"#000000"},fill||null);
+ });
+ v45Desc(root,"charPr").forEach(cp=>{
+  const bold=v45Kids(cp,"bold")[0],off=v45Kids(cp,"offset")[0];
+  if(bold&&off&&([...cp.children].indexOf(bold)<[...cp.children].indexOf(off))){
+   cp.removeChild(bold);
+   if(off.nextSibling)cp.insertBefore(bold,off.nextSibling);else cp.appendChild(bold);
+  }
+ });
+ v45Desc(root,"paraPr").forEach(pp=>{
+  if(!v45Kids(pp,"autoSpacing").length){
+   const el=doc.createElementNS(ns,"hh:autoSpacing");
+   el.setAttribute("eAsianEng","0");el.setAttribute("eAsianNum","0");
+   const margin=v45Kids(pp,"margin")[0];
+   if(margin)pp.insertBefore(el,margin);else pp.appendChild(el);
+  }
+ });
  return doc;
 }
 function v45SerializeXml(doc){
@@ -20323,7 +20574,7 @@ function v45SerializeXml(doc){
  xml=xml.replace(/^<\?xml[^>]*\?>\s*/,"");
  return '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+xml;
 }
-const V45_CONTAINER_RDF='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+const V45_CONTAINER_RDF='<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'
  +'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
  +'<rdf:Description rdf:about=""><ns0:hasPart xmlns:ns0="http://www.hancom.co.kr/hwpml/2016/meta/pkg#" rdf:resource="Contents/header.xml"/></rdf:Description>'
  +'<rdf:Description rdf:about="Contents/header.xml"><rdf:type rdf:resource="http://www.hancom.co.kr/hwpml/2016/meta/pkg#HeaderFile"/></rdf:Description>'
@@ -20339,7 +20590,13 @@ async function v45SanitizeHwpxBlob(blob,label){
  const entries=[];let prvText="";
  for(const name of names){
   let data=await zip.read(name);
-  if(/^Contents\/(section\d+|masterPage\d+)\.xml$/i.test(name)&&data){
+  if(name==="Contents/header.xml"&&data){
+   const doc=xmlDoc(data);
+   if(!doc.getElementsByTagName("parsererror").length){
+    v45NormalizeHeaderDoc(doc);
+    data=enc.encode(v45SerializeXml(doc));
+   }
+  }else if(/^Contents\/(section\d+|masterPage\d+)\.xml$/i.test(name)&&data){
    const doc=xmlDoc(data);
    if(doc.getElementsByTagName("parsererror").length)
     throw new Error(`HWPX ${name} XML이 깨져 있어 만들기를 중단했습니다.`);
@@ -20347,7 +20604,8 @@ async function v45SanitizeHwpxBlob(blob,label){
    if(/section0\.xml$/i.test(name)&&!prvText){
     prvText=v45Desc(doc.documentElement,"p")
      .filter(p=>!v45Desc(p,"tbl").length)
-     .map(p=>textOfT(p)).filter(t=>t.trim()).join("\r\n").slice(0,1022);
+     .map(p=>textOfT(p)).filter(t=>t.trim()).join("\r\n");
+    prvText=v45TruncPrv(prvText);
    }
    data=enc.encode(v45SerializeXml(doc));
   }else if(name==="Contents/content.hpf"&&data){
@@ -20367,6 +20625,9 @@ async function v45SanitizeHwpxBlob(blob,label){
        manifest.appendChild(item);
       });
     }
+    v45Desc(doc.documentElement,"itemref").forEach(r=>{
+     if(!r.getAttribute("linear"))r.setAttribute("linear","yes");
+    });
     data=enc.encode(v45SerializeXml(doc));
    }
   }else if(name==="META-INF/container.xml"&&data){
@@ -20384,7 +20645,7 @@ async function v45SanitizeHwpxBlob(blob,label){
    }
   }else if(name==="Preview/PrvText.txt"&&data){
    /* 한글이 저장한 미리보기는 약 1,022자에서 잘리고 CRLF를 쓴다 */
-   const t=new TextDecoder("utf-8").decode(data).replace(/\r\n|\r|\n/g,"\r\n").slice(0,1022);
+   const t=v45TruncPrv(new TextDecoder("utf-8").decode(data));
    data=enc.encode(t);
   }
   entries.push({name,data,
@@ -20406,15 +20667,17 @@ async function v45SanitizeHwpxBlob(blob,label){
   const oz=await unzipEntries(new Uint8Array(await out.arrayBuffer()));
   for(const sn of oz.names.filter(n=>/^Contents\/section\d+\.xml$/i.test(n))){
    const odoc=xmlDoc(await oz.read(sn));
-   const bad=v45Desc(odoc.documentElement,"p").filter(pp=>{
-    const lsa=v45Kids(pp,"linesegarray");
-    return !lsa.length||lsa[0].children.length;
-   }).length;
-   if(bad)throw new Error(`HWPX 정제 실패(${label||"문서"}): 빈 linesegarray 없는 문단 ${bad}개 — 다운로드를 중단했습니다.`);
+   const bad=v45Desc(odoc.documentElement,"p").filter(pp=>!v45Kids(pp,"linesegarray").length).length;
+   if(bad)throw new Error(`HWPX 정제 실패(${label||"문서"}): linesegarray 없는 문단 ${bad}개 — 다운로드를 중단했습니다.`);
   }
  }
  const v=await v45VerifyHwpxBlob(out);
- if(!v.ok)throw new Error(`HWPX 구조검증 실패(${label||"문서"}): ${v.errors.join(" · ")} — 다운로드를 중단했습니다.`);
+ if(!v.ok){
+  /* 학교 틀 채우기는 모르는 자리표시자를 경고로 남기고 다운로드를 허용한다(F-12) */
+  const rest=v.errors.filter(e=>!/남은 자리표시자/.test(e));
+  if(!(label&&String(label).includes("학교 틀")&&rest.length===0))
+   throw new Error(`HWPX 구조검증 실패(${label||"문서"}): ${v.errors.join(" · ")} — 다운로드를 중단했습니다.`);
+ }
  return out;
 }
 
@@ -20451,9 +20714,11 @@ async function v45VerifyHwpxBlob(blob){
    if(raw.includes("undefined")||raw.includes("[object Object]")||raw.includes("NaN"))
     errors.push(sn+" 본문에 금지 토큰이 있습니다");
    const seenP=new Set(),seenTbl=new Set();
+   if(/\{\{[^}]+\}\}/.test(raw))errors.push(sn+"에 남은 자리표시자가 있습니다: "+(raw.match(/\{\{[^}]+\}\}/)||[])[0]);
    v45Desc(root,"p").forEach(p=>{
     const id=p.getAttribute("id");
     if(id==null||id==="")errors.push("id 없는 문단이 있습니다");
+    else if(seenP.has(id))errors.push("문단 id 중복: "+id);
     seenP.add(id);
 
     const pp=p.getAttribute("paraPrIDRef");
@@ -20483,6 +20748,9 @@ async function v45VerifyHwpxBlob(blob){
       const ca=+addr.getAttribute("colAddr")||0,ra=+addr.getAttribute("rowAddr")||0;
       const cs=span?(+span.getAttribute("colSpan")||1):1,rs=span?(+span.getAttribute("rowSpan")||1):1;
       if(ra!==ri)errors.push("셀 rowAddr가 행 위치와 다릅니다");
+      if(ra+rs>trs.length)errors.push(`셀 rowSpan이 표 밖으로 나갑니다(행 ${ra}+${rs}>${trs.length})`);
+      const cc=+tbl.getAttribute("colCnt")||0;
+      if(cc&&ca+cs>cc)errors.push(`셀 colSpan이 표 밖으로 나갑니다(열 ${ca}+${cs}>${cc})`);
       if(ca+cs>maxCol)maxCol=ca+cs;
       for(let r=ra;r<ra+rs;r++)for(let c=ca;c<ca+cs;c++){
        const k=r+","+c;if(occ.has(k))overlap=true;occ.add(k);
@@ -20505,7 +20773,68 @@ async function v45VerifyHwpxBlob(blob){
      if(!occ.has(r+","+c)){errors.push("표 격자에 빈칸이 있습니다");r=rc;break;}
     if(tbl.getAttribute("colCnt")!=null&&+tbl.getAttribute("colCnt")!==maxCol)
      errors.push(`표 열 수 불일치(colCnt ${tbl.getAttribute("colCnt")} ≠ 실제 ${maxCol})`);
+    /* F-13: 행 높이·병합 셀 높이·열너비 합 */
+    const rowH=trs.map(tr=>{
+     let h=0;
+     v45Kids(tr,"tc").forEach(tc=>{
+      const sp=v45Kids(tc,"cellSpan")[0],sz=v45Kids(tc,"cellSz")[0];
+      if(sz&&(!sp||sp.getAttribute("rowSpan")==="1")){
+       const v=+sz.getAttribute("height")||0;
+       if(v>0&&(!h||v<h))h=v;
+      }
+     });
+     return h||1800;
+    });
+    trs.forEach((tr,ri)=>{
+     v45Kids(tr,"tc").forEach(tc=>{
+      const sp=v45Kids(tc,"cellSpan")[0],sz=v45Kids(tc,"cellSz")[0];
+      const rs=sp?(+sp.getAttribute("rowSpan")||1):1;
+      if(sz&&rs>1){
+       const sum=rowH.slice(ri,ri+rs).reduce((a,b)=>a+b,0);
+       const h=+sz.getAttribute("height")||0;
+       if(sum>0&&h>sum*1.5)errors.push(`병합 셀 높이가 행 합보다 큽니다(${h}>${sum})`);
+      }
+     });
+    });
+    {
+     const tsz=v45Kids(tbl,"sz")[0];
+     const tw=tsz?(+tsz.getAttribute("width")||0):0;
+     if(tw>0&&trs.length){
+      const colW={};
+      trs.forEach(tr=>v45Kids(tr,"tc").forEach(tc=>{
+       const a=v45Kids(tc,"cellAddr")[0],sp=v45Kids(tc,"cellSpan")[0],sz=v45Kids(tc,"cellSz")[0];
+       if(!a||!sz)return;
+       const cs=sp?(+sp.getAttribute("colSpan")||1):1;
+       if(cs===1&&colW[a.getAttribute("colAddr")]==null)
+        colW[a.getAttribute("colAddr")]=+sz.getAttribute("width")||0;
+      }));
+      const vals=Object.values(colW);
+      if(vals.length===maxCol&&vals.every(v=>v>0)){
+       const sum=vals.reduce((a,b)=>a+b,0);
+       if(Math.abs(sum-tw)>2)errors.push(`표 열너비 합(${sum})이 표 너비(${tw})와 다릅니다`);
+      }
+     }
+    }
    });
+   /* F-13: 개체 id·zOrder 중복 (문단 id와 같은 공간) */
+   {
+    const seenObj=new Set(seenP),seenZ=new Set();
+    ["tbl","rect","pic","container","line","polygon","ellipse","curve","arc","compose","equation","ole","textart"].forEach(tag=>{
+     v45Desc(root,tag).forEach(el=>{
+      const id=el.getAttribute("id");
+      if(id!=null&&id!==""){
+       if(id==="0")errors.push(tag+" id가 0입니다");
+       else if(seenObj.has(id))errors.push("개체 id 중복: "+id);
+       seenObj.add(id);
+      }
+      const z=el.getAttribute("zOrder");
+      if(z!=null&&z!==""){
+       if(seenZ.has(z))errors.push("zOrder 중복: "+z);
+       seenZ.add(z);
+      }
+     });
+    });
+   }
   }
   /* ZIP 컨테이너: 한글이 저장한 규칙(플래그·DOS epoch·extra 없음) */
   {
@@ -20580,7 +20909,7 @@ function v45BlankSampleForDoc(){
 
 /* ---------- 3) 학기 분리: 전교 총괄표·학년 교육과정 ---------- */
 DOC_CATALOG.forEach(d=>{
- if(d.id==="eval"||d.id==="curriculum"){d.semSplit=true;delete d.noSplitReason;}
+ if(d.id==="eval"||d.id==="curriculum"||d.id==="weekly"){d.semSplit=true;delete d.noSplitReason;}
 });
 function v45EvalSemHtml(sem){
  const rows=GRADES.map(g=>{
@@ -20593,16 +20922,19 @@ function v45EvalSemHtml(sem){
    const sf=getSafetySummary(cls);
    const semActual=sf.rows.reduce((a,r)=>a+(sem===1?r.sem1:r.sem2),0);
    const semMin=sf.rows.reduce((a,r)=>a+(r.minSem||0),0);
-   safety=`${semActual}차시 (학기당 최소 합 ${semMin})`;
+   safety=`${sem}학기 ${semActual}차시 (학기당 최소 합 ${semMin} · 연간 51차시 기준)`;
    const tp=getTopicSummary(cls).filter(t=>!t.notApplicable);
    const semTopics=tp.reduce((a,t)=>a+(sem===1?t.sem1:t.sem2),0);
-   const lack=tp.filter(t=>t.lack>0&&!t.unconfirmed).length;
-   topics=`${semTopics}차시 · 연간 기준 부족 ${lack}종`;
+   const lackNames=new Set();
+   classesOfGrade(g).forEach(c2=>getTopicSummary(c2)
+    .filter(t=>!t.notApplicable&&t.lack>0&&!t.unconfirmed)
+    .forEach(t=>lackNames.add(t.name)));
+   topics=`범교과 ${tp.length}종 중복합 ${semTopics}차시(한 차시가 여러 종에 중복 계상될 수 있음) · 전 학급 연간 기준 부족 ${lackNames.size}종`;
   }
   return `<tr><td><b>${g}학년</b></td><td>${classesOfGrade(g).length}학급</td>`
    +`<td>${plan}</td><td>${crePlan}</td><td>${esc(safety)}</td><td class="left">${esc(topics)}</td></tr>`;
  }).join("");
- return `<h1>${esc(S.school.name||"초등학교")} ${S.school.year}학년도 ${sem}학기 전교 교육과정 편성·점검 총괄표</h1>`
+ return sampleResidueDocWarningHtml()+`<h1>${esc(S.school.name||"초등학교")} ${S.school.year}학년도 ${sem}학기 전교 교육과정 편성·점검 총괄표</h1>`
   +`<p style="text-align:center">${sem}학기 범위만 표시합니다. 연간 총괄은 출력 범위를 '1·2학기 모두'로 선택하세요.</p>`
   +`<table><thead><tr><th>학년</th><th>학급</th><th>${sem}학기 계획시수</th><th>창체</th><th>안전교육</th><th>범교과</th></tr></thead>`
   +`<tbody>${rows}</tbody></table>`;
@@ -20623,9 +20955,11 @@ function v45CurriculumSemHtml(grade,sem){
   ["과정중심 평가계획",_v45BuildDocHtmlPrev("assessment",{grade,semScope:scope})],
   ["프로젝트 학습 계획",_v45BuildDocHtmlPrev("projects",{grade,semScope:scope})]
  ];
- return `<h1>${esc(S.school.name||"초등학교")} ${S.school.year}학년도 ${grade}학년 교육과정 ${sem}학기 발췌본</h1>`
-  +`<p style="text-align:center">${sem}학기 범위만 모은 발췌본입니다. 표지·차례·Ⅰ~Ⅴ장 전체 연간 계획서는 출력 범위를 '1·2학기 모두'로 선택하면 학교 양식 틀로 제작됩니다.</p>`
-  +parts.map(([t,h],i)=>(i?'<div class="page-break"></div>':"")+`<h2>${sem}학기 ${esc(t)}</h2>`+h).join("");
+ const warn=sampleResidueDocWarningHtml();
+ const stripWarn=h=>warn?h.split(warn).join(""):h;
+ return warn+`<h1>${esc(S.school.name||"초등학교")} ${S.school.year}학년도 ${grade}학년 교육과정 ${sem}학기 발췌본</h1>`
+  +`<p style="text-align:center">${sem}학기 범위만 모은 발췌본입니다. 표지·차례·Ⅰ~Ⅴ장 전체 연간 계획서는 출력 범위를 '1·2학기 모두'로 선택하면 학교 양식 틀로 제작됩니다. 아래는 ${parts.length}개 문서 발췌를 합친 것으로, 행 수가 연간 총량보다 많은 것은 문서별 중복 표시 때문입니다.</p>`
+  +parts.map(([t,h],i)=>(i?'<div class="page-break"></div>':"")+`<h2>${sem}학기 ${esc(t)}</h2>`+stripWarn(h)).join("");
 }
 buildDocHtml=function(kind,opts={}){
  const restore=v45BlankSampleForDoc();
@@ -20665,7 +20999,11 @@ async function v45StripKyungwoonFront(blob){
       txt=String(S.school.vision||S.school.schoolFeatures||"");
      txt=txt.replace(/대구·서부 교육의 방향/g,String(S.school.officeName||"교육의 방향"))
             .replace(/경운/g,schShort);
-     if(txt!==t.textContent)t.textContent=v45CleanText(txt);
+     if(txt!==t.textContent){
+      t.textContent=v45CleanText(txt);
+      let anc=t.parentNode;
+      while(anc&&anc.nodeType===1){if(anc.localName==="p"){_stripLineseg(anc);break;}anc=anc.parentNode;}
+     }
     });
     data=enc.encode(v45SerializeXml(doc));
    }
@@ -20758,12 +21096,36 @@ async function v45FillSchoolHwpxTemplate(file){
     const joined=ts.map(t=>t.textContent).join("");
     if(!joined.includes("{{"))return;
     let changed=false;
-    const out=joined.replace(/\{\{\s*([^{}]+?)\s*\}\}/g,(m,k)=>{
+    const subst=str=>str.replace(/\{\{\s*([^{}]+?)\s*\}\}/g,(m,k)=>{
      const kk=k.trim();
      if(Object.prototype.hasOwnProperty.call(vals,kk)){replaced++;changed=true;return vals[kk];}
      unknown.add(kk);return m;
     });
-    if(changed){ts[0].textContent=v45CleanText(out);ts.slice(1).forEach(t=>t.textContent="");}
+    /* F-12: 자리표시자가 한 <hp:t> 안에 있으면 그 텍스트 노드만 교체해
+       다른 run 서식과 tab 등 자식 요소를 보존한다 */
+    let perNode=false;
+    ts.forEach(t=>{
+     for(let n=t.firstChild;n;n=n.nextSibling){
+      if(n.nodeType===3&&n.nodeValue&&n.nodeValue.includes("{{")){
+       const before=n.nodeValue;
+       n.nodeValue=v45CleanText(subst(before));
+       if(n.nodeValue!==before)perNode=true;
+      }
+     }
+    });
+    const remain=ts.map(t=>t.textContent).join("");
+    if(!perNode&&remain.includes("{{")){
+     /* 자리표시자가 여러 run에 쪼개진 경우에만 합쳐서 교체 */
+     const out=subst(joined);
+     if(changed){
+      let first=true;
+      ts.forEach(t=>{
+       for(let n=t.firstChild;n;n=n.nextSibling)
+        if(n.nodeType===3){n.nodeValue=first?v45CleanText(out):"";first=false;}
+      });
+     }
+    }
+    if(changed)_stripLineseg(p);
    });
    data=enc.encode(v45SerializeXml(doc));
   }
@@ -20774,8 +21136,8 @@ async function v45FillSchoolHwpxTemplate(file){
  const outName=file.name.replace(/\.hwpx$/i,"")+"_채움_"+todayCompact()+".hwpx";
  triggerBlobDownload(outName,blob);
  showToast(`✔ 학교 틀 HWPX 채우기 완료 (${replaced}곳 치환`
-  +(unknown.size?` · 모르는 자리표시자 ${[...unknown].join(", ")}는 그대로 둠`:"")
-  +`): ${outName}`,"ok");
+  +(unknown.size?` · ⚠ 모르는 자리표시자 ${[...unknown].join(", ")}가 남아 있습니다. 틀에서 직접 확인·삭제하세요`:"")
+  +`): ${outName}`,unknown.size?"warn":"ok");
 }
 fillSchoolHwpxTemplate=(typeof gatedExport==="function")
  ?gatedExport(v45FillSchoolHwpxTemplate,"fillSchoolHwpxTemplate")
@@ -20910,6 +21272,258 @@ if(Array.isArray(TAB_RENDERERS)&&typeof TAB_RENDERERS[8]==="function"&&!TAB_REND
 window.__v45={sanitizeHwpx:v45SanitizeHwpxBlob,verifyHwpx:v45VerifyHwpxBlob,
  blankSample:v45BlankSampleForDoc,evalSemHtml:v45EvalSemHtml,
  curriculumSemHtml:v45CurriculumSemHtml};
+})();
+
+
+/* ============================================================
+   Dample+ 원클릭 교육과정 v47 패치 블록 — 감사 3종 반영
+   메뉴·구성·기존 기능 보존. 아래 항목만 얹는다.
+   - 수업일수 법정 계산(학년별·겹침 검증)
+   - 보건 적용 학년/프로젝트 정합/창체 연간 칸/잔존 범위 리포트
+   - HWPX 투입 영향 미리보기(클론 시뮬레이션)
+   - 출판사 별칭 안내·옵션 보완, prevYearPlans 표기
+   ============================================================ */
+(function(){
+if(window.__v47PatchApplied)return;
+window.__v47PatchApplied=true;
+
+/* ---------- F7 수업일수: 학년별·겹침 검증·extraSchoolDays 학년 필터 ---------- */
+function v47SchoolDaysForGrade(grade){
+ const sc=S.school||{};
+ const ranges=[1,2].map(sem=>sem===1?[sc.sem1Start,sc.sem1End]:[sc.sem2Start,sc.sem2End]);
+ const overlap=ranges[0][0]&&ranges[0][1]&&ranges[1][0]&&ranges[1][1]
+  &&ranges[0][0]<=ranges[1][1]&&ranges[1][0]<=ranges[0][1];
+ const counted=new Set();
+ let days=0;
+ ranges.forEach(([start,end])=>{
+  if(!start||!end)return;
+  const hol=new Set(holidaysInRange(start,end).map(h=>h.date));
+  (sc.events||[]).forEach(e=>{
+   if(e.type!=="휴업일")return;
+   if(e.grades&&String(e.grades).trim()&&grade
+    &&!String(e.grades).split(/[,·\s]+/).map(x=>x.replace(/학년/g,"")).includes(String(grade)))return;
+   hol.add(e.date);
+  });
+  (sc.extraSchoolDays||[]).forEach(x=>{
+   if(x.date<start||x.date>end)return;
+   if(grade&&x.grades&&x.grades.length&&!x.grades.map(String).includes(String(grade)))return;
+   hol.delete(x.date);
+  });
+  eachDateStr(start,end,(iso,dow)=>{
+   if(dow>=1&&dow<=5&&!hol.has(iso)&&!counted.has(iso)){counted.add(iso);days++;}
+  });
+ });
+ return {days,overlap,ranges};
+}
+function v47SchoolDays(){
+ const byGrade={};
+ GRADES.forEach(g=>{byGrade[g]=v47SchoolDaysForGrade(g);});
+ const vals=GRADES.map(g=>byGrade[g].days);
+ return {days:Math.min(...vals),byGrade,overlap:byGrade[GRADES[0]].overlap};
+}
+window.v47SchoolDays=v47SchoolDays;
+
+/* ---------- 리포트 보강 ---------- */
+const _v47ReportPrev=buildReportItems;
+buildReportItems=function(){
+ let items=_v47ReportPrev();
+ const holds=S.reportHolds||{};
+ const seen=new Set(items.map(i=>i.id));
+ const push=(sev,id,title,detail,tab,grade)=>{
+  if(seen.has(id))return;seen.add(id);
+  items.push({sev,id,title,detail,tab:tab==null?0:tab,action:"",held:holds[id]||"",grade:grade||""});
+ };
+ try{
+  /* F7: 학기 겹침 + 학년별 수업일수 (기존 v44 전교 항목은 학년별 최소값으로 교체) */
+  const sd=v47SchoolDays();
+  items=items.filter(i=>i.id!=="v44-schooldays");
+  if(sd.overlap)
+   push("block","v47-sem-overlap","1·2학기 기간이 겹칩니다",
+    `1학기 ${S.school.sem1Start}~${S.school.sem1End} · 2학기 ${S.school.sem2Start}~${S.school.sem2End} — 겹친 날짜는 수업일수에서 한 번만 셌습니다. 학기 기간을 고치세요.`,1);
+  const floor=Math.ceil(190*0.9);
+  GRADES.forEach(g=>{
+   const d=sd.byGrade[g].days;
+   if(d>0&&d<190)
+    push(d<floor?"block":"check","v47-schooldays-"+g,
+     `${g}학년 수업일수 ${d}일 — 법정 기준 190일 미만`,
+     d<floor
+      ?"초·중등교육법 시행령 제45조: 수업일수는 매 학년 190일 이상이며 감축은 기준의 1/10 범위(171일 이상)까지만 가능합니다. 학기 기간·휴업일을 확인하세요."
+      :"초·중등교육법 시행령 제45조: 수업일수는 매 학년 190일 이상이 기준이고, 1/10 범위 감축 시 다음 학년도 개시 30일 전까지 관할청에 보고해야 합니다. 감축 사유와 보고 여부를 확인하세요.",1,g);
+  });
+  /* F11 보건: 전 학년 제외/적용 학년 없음 */
+  const healthGrades=GRADES.filter(g=>{
+   const t=(S.grades[g].topics||[]).find(x=>x.name==="보건교육");
+   if(!t)return false;
+   if(t.applyMode==="exclude")return false;
+   if(Array.isArray(t.applicableGrades)&&t.applicableGrades.length
+    &&!t.applicableGrades.map(String).includes(g))return false;
+   if(Array.isArray(t.applicableGrades)&&t.applicableGrades.length===0)return false;
+   return true;
+  });
+  if(!healthGrades.length)
+   push("check","v47-health-none","보건교육 적용 학년이 없습니다",
+    "보건교육은 학교급별 1개 학년 이상 연간 17차시 이상이 기준입니다. 전 학년 점검 제외이거나 적용 학년이 비어 있어 의무가 점검에서 사라진 상태입니다. 6단계 범교과 표에서 적용 학년을 정하세요.",5);
+  GRADES.forEach(g=>{
+   const t=(S.grades[g].topics||[]).find(x=>x.name==="보건교육");
+   if(t&&Array.isArray(t.applicableGrades)&&t.applicableGrades.length===0&&t.applyMode!=="exclude")
+    push("check","v47-health-empty-"+g,`${g}학년 보건교육 적용 학년이 비어 있습니다`,
+     "적용 학년이 빈 배열이라 전 학년 부족으로 폭증하지 않도록 점검에서 제외했습니다. 적용 학년(기본 5학년)을 정하거나 점검 제외로 확정하세요.",5,g);
+  });
+  /* F9 프로젝트 정합 */
+  GRADES.forEach(g=>{
+   const gd=S.grades[g],cls=classesOfGrade(g)[0];
+   if(!cls)return;
+   (gd.projects||[]).forEach((pr,i)=>{
+    const ok=projectItems(cls,pr).length;
+    const broken=(pr.ids||[]).length-ok;
+    if(broken>0)
+     push("check",`v47-project-broken-${g}-${pr.id||i}`,
+      `${g}학년 프로젝트 "${pr.title}" 깨진 차시 연결 ${broken}건`,
+      `묶인 차시 ${(pr.ids||[]).length}건 중 ${ok}건만 진도표에서 찾았습니다. 삭제된 차시 id가 남아 있어 문서에는 ${ok}/${pr.target}차시로 나갑니다. 6단계 프로젝트에서 다시 묶으세요.`,5,g);
+    else if(ok>0&&pr.target&&ok!==pr.target)
+     push("check",`v47-project-count-${g}-${pr.id||i}`,
+      `${g}학년 프로젝트 "${pr.title}" 묶인 차시 ${ok}/${pr.target}차시`,
+      "목표 차시와 실제 묶인 차시가 다릅니다. 목표를 고치거나 차시를 더 묶으세요.",5,g);
+   });
+  });
+  /* F6 창체 연간 칸 vs 배당 */
+  GRADES.forEach(g=>{
+   const gd=S.grades[g];
+   const cr=(gd.subjects||[]).find(x=>x.name==="창체");
+   if(!cr)return;
+   classesOfGrade(g).forEach(cls=>{
+    [1,2].forEach(sm=>{
+     const ann=getAnnualData(cls,sm);
+     const cells=ann.counts["창체"]||0;
+     const alloc=sm===1?+cr.plan1||0:+cr.plan2||0;
+     if(cells!==alloc)
+      push("check",`v47-creative-cells-${g}-${cls.classNo}-${sm}`,
+       `${classLabel(cls)} ${sm}학기 창체 연간 칸 ${cells}개 ≠ 배당 ${alloc}시간`,
+       "연간시간표에 실제로 놓인 창체 칸 수와 창체 배당이 다릅니다. 5단계 자동맞추기 전 상태이거나 시간표 빈 칸 때문일 수 있습니다.",4,g);
+    });
+   });
+  });
+  /* F18 잔존 검출 범위 한계 고지 (잔존이 있을 때만) */
+  if(activeSampleResidue().length)
+   push("check","v47-residue-scope","샘플 잔존 검출 범위 안내",
+    "잔존 검출은 학교명·담임·특색·행사 등 알려진 샘플 패턴만 봅니다. 본문 문장 속 샘플성 표현은 검출되지 않을 수 있으니 제출 전 문서를 직접 읽어 확인하세요.",0);
+ }catch(e){}
+ const sevOrder={block:0,rule:1,check:2};
+ return items.sort((a,b)=>(!!a.held-!!b.held)||sevOrder[a.sev]-sevOrder[b.sev]
+  ||String(a.grade||"").localeCompare(String(b.grade||"")));
+};
+
+/* ---------- F13 출판사 옵션·별칭 안내 ---------- */
+const _v47PubOptionsPrev=publisherOptionsFor;
+publisherOptionsFor=function(subject,grade){
+ const opts=_v47PubOptionsPrev(subject,grade);
+ /* 국정 별칭(미래엔/천재교과서/비상교육으로 표시되는 국정)은
+    기본값과 구분되게 '국정(교육부)' 선택지를 함께 둔다 */
+ if(["국어","도덕","바른 생활","슬기로운 생활","즐거운 생활"].includes(subject)
+  &&!opts.includes("국정(교육부)"))opts.push("국정(교육부)");
+ return [...new Set(opts)];
+};
+const _v47PubToastPrev=publisherChangeToast;
+publisherChangeToast=function(grade,subjectName,result){
+ const gd=S.grades[String(grade)];
+ const subj=gd&&gd.subjects.find(x=>x.name===subjectName);
+ const def=defaultPublisherOf(grade,subjectName);
+ if(subj&&def&&subj.publisher!==def&&isDefaultPublisher(grade,subjectName,subj.publisher)){
+  showToast(`✔ ${subjectName} 출판사 표기를 ${subj.publisher}(으)로 바꿨습니다. 기본 출판사(${def})와 같은 국정 별칭 표기라 진도 내용은 그대로입니다.`,"ok");
+  return;
+ }
+ return _v47PubToastPrev(grade,subjectName,result);
+};
+
+/* ---------- F16 prevYearPlans: 홀수 학년 자기 기준값 표기 ----------
+   실제 짝 학년 자료가 있으면 그 값을 쓰므로, prevYearPlans는
+   짝 학년 자료가 없을 때만 쓰이는 기준값임을 문서에 밝힌다. */
+const _v47DocPlanPrev=docPlanHtml;
+docPlanHtml=function(grade,semScope){
+ let html=_v47DocPlanPrev(grade,semScope);
+ const g=String(grade||curGradeStr());
+ const pair=bandPairOf(g);
+ const otherGrade=g===pair[1]?pair[0]:pair[1];
+ if(!S.grades[otherGrade]&&html.includes("학년군 2년 총량"))
+  html=html.replace("학년군 2년 총량 시수 점검표",
+   "학년군 2년 총량 시수 점검표 (짝 학년 자료가 없어 기준시수로 대신 계산 — 실제 편제 아님)");
+ return html;
+};
+
+/* ---------- P1 HWPX/텍스트 투입 영향 미리보기 (클론 시뮬레이션) ---------- */
+let _v47IntakeSimCache={key:"",html:""};
+function v47IntakeImpactHtml(p){
+ if(!p||p.kind!=="text"||!p.text)return "";
+ const key=(typeof v43Hash==="function"?v43Hash(p.text):String(p.text.length))+"|"+(S.classes||[]).length;
+ if(_v47IntakeSimCache.key===key)return _v47IntakeSimCache.html;
+ let html="";
+ const realS=S;
+ const stubs={};
+ const stubNames=["save","render","showToast","showToastHtml","logChange",
+  "pushGlobalSnapshot","snapshotBeforeDestructive","tmSnapshot"];
+ try{
+  const beforeClasses=new Set((realS.classes||[]).map(c=>c.grade+"-"+c.classNo));
+  const beforePlans={};
+  GRADES.forEach(g=>{(realS.grades[g].subjects||[]).forEach(x=>{
+   beforePlans[g+"|"+x.name]=[(+x.plan1||0)+(+x.plan2||0),+x.base||0];});});
+  const beforeErr={};
+  GRADES.forEach(g=>{try{beforeErr[g]=evaluateGrade(g).errorCount;}catch(e){beforeErr[g]=0;}});
+  const beforeExcess=(realS.classes||[]).reduce((a,c)=>a+[1,2].reduce((b,sm)=>
+   b+(curClassSem(c,sm).progress||[]).filter(x=>x.excess).length,0),0);
+  S=clone(realS);
+  stubNames.forEach(n=>{
+   try{stubs[n]=window[n];window[n]=function(){};}catch(e){}
+  });
+  try{save=function(){};}catch(e){}
+  try{render=function(){};}catch(e){}
+  try{showToast=function(){};}catch(e){}
+  try{showToastHtml=function(){};}catch(e){}
+  parseIntakeText(p.text,p.fileName);
+  const newClasses=(S.classes||[]).filter(c=>!beforeClasses.has(c.grade+"-"+c.classNo))
+   .map(c=>c.grade+"학년 "+c.classNo+"반");
+  const planChanges=[];
+  GRADES.forEach(g=>{(S.grades[g].subjects||[]).forEach(x=>{
+   const b=beforePlans[g+"|"+x.name];if(!b)return;
+   const a=(+x.plan1||0)+(+x.plan2||0);
+   if(a!==b[0]||(+x.base||0)!==b[1])
+    planChanges.push(`${g}학년 ${x.name} 계획 ${b[0]}→${a}시간`);
+  });});
+  const afterExcess=(S.classes||[]).reduce((a,c)=>a+[1,2].reduce((b,sm)=>
+   b+(curClassSem(c,sm).progress||[]).filter(x=>x.excess).length,0),0);
+  const errChanges=[];
+  GRADES.forEach(g=>{
+   let after=0;try{after=evaluateGrade(g).errorCount;}catch(e){}
+   if(after!==beforeErr[g])errChanges.push(`${g}학년 점검 오류 ${beforeErr[g]}→${after}건`);
+  });
+  const parts=[];
+  if(newClasses.length)parts.push(`신규 학급 생성: ${newClasses.join(", ")}`);
+  if(planChanges.length)parts.push(`계획시수 교체 ${planChanges.length}건 (${planChanges.slice(0,6).join(" · ")}${planChanges.length>6?" 외":""})`);
+  if(afterExcess!==beforeExcess)parts.push(`계획 초과 보관 행 ${beforeExcess}→${afterExcess}행`);
+  if(errChanges.length)parts.push(errChanges.join(" · "));
+  html=`<div class="notice ${parts.length?"warn":"info"}" style="margin-top:8px;text-align:left">
+   <b>적용 영향 미리보기(시뮬레이션)</b> — ${parts.length?esc(parts.join(" · ")):"학급 생성·계획시수 교체·점검 오류 변화가 없습니다."}
+   <br><span class="small">복제본에 적용해 계산한 값이라 실제 적용 결과와 다를 수 있습니다. 적용 직전 상태는 타임머신에 자동 보관됩니다.</span></div>`;
+ }catch(e){
+  html=`<div class="notice warn" style="margin-top:8px;text-align:left"><b>적용 영향 미리보기</b> — 시뮬레이션 중 오류(${esc(e.message)})가 있어 영향을 계산하지 못했습니다. 적용 전 파일 내용을 확인하세요.</div>`;
+ }finally{
+  S=realS;
+  stubNames.forEach(n=>{try{if(stubs[n])window[n]=stubs[n];}catch(e){}});
+  try{invalidateCache();}catch(e){}
+ }
+ _v47IntakeSimCache={key,html};
+ return html;
+}
+const _v47IntakePreviewPrev=intakePreviewHtml;
+intakePreviewHtml=function(){
+ let html=_v47IntakePreviewPrev();
+ try{
+  if(pendingIntake&&pendingIntake.kind==="text")
+   html+=v47IntakeImpactHtml(pendingIntake);
+ }catch(e){}
+ return html;
+};
+
+window.__v47={schoolDays:v47SchoolDays,intakeImpact:v47IntakeImpactHtml};
 })();
 
 /* ---------- 부트스트랩 ---------- */
