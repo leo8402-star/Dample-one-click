@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v40 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v42 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -696,7 +696,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v40</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v42</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -712,7 +712,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
     <circle cx="24" cy="23" r="5.5" fill="#2f6f47"/>
    </svg>
    <div>
-    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v40</span></h1>
+    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v42</span></h1>
     <p class="sub">2022 개정 초등 전교 시수편성 · 창체 · 안전(51) · 범교과 · 전담시간표 · 학년교육과정(Ⅰ~Ⅴ) 제작 · HWPX/XLSX/PDF 원클릭</p>
    </div>
   </div>
@@ -733,7 +733,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v40";
+const APP_VERSION="v42";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -1062,32 +1062,32 @@ const SAFETY_7_DOMAINS=[
 
 /* ---------- 범교과 학습주제 10대 영역 + 현장 법정의무교육 ---------- */
 const CROSS_CURRICULAR_PRESETS=[
- {name:"7대안전",cat:"안전",req:51,kw:"안전,교통,화재,재난,응급,폭력예방"},
- {name:"양성평등교육",cat:"법정의무",req:15,kw:"양성평등,성평등,성교육,성폭력"},
- {name:"보건교육",cat:"법정의무",req:17,kw:"보건,건강,위생,질병,구강"},
- {name:"건강한식생활및영양교육",cat:"법정의무",req:2,kw:"식생활,영양,식품,급식"},
- {name:"생명존중및자살예방교육",cat:"법정의무",req:6,kw:"생명존중,자살예방,마음,사회정서"},
- {name:"학교폭력예방교육",cat:"법정의무",req:11,kw:"학교폭력,어울림,친구,갈등,사이버폭력"},
- {name:"인성교육",cat:"범교과",req:15,kw:"인성,정직,책임,배려,감사,존중,예절"},
- {name:"교육활동침해행위예방교육",cat:"법정의무",req:1,kw:"교육활동침해,교권"},
- {name:"디지털시민교육",cat:"범교과",req:1,kw:"디지털시민,매체,미디어"},
- {name:"진로교육",cat:"범교과",req:10,kw:"진로,직업,꿈,적성,미래"},
- {name:"민주시민교육",cat:"범교과",req:10,kw:"민주,자치,선거,토의,공공,참여"},
- {name:"장애인식개선교육",cat:"법정의무",req:4,kw:"장애인식,장애이해,인권,차별"},
- {name:"다문화이해교육",cat:"범교과",req:2,kw:"다문화,다양한 문화,세계"},
- {name:"통일교육",cat:"범교과",req:5,kw:"통일,평화,남북,한반도"},
- {name:"독도교육",cat:"범교과",req:5,kw:"독도,영토,문화유산"},
- {name:"경제·금융교육",cat:"범교과",req:10,kw:"경제,금융,소비,용돈,저축,시장"},
- {name:"환경·지속가능발전교육",cat:"범교과",req:5,kw:"환경,생태,기후,재활용,지속가능,에너지"},
- {name:"감염병예방교육",cat:"법정의무",req:8,kw:"감염병,예방,위생,마스크"},
- {name:"마약류·흡연·음주등약물오남용예방교육",cat:"법정의무",req:4,kw:"마약,흡연,음주,약물,중독"},
- {name:"가정폭력예방교육",cat:"법정의무",req:1,kw:"가정폭력,가족,보호"},
- {name:"아동학대예방교육",cat:"법정의무",req:4,kw:"아동학대,보호,신고"},
- {name:"생존수영실기교육",cat:"안전",req:10,kw:"생존수영,물놀이,수영",applicableGrades:[],confirmed:false,confirmNote:"학년 적용 범위·요구시수 기준 미확인 — 학교·교육청 지침 확인 필요"},
- {name:"소프트웨어교육",cat:"범교과",req:17,kw:"소프트웨어,코딩,프로그래밍,알고리즘",applicableGrades:[],confirmed:false,confirmNote:"학년 적용 범위·요구시수 기준 미확인 — 학교·교육청 지침 확인 필요"},
- {name:"SW·AI디지털시민윤리교육",cat:"범교과",req:10,kw:"AI,인공지능,디지털윤리,정보통신윤리,데이터"},
- {name:"사제동행행복시간",cat:"학교특색",req:12,kw:"사제동행,행복,상담",applicableGrades:[],confirmed:false,confirmNote:"학교특색 운영 여부·학년 적용 기준 미확인 — 학교 계획 확인 필요"},
- {name:"도박예방교육",cat:"법정의무",req:2,kw:"도박,예방"}
+ {name:"7대안전",cat:"안전",req:51,kw:"안전,교통,화재,재난,응급,폭력예방",source:"교육부고시 제2021-21호(학교안전교육 실시 기준) 전 학년 51시간"},
+ {name:"양성평등교육",cat:"법정의무",req:15,kw:"양성평등,성평등,성교육,성폭력",source:"교육부 범교과 편성·운영 안내 15시간(안전·인성 등과 통합 운영 가능)"},
+ {name:"보건교육",cat:"법정의무",req:17,kw:"보건,건강,위생,질병,구강",applicableGrades:["5"],source:"교육부 범교과 안내: 학교급별 1개 학년 이상 연간 17차시(기본 적용 5학년, 학교 계획으로 변경 가능)"},
+ {name:"건강한식생활및영양교육",cat:"법정의무",req:2,kw:"식생활,영양,식품,급식",source:"학교 편성값"},
+ {name:"생명존중및자살예방교육",cat:"법정의무",req:6,kw:"생명존중,자살예방,마음,사회정서",source:"교육부 범교과 안내 6시간(통합 운영 시 시수 인정)"},
+ {name:"학교폭력예방교육",cat:"법정의무",req:11,kw:"학교폭력,어울림,친구,갈등,사이버폭력",source:"교육부 범교과 안내 11차시(안전·인성 등 통합 운영 시 시수 인정)"},
+ {name:"인성교육",cat:"범교과",req:15,kw:"인성,정직,책임,배려,감사,존중,예절",source:"학교 편성값(교육부 안내는 의무·시수 미지정)"},
+ {name:"교육활동침해행위예방교육",cat:"법정의무",req:1,kw:"교육활동침해,교권",source:"학교 편성값"},
+ {name:"디지털시민교육",cat:"범교과",req:1,kw:"디지털시민,매체,미디어",source:"학교 편성값"},
+ {name:"진로교육",cat:"범교과",req:10,kw:"진로,직업,꿈,적성,미래",source:"학교 편성값(교육부 안내는 의무·시수 미지정)"},
+ {name:"민주시민교육",cat:"범교과",req:10,kw:"민주,자치,선거,토의,공공,참여",source:"학교 편성값(대구 민주시민 연 4회 이상)"},
+ {name:"장애인식개선교육",cat:"법정의무",req:4,kw:"장애인식,장애이해,인권,차별",source:"학교 편성값"},
+ {name:"다문화이해교육",cat:"범교과",req:2,kw:"다문화,다양한 문화,세계",source:"교육부 범교과 안내 2시간"},
+ {name:"통일교육",cat:"범교과",req:5,kw:"통일,평화,남북,한반도",source:"교육부 범교과 안내 5시간 이상 권장"},
+ {name:"독도교육",cat:"범교과",req:10,kw:"독도,영토,문화유산",source:"대구교육청 기준 연간 10시간 이상(교육부 권장 10시간 이상)"},
+ {name:"경제·금융교육",cat:"범교과",req:10,kw:"경제,금융,소비,용돈,저축,시장",source:"학교 편성값(교육부 안내는 권장)"},
+ {name:"환경·지속가능발전교육",cat:"범교과",req:5,kw:"환경,생태,기후,재활용,지속가능,에너지",source:"학교 편성값(교육부 안내는 의무·시수 미지정)"},
+ {name:"감염병예방교육",cat:"법정의무",req:8,kw:"감염병,예방,위생,마스크",source:"학교 편성값"},
+ {name:"마약류·흡연·음주등약물오남용예방교육",cat:"법정의무",req:4,kw:"마약,흡연,음주,약물,중독",source:"학교 편성값"},
+ {name:"가정폭력예방교육",cat:"법정의무",req:1,kw:"가정폭력,가족,보호",source:"학교 편성값"},
+ {name:"아동학대예방교육",cat:"법정의무",req:4,kw:"아동학대,보호,신고",source:"학교 편성값"},
+ {name:"생존수영실기교육",cat:"안전",req:10,reqByGrade:{"1":4,"2":4,"3":10,"4":10,"5":4,"6":4},kw:"생존수영,물놀이,수영",applicableGrades:["1","2","3","4","5","6"],source:"대구교육청 초등 생존수영 추진계획: 3·4학년 실기 10시간, 1·2·5·6학년 이론 4시간 필수"},
+ {name:"소프트웨어교육",cat:"범교과",req:17,recommended:34,kw:"소프트웨어,코딩,프로그래밍,알고리즘",applicableGrades:["5","6"],source:"실과 내 SW 17시간은 5·6학년군 편성분. 학교자율시간 포함 34시간 이상은 권장(부족 판정 아님)"},
+ {name:"SW·AI디지털시민윤리교육",cat:"범교과",req:10,kw:"AI,인공지능,디지털윤리,정보통신윤리,데이터",source:"학교 편성값"},
+ {name:"사제동행행복시간",cat:"학교특색",req:12,kw:"사제동행,행복,상담",applicableGrades:[],defaultApplyMode:"exclude",source:"범교과 의무 항목 아님 — 창체 자율·자치 예시 활동, 학교 재량(점검 제외 기본값)"},
+ {name:"도박예방교육",cat:"법정의무",req:2,kw:"도박,예방",source:"학교 편성값"}
 ];
 
 /* ---------- 창의적 체험활동 3대 영역 (2022 개정) ---------- */
@@ -1827,7 +1827,7 @@ function planCompletion(state,grade,opts){
  if(!gd||!classes.length)return {grade,proposals:[],summary:{},conversionCap:0};
  const autoDom=(gd.creative.domains||[]).find(d=>d.id==="auto")||{sem1:0,sem2:0};
  const autoAnnual=(+autoDom.sem1||0)+(+autoDom.sem2||0);
- const conversionCapTotal=opts.conversionCap!=null?opts.conversionCap:Math.floor(autoAnnual*0.3);
+ const conversionCapTotal=opts.conversionCap!=null?opts.conversionCap:Math.floor(autoAnnual*((state.policy&&+state.policy.conversionCapPct>=0)?+state.policy.conversionCapPct:30)/100);
  const existingConverted=[1,2].reduce((a,sm)=>a+(classes[0].sem[sm].progress||[]).filter(p=>p.convertedNew).length,0);
  const conversionCap=Math.max(0,conversionCapTotal-existingConverted);
  // 시뮬레이션용 복제 (대표 학급 기준, 적용은 전 학급 동일 위치)
@@ -1958,7 +1958,7 @@ function planCompletion(state,grade,opts){
    topicUnconfirmed:afterTopics.filter(t=>t.lack>0&&t.unconfirmed).map(t=>({name:t.name,lack:t.lack,req:t.req,actual:t.actual})),
    topicResidual:afterTopics.filter(t=>t.lack>0).map(t=>({grade,name:t.name,lack:t.lack,req:t.req,actual:t.actual,unconfirmed:t.unconfirmed,
     reason:t.unconfirmed?"기준 미확인 — 학년 적용·요구시수를 지침으로 확인한 뒤 6단계에서 '점검 반영'으로 켜면 부족으로 판정됩니다"
-     :(existingConverted+converted)>=conversionCapTotal?`창체 자율·자치 신설 전환 상한 ${conversionCapTotal}차시(기존 ${existingConverted}+이번 ${converted})를 다 써서 더 전환할 수 없습니다. 상한을 넘기려면 학년 협의로 자율·자치 운영 계획을 바꿔야 합니다`
+     :(existingConverted+converted)>=conversionCapTotal?`창체 자율·자치 신설 전환 상한 ${conversionCapTotal}차시(기존 ${existingConverted}+이번 ${converted})를 다 써서 더 전환할 수 없습니다. 상한은 규정이 아니라 학교 자율 판단값입니다. 부족 리포트·6단계 정책에서 상한을 조정하거나 학년 협의로 자율·자치 운영 계획을 바꿀 수 있습니다`
      :"근거 있는 재태깅 후보와 전환 가능한 창체 차시가 더 없습니다. 교과 차시 내용에 주제를 실제로 녹이거나 창체 활동을 신설해야 합니다"}))
   }};
 }
@@ -2172,7 +2172,7 @@ function createGradeObj(grade,isSample,schoolEvents,dayAdjustments,sem1Range,sem
  const safetyTargets={};
  SAFETY_7_DOMAINS.forEach(d=>safetyTargets[d.id]=d.req);
 
- const topics=CROSS_CURRICULAR_PRESETS.map(t=>({name:t.name,cat:t.cat,req:t.req,kw:t.kw,applicableGrades:t.applicableGrades?[...t.applicableGrades]:null,confirmed:t.confirmed!==false,confirmNote:t.confirmNote||""}));
+ const topics=CROSS_CURRICULAR_PRESETS.map(t=>({name:t.name,cat:t.cat,req:t.reqByGrade?(t.reqByGrade[gStr]??t.req):t.req,kw:t.kw,applicableGrades:t.applicableGrades?[...t.applicableGrades]:null,confirmed:t.confirmed!==false,confirmNote:t.confirmNote||"",source:t.source||"",recommended:t.recommended||0,applyMode:t.defaultApplyMode||"check"}));
 
  // 학년군 이전 학년 시수 (짝수 학년은 직전 홀수 학년 기준값 기본 탑재)
  const prevYearPlans={};
@@ -2390,7 +2390,7 @@ function sampleState(){
  }
 
  const sampleStateObj={
-  version:36,
+  version:41,policy:{doubleCount:true,conversionCapPct:30},reportHolds:{},intakeProfile:[],
    sample:true,
   school:{
    name:"대구경운초등학교",
@@ -2445,7 +2445,7 @@ function blankState(){
   });
  });
  return {
-  version:36,sample:false,
+  version:41,policy:{doubleCount:true,conversionCapPct:30},reportHolds:{},intakeProfile:[],sample:false,
   school:{name:"",year:2027,coverSlogan:"",officeName:"시·도 및 지역교육청 교육의 방향",officeTasks:"",vision:"",learner:"",schoolFeatures:"",schoolFocus:"",pillars:["","","",""],sem1Start,sem1End,sem2Start,sem2End,events:[],dayAdjustments:[]},
   manual:{},grades,classes,teachers:[],rooms:[],
   ui:{grade:"4",classId:"c-4-1",semester:1},
@@ -2716,7 +2716,22 @@ function normalizeLoadedState(st){
   const gd=st.grades&&st.grades[g];if(!gd)return;
   if(!Array.isArray(gd.subjects))gd.subjects=[];
   if(!Array.isArray(gd.topics))gd.topics=[];
-  gd.topics.forEach(t=>{if(!t.applyMode)t.applyMode="check";});
+  gd.topics.forEach(t=>{
+   if(!t.applyMode)t.applyMode="check";
+   const preset=CROSS_CURRICULAR_PRESETS.find(x=>x.name===t.name);
+   if(preset&&!t.source)t.source=preset.source||"";
+   if(preset&&preset.recommended&&!t.recommended)t.recommended=preset.recommended;
+   const untouched=t.userReq==null&&t.applyMode==="check";
+   if(untouched&&t.name==="생존수영실기교육"&&t.confirmed===false){
+    t.confirmed=true;t.req=preset.reqByGrade[g]??preset.req;t.applicableGrades=[...preset.applicableGrades];t.confirmNote="";}
+   if(untouched&&t.name==="소프트웨어교육"&&t.confirmed===false){
+    t.confirmed=true;t.applicableGrades=[...preset.applicableGrades];t.confirmNote="";}
+   if(t.name==="사제동행행복시간"&&t.confirmed===false&&t.applyMode==="check"){
+    t.confirmed=true;t.applyMode="exclude";t.confirmNote="학교 재량 — 점검 제외";}
+   if(t.userReq==null&&t.name==="독도교육"&&+t.req===5)t.req=10;
+   if(t.userReq==null&&t.name==="보건교육"&&+t.req===17&&(!Array.isArray(t.applicableGrades)||!t.applicableGrades.length))
+    t.applicableGrades=["5"];
+  });
   if(!gd.creative)gd.creative={domains:[],activities:[]};
   if(!Array.isArray(gd.creative.activities))gd.creative.activities=[];
   if(!gd.safety)gd.safety={targets:{},drills:[]};
@@ -2740,7 +2755,12 @@ function normalizeLoadedState(st){
   const list=st.classes.filter(c=>String(c.grade)===String(st.ui.grade));
   st.ui.classId=(list[0]||st.classes[0]||{}).id||"";
  }
- st.version=Math.max(+st.version||0,37);
+ if(!st.policy||typeof st.policy!=="object")st.policy={doubleCount:true,conversionCapPct:30};
+ if(st.policy.doubleCount==null)st.policy.doubleCount=true;
+ if(!( +st.policy.conversionCapPct>=0))st.policy.conversionCapPct=30;
+ if(!st.reportHolds||typeof st.reportHolds!=="object")st.reportHolds={};
+ if(!Array.isArray(st.intakeProfile))st.intakeProfile=[];
+ st.version=Math.max(+st.version||0,41);
  return st;
 }
 async function hydrateState(){
@@ -3133,6 +3153,7 @@ function topicLessonMatch(t,p){
  if(!p||p.excess)return false;
  const name=String((t&&t.name)||"");
  if(name==="7대안전"||name==="안전·건강교육")return !!p.safetyId;
+ if(p.safetyId&&typeof S!=="undefined"&&S&&S.policy&&S.policy.doubleCount===false)return false;
  if((p.tags||[]).includes(name))return true;
  if(name==="소프트웨어교육"&&(p.subject==="실과"||p.subject==="학교자율시간"||p.subject==="창체")){
   return SW_LESSON_RE.test(String(p.unit||"")+" "+String(p.title||""));
@@ -4427,6 +4448,21 @@ function analyzeResearchWorkbook(sheets,fileName){
   const P={isResearch,year,events:[],holidays:[],weekly:[],totals:{},fieldTrips:{},projects:{},
     clubs:[],rooms:[],subjectTimetable:[],specTeachers:[],privacySheets:[],extraSheets:[],colors:{blue:0,green:0,red:0,items:[]},
     warnings:[],schoolName:"",schoolNameNote:"",unmapped:[]};
+  P.sheetRoles=sheets.map(sh=>{
+   const n=sh.name;let role="학교 고유업무(보관)",status="보관만";
+   if(/^[12]학기$/.test(n)){role="학사일정·행사·확보시수";status="반영";}
+   else if(/현장체험/.test(n)){role="현장체험학습";status="반영";}
+   else if(/프로젝트/.test(n)){role="프로젝트 주제";status="반영";}
+   else if(/동아리|예술/.test(n)){role="동아리·예술교육";status="일부 반영";}
+   else if(/특별실/.test(n)){role="특별실 시간표";status="특별실 명단만 반영(배정 칸 미반영)";}
+   else if(/교과시간표/.test(n)){role="전담·교과 시간표";status="전담 명단만 반영(배정 칸 미반영)";}
+   else if(/구매/.test(n)){role="구매·계정";status="가져오지 않음(개인정보·계정)";}
+   else if(/특수|1수업2교사/.test(n)){role="지원인력·학생 관련";status="보관만(학생 이름 확인 필요)";}
+   else if(/교과용도서/.test(n)){role="채택 출판사";status="비어 있으면 기존 설정 유지";}
+   else if(/보건|영양/.test(n)){role="보건·영양 수업";status="보관만";}
+   else if(/시정표/.test(n)){role="시정표";status="보관만";}
+   return {sheet:n,role,status,rows:sh.rows.length};
+  });
  // 학교명: 체험 장소 등 본문 첫 매칭 금지. 시트명 '○○초' 또는 '○○초등학교' 최빈(구매사이트·체험 시트 제외)
  const nameCount={};
  sheets.forEach(s=>{
@@ -7684,7 +7720,7 @@ function docTopicsHtml(cls,semScope="both"){
  const list=getTopicSummary(cls);
  const sems=semListOf(semScope), semLbl=semLabelOf(semScope);
  const sumTbl=`<table><thead><tr><th>구분</th><th>범교과·의무교육 주제</th><th>요구시수(연간)</th>${sems.map(sm=>`<th>${sm}학기</th>`).join("")}${semScope==="both"?"<th>연간합계</th><th>판정</th>":""}</tr></thead><tbody>
-  ${list.map(t=>`<tr><td>${esc(t.cat||"범교과")}</td><td class="left"><b>${esc(t.name)}</b></td><td>${t.req}</td>${sems.map(sm=>`<td>${sm===1?t.sem1:t.sem2}</td>`).join("")}${semScope==="both"?`<td><b>${t.actual}</b></td><td>${t.notApplicable?"적용 제외":t.lack===0?"충족":t.unconfirmed?"기준 미확인 ("+t.lack+"시간)":t.lack+"시간 부족"}</td>`:""}</tr>`).join("")}
+  ${list.map(t=>`<tr><td>${esc(t.cat||"범교과")}</td><td class="left"><b>${esc(t.name)}</b>${t.recommended?` <span class="pill info">권장 ${t.recommended}시간</span>`:""}${t.source?`<div class="small" style="margin-top:2px">${esc(t.source)}</div>`:""}</td><td>${t.req}</td>${sems.map(sm=>`<td>${sm===1?t.sem1:t.sem2}</td>`).join("")}${semScope==="both"?`<td><b>${t.actual}</b></td><td>${t.notApplicable?"적용 제외":t.lack===0?"충족":t.unconfirmed?"기준 미확인 ("+t.lack+"시간)":t.lack+"시간 부족"}</td>`:""}</tr>`).join("")}
   </tbody></table>`;
  const details=list.map(t=>{
   const all=sems.flatMap(sm=>(sm===1?t.items1:t.items2).map(p=>({...p,sem:sm})));
@@ -10036,7 +10072,7 @@ function renderOperationTab(){
       <button type="button" class="btn" id="autoAssignTopicsBtn">범교과 부족 시수 자동 배정</button>
       <button type="button" class="btn sub" id="loadAllPresetsBtn">기준 26종 주제 탑재</button>
       <button type="button" class="btn navy" id="applyTopicReqBtn" title="사진으로 확인한 실제 기준시수로 요구시수만 갱신하고 없는 주제를 추가합니다 (편성 태그 보존)">기준값 적용</button>
-      <span class="small">총 기준 <b>${topics.reduce((a,t)=>a+(+t.req||0),0)}</b> · 총 편성 <b>${topics.reduce((a,t)=>a+t.actual,0)}</b> · 부족 <b>${topics.reduce((a,t)=>a+t.lack,0)}</b></span>
+      <span class="small">총 기준 <b>${topics.filter(t=>!t.notApplicable).reduce((a,t)=>a+(+t.req||0),0)}</b> · 총 편성 <b>${topics.filter(t=>!t.notApplicable).reduce((a,t)=>a+t.actual,0)}</b> · 부족 <b>${topics.reduce((a,t)=>a+t.lack,0)}</b> (적용 제외 주제는 합계에서 뺌)</span>
      </div>
      ${exportBarHtml("topics")}
     </div>
@@ -13517,7 +13553,7 @@ function blockedItemsHtml(){
  const ev=evaluateGrade(curGradeStr());
  const blocked=ev.items.filter(it=>it.state!=="ok");
  if(!blocked.length)return "";
- return `<details class="notice warn fold-notice" style="margin-bottom:12px;text-align:left"><summary><b>막힌 것 ${blocked.length}건 (${curGradeStr()}학년)</b></summary>
+ return `<details class="notice warn fold-notice" style="margin-bottom:12px;text-align:left"><summary><b>막힌 것 ${blocked.length}건 (${curGradeStr()}학년)</b> <button type="button" class="btn sm navy" data-open-report="1" style="margin-left:8px">부족 리포트 열기</button></summary>
   <ul style="margin:6px 0 0 18px;padding:0">${blocked.map(it=>`<li><b>${esc(it.name)}</b> — ${esc(it.msg)}<br>
    <span class="small">왜: ${esc(it.why||"")} · 고치는 법: ${esc(it.fix||"")}</span>
    <button type="button" class="btn sm sub" data-goto="${it.tab}" style="margin-left:6px">${it.tab+1}단계로 이동</button></li>`).join("")}</ul></details>`;
@@ -14673,6 +14709,665 @@ bindAll=function(){
  _bindAllV40();
  try{bindV40();}catch(e){console.error("bindV40",e);}
 };
+
+
+
+/* ---------- v41: 연구부장 패키지 프로파일 · 다음·다음 자동 진행 · 규정 정책 · 부족 리포트 큐 ----------
+   비전: 자료 넣고 다음만 누르면 완성 가능한 부분은 끝나고, 남은 결정만 부족 리포트에 모인다.
+   기존 메뉴·구성·기능은 그대로 두고 1단계 카드, 자동 진행 바, 리포트 모달만 얹는다. */
+function policyOf(){if(!S.policy||typeof S.policy!=="object")S.policy={doubleCount:true,conversionCapPct:30};return S.policy;}
+
+/* 1) 파일 역할 자동 분류 (지금 받은 연구부장 자료 양식 기준, 항목이 비슷하면 그대로 동작) */
+function classifyIntakeFileName(name){
+ const n=String(name||""), ext=(n.split(".").pop()||"").toLowerCase();
+ if(ext==="json")return {role:"백업 JSON 취합",expect:"학년·학급 자료 병합(미리보기 확인)"};
+ if(/진도/.test(n))return {role:"교과 진도표",expect:"격자·표 형식이면 진도 반영"};
+ if(/전담|특별실|시간표/.test(n))return {role:"시간표·전담·특별실표",expect:"격자 형식이면 기초시간표 반영, 명단만이면 명단 반영"};
+ if(/평가/.test(n))return {role:"평가계획",expect:"격자 형식이면 평가 반영"};
+ if(ext==="hwpx"&&/교육과정/.test(n))return {role:"학년교육과정 HWPX",expect:"학교명·학사·시수표·범교과·출판사 인식"};
+ if(ext==="xlsx")return {role:"연구부장·학교 운영 엑셀",expect:"1·2학기 시트가 있으면 학사·행사·체험·프로젝트·전담 명단 반영"};
+ if(ext==="hwpx"||ext==="docx")return {role:"한글·워드 문서",expect:"본문에서 인식 가능한 항목만 분배"};
+ if(["txt","csv","md"].includes(ext))return {role:"텍스트·격자 표",expect:"격자 인식 시 시간표·진도·평가 반영"};
+ return {role:"기타 파일",expect:"지원 형식인지 미리보기에서 확인"};
+}
+const _handleIntakeFilesV41=handleIntakeFiles;
+handleIntakeFiles=async function(files){
+ const list=[...files];
+ if(!Array.isArray(S.intakeProfile))S.intakeProfile=[];
+ list.forEach(f=>{
+  const c=classifyIntakeFileName(f.name);
+  S.intakeProfile=S.intakeProfile.filter(x=>x.name!==f.name);
+  S.intakeProfile.push({name:f.name,role:c.role,expect:c.expect,at:new Date().toISOString()});
+ });
+ await _handleIntakeFilesV41(list);
+ // 연구부장 엑셀 시트 역할 보관
+ const q=[pendingIntake,...(typeof intakeQueue!=="undefined"?intakeQueue:[])].filter(Boolean);
+ q.forEach(p=>{
+  if(p.kind==="research"&&p.proposal&&p.proposal.sheetRoles){
+   const rec=S.intakeProfile.find(x=>x.name===p.fileName);
+   if(rec)rec.sheetRoles=p.proposal.sheetRoles;
+  }
+ });
+ save();render();
+};
+function intakeProfileHtml(){
+ const prof=S.intakeProfile||[];
+ const cov=S.intakeCoverage||{};
+ const covRows=[["학교·조직",cov.school],["학사·행사",cov.schedule],["시수·자율",cov.plan],
+  ["시간표·전담",cov.timetable],["연간시간표",cov.annual],["진도·범교과",cov.operation],
+  ["경영·평가",cov.manage],["격자(시간표·진도·평가)",cov.grid]];
+ return `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">연구부장 패키지 투입 프로파일 · 반영/미반영 상태판</h3>
+  <p class="small" style="margin-top:0">파일을 넣으면 역할을 자동 분류합니다. 반영되지 않은 항목은 기존(샘플 포함) 자료가 남고 부족 리포트에 쌓입니다.</p>
+  ${prof.length?`<div class="tbl-wrap"><table><thead><tr><th>파일</th><th>자동 분류 역할</th><th>반영 범위</th><th>상태</th></tr></thead><tbody>
+   ${prof.slice(-10).map(p=>{
+    const rec=(typeof intakeFiles!=="undefined"?intakeFiles:[]).filter(f=>f.name===p.name).slice(-1)[0];
+    return `<tr><td class="left"><b>${esc(p.name)}</b></td><td class="left">${esc(p.role)}</td>
+     <td class="left">${esc(p.expect)}</td><td class="left">${rec?esc(rec.status):"투입 대기"}</td></tr>
+     ${(p.sheetRoles||[]).map(r=>`<tr><td class="left" style="padding-left:22px">↳ 시트 ${esc(r.sheet)} (${r.rows}행)</td>
+      <td class="left">${esc(r.role)}</td><td class="left" colspan="2">${esc(r.status)}</td></tr>`).join("")}`;
+   }).join("")}</tbody></table></div>`
+  :'<div class="notice info">아직 투입한 파일이 없습니다. 연구부장 엑셀·학년교육과정 HWPX·진도표를 한꺼번에 넣어도 순서대로 미리보기됩니다.</div>'}
+  <div class="tbl-wrap" style="margin-top:10px"><table><thead><tr><th>단계</th><th>투입 반영</th></tr></thead><tbody>
+   ${covRows.map(([label,v])=>`<tr><td class="left"><b>${label}</b></td>
+    <td class="left">${v?`<span class="pill ok">반영됨</span> ${esc(v.detail||"")}`:'<span class="pill warn">아직 투입 없음 — 기존 자료 사용 중</span>'}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+
+/* 4) 부족 리포트 단일 큐 */
+function buildReportItems(){
+ const items=[];const holds=S.reportHolds||{};
+ const push=(sev,id,title,detail,tab,action,extra)=>items.push({sev,id,title,detail,tab:tab==null?0:tab,action:action||"",held:holds[id]||"",...(extra||{})});
+ activeSampleResidue().forEach((x,i)=>push("block","residue-"+i,"샘플 잔존: "+x,"제출 전 실제 자료로 교체하거나 확인 기록을 남기세요.",0,""));
+ GRADES.forEach(g=>{
+  const ev=evaluateGrade(g);
+  ev.items.filter(it=>it.state==="err").forEach(it=>
+   push("block",`ev-${g}-${it.id}`,`${g}학년 ${it.name}`,it.msg+" · "+(it.fix||""),it.tab,
+    it.id==="topics"||it.id==="safety"?"ai-lacks":it.id==="doc"?"ai-sentences":"",{grade:g}));
+  ev.items.filter(it=>it.state==="warn"&&it.id!=="origin").forEach(it=>
+   push("check",`evw-${g}-${it.id}`,`${g}학년 ${it.name} (확인 필요)`,it.msg,it.tab,
+    it.id==="topics"||it.id==="safety"?"ai-lacks":"",{grade:g}));
+  const cls=classesOfGrade(g)[0];
+  if(cls){
+   getTopicSummary(cls).filter(t=>t.lack>0).forEach(t=>{
+    if(t.unconfirmed)push("check",`topic-unconf-${g}-${t.name}`,`${g}학년 ${t.name} 기준 확인 필요`,
+     `${t.actual}/${t.req}시간 · ${t.confirmNote||t.source||"학년 적용·요구시수 확인 필요"}`,5,"policy-topic",{grade:g,topic:t.name});
+    else push("rule",`topic-${g}-${t.name}`,`${g}학년 범교과 ${t.name} ${t.lack}시간 부족`,
+     `${t.actual}/${t.req}시간 · 출처: ${t.source||"학교 편성값"}`,5,"ai-lacks",{grade:g,topic:t.name});
+   });
+   const saf=getSafetySummary(cls);
+   if(!saf.totalOk)push("rule",`safety-${g}`,`${g}학년 안전교육 ${saf.totalActual}/51차시`,
+    "영역별 하한·학기 분산·재난훈련 2종까지 함께 봅니다. 출처: 교육부고시 제2021-21호",5,"ai-lacks",{grade:g});
+  }
+ });
+ exportGateIssues().filter(x=>x.kind==="필수열 빈칸").forEach((x,i)=>
+  push("block","gate-blank-"+i,x.msg,"문서 제작 전 채워야 합니다.",0,
+   /담임명/.test(x.msg)?"input-teacher":"",{msg:x.msg}));
+ const cov=S.intakeCoverage||{};
+ [["school","학교·조직"],["schedule","학사·행사"],["operation","진도·범교과"],["manage","경영·평가"]]
+  .filter(([k])=>!cov[k]).forEach(([k,label])=>
+   push("check","intake-"+k,`${label} 자료 미투입`,"기존(샘플 포함) 자료로 진행 중입니다. 자료를 넣으면 자동 반영됩니다.",0,""));
+ const sevOrder={block:0,rule:1,check:2};
+ const seen=new Set();
+ return items.filter(it=>{if(seen.has(it.id))return false;seen.add(it.id);return true;})
+  .sort((a,b)=>(!!a.held-!!b.held)||sevOrder[a.sev]-sevOrder[b.sev]||String(a.grade||"").localeCompare(String(b.grade||"")));
+}
+function reportSummary(items){
+ items=items||buildReportItems();
+ const open=items.filter(i=>!i.held);
+ return {total:items.length,open:open.length,
+  block:open.filter(i=>i.sev==="block").length,
+  rule:open.filter(i=>i.sev==="rule").length,
+  check:open.filter(i=>i.sev==="check").length,
+  held:items.length-open.length,items};
+}
+function reportModalHtml(){
+ const sum=reportSummary();const pol=policyOf();
+ const sevLabel={block:["제출 차단","err"],rule:["규정 부족","warn"],check:["확인 필요","info"]};
+ const row=it=>`<li style="margin:8px 0"><span class="pill ${sevLabel[it.sev][1]}">${sevLabel[it.sev][0]}</span>
+  <b>${esc(it.title)}</b><br><span class="small">${esc(it.detail)}</span>
+  ${it.held?`<br><span class="small">보류 사유: ${esc(it.held)}</span>`:""}
+  <div class="inline-row" style="gap:6px;margin-top:4px;flex-wrap:wrap">
+   <button type="button" class="btn sm sub" data-report-goto="${it.tab}" data-report-grade="${it.grade||""}">${it.tab+1}단계로 이동</button>
+   ${it.action==="ai-lacks"?`<button type="button" class="btn sm navy" data-report-ai="lacks" data-report-grade="${it.grade||""}">AI로 해결</button>`:""}
+   ${it.action==="ai-sentences"?`<button type="button" class="btn sm navy" data-report-ai="sentences" data-report-grade="${it.grade||""}">AI로 해결</button>`:""}
+   ${it.action==="policy-topic"?`<button type="button" class="btn sm" data-report-topic-mode="include" data-report-grade="${it.grade}" data-report-topic="${esc(it.topic)}">점검 반영</button>
+    <button type="button" class="btn sm sub" data-report-topic-mode="exclude" data-report-grade="${it.grade}" data-report-topic="${esc(it.topic)}">점검 제외</button>`:""}
+   ${it.action==="input-teacher"?`<input data-report-teacher="${esc(it.msg)}" placeholder="담임명 입력" style="width:130px;min-height:30px">
+    <button type="button" class="btn sm" data-report-teacher-apply="${esc(it.msg)}">입력 적용</button>`:""}
+   ${it.held?`<button type="button" class="btn sm sub" data-report-unhold="${esc(it.id)}">보류 해제</button>`
+    :`<button type="button" class="btn sm sub" data-report-hold="${esc(it.id)}">사유 남기고 보류</button>`}
+  </div></li>`;
+ const open=sum.items.filter(i=>!i.held), held=sum.items.filter(i=>i.held);
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:920px" role="dialog" aria-label="부족 리포트">
+  <div class="modal-head"><h3>부족 리포트 — 제출 차단 ${sum.block}건 · 규정 부족 ${sum.rule}건 · 확인 필요 ${sum.check}건${sum.held?` · 보류 ${sum.held}건`:""}</h3>
+  <button type="button" class="btn sm sub" id="closeModalBtn">닫기</button></div>
+  <div class="modal-body">
+   <div class="notice info" style="text-align:left"><b>규정 정책 (학교 결정)</b><br>
+    <label style="display:inline-flex;gap:6px;align-items:center;margin:6px 14px 0 0">
+     <input type="checkbox" id="policyDoubleCount" ${pol.doubleCount!==false?"checked":""}>
+     안전+범교과 중복 계상 허용 (교육부 통합 운영 시 시수 인정)</label>
+    <label style="display:inline-flex;gap:6px;align-items:center;margin-top:6px">
+     창체 신설 전환 상한 <input type="number" id="policyConvCap" min="0" max="100" value="${+pol.conversionCapPct||0}" style="width:70px;min-height:30px">%
+     <span class="small">자율·자치 대비 · 규정에 상한 없음, 학교 자율 판단값</span></label>
+   </div>
+   ${open.length?`<ul style="margin:10px 0 0 18px;padding:0">${open.map(row).join("")}</ul>`
+    :'<div class="notice ok">남은 부족이 없습니다. 문서 제작으로 넘어가세요.</div>'}
+   ${held.length?`<details style="margin-top:14px"><summary><b>보류 ${held.length}건 (사유 기록됨)</b></summary>
+    <ul style="margin:6px 0 0 18px;padding:0">${held.map(row).join("")}</ul></details>`:""}
+  </div></div></div>`;
+}
+function openReport(){modalState={type:"report"};render();}
+
+/* 2) 다음·다음·다음 자동 진행 */
+let autoRun=null; // {step, log:[]}
+function autoRunBarHtml(){
+ if(!autoRun)return "";
+ const sum=reportSummary();
+ return `<div class="notice info" style="margin-bottom:12px;text-align:left">
+  <b>자동 진행 ${Math.min(autoRun.step+1,9)}/9단계</b> · 부족 리포트 제출 차단 ${sum.block} · 규정 부족 ${sum.rule} · 확인 필요 ${sum.check}
+  <span class="inline-row" style="gap:6px;margin-left:10px">
+   <button type="button" class="btn sm navy" id="autoRunNextBtn">${autoRun.step>=8?"부족 리포트 열기":"다음 ▶"}</button>
+   <button type="button" class="btn sm sub" data-open-report="1">부족 리포트</button>
+   <button type="button" class="btn sm sub" id="autoRunStopBtn">자동 진행 종료</button></span>
+  ${autoRun.log.length?`<div class="small" style="margin-top:6px">${autoRun.log.slice(-3).map(esc).join("<br>")}</div>`:""}
+ </div>`;
+}
+function autoRunStage(step){
+ const log=[];
+ try{
+  if(step===0){
+   const btn=document.getElementById("intakeApplyBtn");
+   if(pendingIntake&&btn){btn.click();log.push("1단계: 투입 미리보기를 적용했습니다. 남은 파일이 있으면 다음에서 이어서 적용합니다.");}
+   else log.push("1단계: 적용할 투입 미리보기가 없습니다. 기존 자료로 진행합니다.");
+  }else if(step===1){
+   log.push(`2단계: 학사일정 행사 ${(S.school.events||[]).length}건 확인. 날짜 추정·대상학년 불명확 행사는 부족 리포트/2단계에서 확인하세요.`);
+  }else if(step===2){
+   let applied=0;
+   GRADES.forEach(g=>{
+    const gd=S.grades[g];const preset=GRADE_PRESETS_2022[g];
+    const autoSubj=gd.subjects.find(x=>x.name==="학교자율시간");
+    const autoHours=autoSubj?(+autoSubj.plan1||0)+(+autoSubj.plan2||0):0;
+    if(preset.autonomyMin>0&&autoHours<preset.autonomyMin){
+     const plan=planAutonomyAllocation(gd);
+     if(plan&&plan.ok!==false){applyAutonomyAllocation(gd,plan);applied++;}
+    }
+   });
+   log.push(applied?`3단계: 학교자율시간 부족 ${applied}개 학년에 확보안을 적용했습니다(미리보기 없이 자동 적용, Ctrl+Z 가능).`
+    :"3단계: 시수·자율시간 자동 적용할 부족이 없습니다.");
+  }else if(step===3){
+   let generated=0;
+   (S.classes||[]).forEach(c=>[1,2].forEach(sm=>{
+    const cs=curClassSem(c,sm);const gd=S.grades[String(c.grade)];
+    let empty=0;for(let d=0;d<5;d++)for(let p=0;p<gd.periods[d];p++)if(!cs.timetable[p]||!cs.timetable[p][d])empty++;
+    if(empty>0&&typeof autoGenerateClassTimetable==="function"){autoGenerateClassTimetable(c,sm);generated++;}
+   }));
+   log.push(generated?`4단계: 빈 칸이 있던 ${generated}개 학급·학기 기초시간표를 자동 생성했습니다. 전담·특별실 충돌·미지정은 리포트에 남깁니다.`
+    :"4단계: 기초시간표 빈 칸이 없습니다. 전담·특별실 충돌·미지정은 리포트에서 확인하세요.");
+  }else if(step===4){
+   let changed=0,deficit=0;
+   (S.classes||[]).forEach(c=>[1,2].forEach(sm=>{
+    const r=autoBalanceAnnualTimetable(c,sm);changed+=r.changed||0;deficit+=r.deficitAfter||0;
+   }));
+   log.push(`5단계: 연간시간표 자동맞추기 ${changed}칸 이동, 남은 교과 부족 ${deficit}시간. 확보 자체가 부족하면 리포트에서 선택지를 결정하세요.`);
+  }else if(step===5){
+   let conv=0,retag=0;
+   GRADES.forEach(g=>{
+    const plan=planCompletion(S,g);
+    const ids=plan.proposals.filter(p=>p.checked).map(p=>p.id);
+    if(ids.length){const res=applyPlanCompletion(S,g,ids,{});conv+=res.converted||0;retag+=res.retagged||0;}
+   });
+   log.push(`6단계: 범교과·안전 보강 제안 적용 — 신설 전환 ${conv}건 · 재태깅 ${retag}건. 그래도 남는 부족은 리포트에 이유와 함께 남깁니다.`);
+  }else if(step===6){
+   const missing=GRADES.map(g=>`${g}학년 누락 ${evaluationCoverage(g).missing.length}·부족 ${evaluationCoverage(g).short.length}`).join(" · ");
+   log.push("7단계: 평가 영역 점검 — "+missing+". 문장이 빈약하면 리포트에서 AI 보완을 쓰세요.");
+  }else if(step===7){
+   const plan=planAutoFixes("school");
+   const n=(plan.changes||[]).length;
+   if(n){applyAutoFixPlan(plan);log.push(`8단계: 자동 개선 ${n}건을 적용했습니다. 남은 오류는 리포트에 있습니다.`);}
+   else log.push("8단계: 자동 개선으로 고칠 항목이 없습니다.");
+  }else if(step===8){
+   const gate=exportGateIssues().length;
+   log.push(gate?`9단계: 문서 제작 게이트 ${gate}건이 남아 있습니다. 부족 리포트를 처리하면 제출본이 열립니다.`
+    :"9단계: 게이트 통과. 문서 19종을 제작할 수 있습니다.");
+  }
+ }catch(e){log.push(`${step+1}단계 자동 진행 중 오류: ${e.message} — 멈추지 않고 리포트에 남기고 계속합니다.`);}
+ invalidateCache();save();
+ return log;
+}
+function startAutoRun(){
+ snapshotBeforeDestructive("자동 진행 시작 전");
+ pushGlobalSnapshot("자동 진행 시작 전");
+ autoRun={step:0,log:["자동 진행을 시작합니다. [다음]만 누르면 단계가 진행되고, 막힌 것은 부족 리포트에 쌓입니다. 시작 전 상태는 타임머신·Ctrl+Z로 되돌릴 수 있습니다."]};
+ tab=0;render();
+}
+function autoRunNext(){
+ if(!autoRun)return;
+ if(autoRun.step>=8){autoRun=null;tab=8;openReport();return;}
+ const logs=autoRunStage(autoRun.step);
+ autoRun.log.push(...logs);
+ autoRun.step=Math.min(8,autoRun.step+1);
+ tab=autoRun.step;
+ render();
+}
+
+/* 화면 주입: 1단계 카드 + 자동 진행 바 (메뉴·구성은 그대로) */
+[0,1,2,3,4,5,6,7,8].forEach(idx=>{
+ const orig=TAB_RENDERERS[idx];
+ if(typeof orig!=="function"||orig.__v41)return;
+ const wrapped=function(){
+  let html=autoRunBarHtml()+orig();
+  if(idx===0){
+   const sum=reportSummary();
+   html+=`<div class="card" style="margin-top:16px;border:2px solid var(--navy)">
+    <h3 style="margin-top:0">다음·다음·다음 자동 진행</h3>
+    <p class="small" style="margin-top:0">연구부장 자료를 넣은 뒤 시작하면, [다음]만 눌러 1~9단계를 자동 진행합니다.
+     막힌 것은 멈추지 않고 부족 리포트에 쌓입니다. 지금 리포트: 제출 차단 ${sum.block}건 · 규정 부족 ${sum.rule}건 · 확인 필요 ${sum.check}건.</p>
+    <div class="inline-row" style="gap:8px;flex-wrap:wrap">
+     <button type="button" class="btn navy" id="autoRunStartBtn">자동 진행 시작 (다음·다음·다음)</button>
+     <button type="button" class="btn" data-open-report="1">부족 리포트 열기 (${sum.open}건)</button>
+    </div></div>`+intakeProfileHtml();
+  }
+  if(idx===5){
+   const pol=policyOf();
+   html+=`<div class="card" style="margin-top:16px"><h3 style="margin-top:0">규정 정책 (학교 결정)</h3>
+    <label style="display:inline-flex;gap:6px;align-items:center;margin-right:14px">
+     <input type="checkbox" id="policyDoubleCount" ${pol.doubleCount!==false?"checked":""}>
+     안전+범교과 중복 계상 허용</label>
+    <label style="display:inline-flex;gap:6px;align-items:center">
+     창체 신설 전환 상한 <input type="number" id="policyConvCap" min="0" max="100" value="${+pol.conversionCapPct||0}" style="width:70px;min-height:30px">%
+     <span class="small">규정에 상한 없음 — 학교 자율 판단값</span></label>
+    <p class="small">생존수영 3·4학년 10시간·그 외 4시간(대구), 소프트웨어 5·6학년 17시간(34 권장), 보건 1개 학년 이상 17시간,
+     독도 대구 10시간, 사제동행 점검 제외가 기본값입니다. 각 주제 출처는 범교과 표에 표시됩니다.</p></div>`;
+  }
+  return html;
+ };
+ wrapped.__v41=true;
+ TAB_RENDERERS[idx]=wrapped;
+});
+const _renderModalV41=renderModal;
+renderModal=function(){
+ if(modalState&&modalState.type==="report")return reportModalHtml();
+ return _renderModalV41();
+};
+function bindV41(){
+ document.querySelectorAll("[data-open-report]").forEach(b=>b.addEventListener("click",e=>{
+  e.preventDefault();e.stopPropagation();openReport();
+ }));
+ const start=document.getElementById("autoRunStartBtn");
+ if(start)start.addEventListener("click",startAutoRun);
+ const next=document.getElementById("autoRunNextBtn");
+ if(next)next.addEventListener("click",autoRunNext);
+ const stop=document.getElementById("autoRunStopBtn");
+ if(stop)stop.addEventListener("click",()=>{autoRun=null;render();});
+ const dc=document.getElementById("policyDoubleCount");
+ if(dc)dc.addEventListener("change",()=>{
+  policyOf().doubleCount=dc.checked;invalidateCache();save();
+  showToast(dc.checked?"안전+범교과 중복 계상을 허용했습니다.":"중복 계상을 끄면 안전 배정 차시는 범교과로 세지 않습니다.","ok");
+  render();
+ });
+ const cap=document.getElementById("policyConvCap");
+ if(cap)cap.addEventListener("change",()=>{
+  policyOf().conversionCapPct=Math.max(0,Math.min(100,+cap.value||0));
+  invalidateCache();save();render();
+ });
+ document.querySelectorAll("[data-report-goto]").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.reportGrade){S.ui.grade=b.dataset.reportGrade;
+   const cls=classesOfGrade(b.dataset.reportGrade)[0];if(cls)S.ui.classId=cls.id;}
+  modalState=null;tab=+b.dataset.reportGoto||0;save();render();
+ }));
+ document.querySelectorAll("[data-report-ai]").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.reportGrade){S.ui.grade=b.dataset.reportGrade;
+   const cls=classesOfGrade(b.dataset.reportGrade)[0];if(cls)S.ui.classId=cls.id;save();}
+  modalState=null;openAiFix(b.dataset.reportAi);
+ }));
+ document.querySelectorAll("[data-report-topic-mode]").forEach(b=>b.addEventListener("click",()=>{
+  const gd=S.grades[b.dataset.reportGrade];
+  const t=gd&&(gd.topics||[]).find(x=>x.name===b.dataset.reportTopic);
+  if(t){t.applyMode=b.dataset.reportTopicMode;invalidateCache();save();}
+  render();
+ }));
+ document.querySelectorAll("[data-report-hold]").forEach(b=>b.addEventListener("click",()=>{
+  const reason=prompt("보류 사유를 한 줄로 적어 주세요. (예: 학년 협의 후 결정)");
+  if(reason==null)return;
+  if(!S.reportHolds)S.reportHolds={};
+  S.reportHolds[b.dataset.reportHold]=reason.trim()||"사유 미기재";
+  save();render();
+ }));
+ document.querySelectorAll("[data-report-unhold]").forEach(b=>b.addEventListener("click",()=>{
+  if(S.reportHolds)delete S.reportHolds[b.dataset.reportUnhold];
+  save();render();
+ }));
+ document.querySelectorAll("[data-report-teacher-apply]").forEach(b=>b.addEventListener("click",()=>{
+  const inp=document.querySelector(`[data-report-teacher="${CSS.escape(b.dataset.reportTeacherApply)}"]`);
+  const name=inp?inp.value.trim():"";
+  if(!name){showToast("담임명을 입력해 주세요.","warn");render();return;}
+  const label=b.dataset.reportTeacherApply.replace(" 담임명이 비어 있습니다","");
+  const cls=(S.classes||[]).find(c=>classLabel(c)===label);
+  if(cls){cls.teacher=name;invalidateCache();save();showToast(`✔ ${label} 담임명을 입력했습니다.`,"ok");}
+  render();
+ }));
+ const close2=document.getElementById("closeModalBtn2");
+ if(close2&&modalState&&modalState.type==="report")
+  close2.addEventListener("click",()=>{modalState=null;render();});
+}
+const _bindAllV41=bindAll;
+bindAll=function(){
+ _bindAllV41();
+ try{bindV41();}catch(e){console.error("bindV41",e);}
+};
+
+
+/* ---------- v42: 평가 영역별 단원 추천·선택→AI 평가틀 · 진도 단원 순서/교체 수시 수정 ----------
+   기존 메뉴·구성·기능은 그대로 두고 6단계 진도표와 7단계 평가 빌더에 패널만 얹는다.
+   성취기준은 내장 DB 원문만 사용하고, AI 응답에 새 성취기준 코드가 나오면 거부한다.
+   모든 적용은 미리보기→승인, 적용 전 스냅샷으로 Ctrl+Z 되돌리기 가능. */
+function v42Tokens(text){
+ const stop=new Set(["한다","할수","있다","없는","있는","통해","위해","대한","에서","으로","에게","하고","하며","되는","이다","것을","등을","수있다","이해하고","활용하여","탐구하고"]);
+ const clean=String(text||"").replace(/\[[246][가-힣]{1,3}\d{2}-\d{2}\]/g," ");
+ const words=clean.split(/[^0-9A-Za-z가-힣]+/).map(w=>w.trim().replace(/(은|는|이|가|을|를|의|에|와|과|도|로|으로)$/,"")).filter(w=>w.length>=2&&!stop.has(w));
+ return [...new Set(words)];
+}
+function v42DomainStds(){
+ const g=curGradeStr(), gd=curGradeObj(), band=bandKeyOf(g);
+ if(evalBuilder.subject==="학교자율시간")
+  return [`[${g}자율] ${gd.autonomy.title||"학교자율시간"} 활동에 주도적으로 참여하고 산출물을 공유한다.`];
+ return (STANDARDS_DB_2022[band]&&STANDARDS_DB_2022[band][evalBuilder.subject]&&STANDARDS_DB_2022[band][evalBuilder.subject][evalBuilder.domain])||[];
+}
+function v42EvalRecommendations(){
+ const cls=curClass(), gd=curGradeObj(), subject=evalBuilder.subject, domain=evalBuilder.domain;
+ const stds=v42DomainStds();
+ const kw=v42Tokens(domain+" "+stds.join(" "));
+ const groups=new Map();
+ [1,2].forEach(sem=>{
+  (curClassSem(cls,sem).progress||[]).filter(p=>!p.excess&&p.subject===subject&&String(p.unit||"").trim()&&!String(p.unit).trim().startsWith("◈"))
+   .sort((a,b)=>a.seq-b.seq).forEach(p=>{
+    const key=sem+"|"+p.unit;
+    if(!groups.has(key))groups.set(key,{unit:p.unit,sem,firstSeq:p.seq,count:0,titles:[]});
+    const gr=groups.get(key);gr.count++;gr.titles.push(p.title||"");
+   });
+ });
+ if(!groups.size){
+  const subjObj=gd.subjects.find(s=>s.name===subject);
+  [1,2].forEach(sem=>(typeof unitNamesFor==="function"?unitNamesFor(curGradeStr(),sem,subjObj):[])
+   .forEach((u,i)=>groups.set(sem+"|"+u,{unit:u,sem,firstSeq:i+1,count:0,titles:[]})));
+ }
+ const evals=(gd.curriculumDoc&&gd.curriculumDoc.evaluations)||[];
+ const wantSem=evalBuilder.sem==="2학기"?2:1;
+ const recs=[...groups.values()].map(gr=>{
+  const unitNorm=normMatchText(gr.unit), allNorm=normMatchText(gr.unit+" "+gr.titles.join(" "));
+  const hits=kw.filter(w=>allNorm.includes(normMatchText(w)));
+  let score=hits.length*2+kw.filter(w=>unitNorm.includes(normMatchText(w))).length*2;
+  if(gr.sem===wantSem)score+=3;
+  const sameDomain=evals.some(e=>e.subject===subject&&e.domain===domain&&e.unit===gr.unit);
+  const otherDomain=evals.some(e=>e.subject===subject&&e.domain!==domain&&e.unit===gr.unit);
+  if(sameDomain)score-=5;else if(otherDomain)score-=2;
+  const reasons=[];
+  if(hits.length)reasons.push("성취기준과 겹치는 낱말: "+hits.slice(0,4).join("·"));
+  reasons.push(`${gr.sem}학기 진도 ${gr.firstSeq}차시부터${gr.count?` · ${gr.count}차시`:""}`);
+  if(sameDomain)reasons.push("이미 이 영역 평가에 사용 중");
+  else if(otherDomain)reasons.push("다른 영역 평가에 사용 중");
+  return {...gr,score,hits,reasons};
+ }).sort((a,b)=>b.score-a.score||a.sem-b.sem||a.firstSeq-b.firstSeq);
+ return recs.slice(0,5);
+}
+function v42BestStd(rec){
+ const stds=v42DomainStds();if(!stds.length)return "";
+ const allNorm=normMatchText(rec.unit+" "+(rec.titles||[]).join(" "));
+ let best=stds[0],bestScore=-1;
+ stds.forEach(st=>{
+  const s=v42Tokens(st).filter(w=>allNorm.includes(normMatchText(w))).length;
+  if(s>bestScore){bestScore=s;best=st;}
+ });
+ return best;
+}
+function v42TimingFor(rec){
+ const gd=curGradeObj(), subj=gd.subjects.find(s=>s.name===evalBuilder.subject);
+ const plan=subj?(rec.sem===1?+subj.plan1||0:+subj.plan2||0):0;
+ const ratio=plan?Math.min(1,Math.max(0,(rec.firstSeq-1)/plan)):0;
+ const months=rec.sem===1?["3월","4월","5월","6월","7월"]:["9월","10월","11월","12월"];
+ return months[Math.min(months.length-1,Math.floor(ratio*months.length))];
+}
+function v42EvalPanelHtml(){
+ const recs=v42EvalRecommendations();
+ if(!evalBuilder.domain||!recs.length)return "";
+ const hasKey=!!geminiKey();
+ return `<div id="v42EvalRec" style="background:#f6f9fe;border:1px solid #cddaf0;border-radius:10px;padding:10px 12px;margin:0 0 12px">
+  <div class="flex-between" style="margin-bottom:6px">
+   <b class="small" style="color:var(--navy-d)">영역별 단원 추천 — ${esc(evalBuilder.subject)} · ${esc(evalBuilder.domain)} (진도 순서·성취기준 연결 근거)</b>
+   <span class="pill ${hasKey?"ok":"warn"}">${hasKey?"선택하면 AI가 평가틀 생성":"키 없음 — 선택하면 규칙 기반 생성"}</span>
+  </div>
+  <div style="display:grid;gap:6px">
+   ${recs.map((r,i)=>`<div class="flex-between" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;gap:10px">
+    <span class="small" style="text-align:left"><b>${i+1}. ${esc(r.unit)}</b> <span class="pill info">${r.sem}학기</span><br>${esc(r.reasons.join(" · "))}</span>
+    <button type="button" class="btn sm ${i===0?"navy":"sub"}" data-v42-rec="${i}" style="flex:none">이 단원으로 평가 만들기</button>
+   </div>`).join("")}
+  </div>
+  <div class="small" style="margin-top:6px">선택만 하면 성취기준 원문·평가방법·시기가 자동으로 잡히고, 평가요소·수업연계·상/중/하를 만들어 미리보기로 보여줍니다. 승인해야 적용됩니다.</div>
+ </div>`;
+}
+async function v42PickRecommendation(rec){
+ const std=v42BestStd(rec);
+ if(!std){showToast("⚠ 이 영역의 성취기준 원문이 없어 평가를 만들 수 없습니다.","warn");return;}
+ const guide=ASSESSMENT_GUIDE_BY_SUBJECT[evalBuilder.subject];
+ const method=(evalBuilder.methods&&evalBuilder.methods.length?evalBuilder.methods:(guide&&guide.methods?guide.methods.slice(0,2):["관찰평가","서술·논술형"])).join("·");
+ evalBuilder.unit=rec.unit;evalBuilder.sem=rec.sem+"학기";evalBuilder.timing=v42TimingFor(rec);
+ evalBuilder.selectedStds=[std];
+ let draft=null,source="",error="";
+ if(geminiKey()){
+  showToast("⏳ AI가 평가틀을 만들고 있습니다…","info");
+  try{
+   const res=await generateRubricWithGemini(evalBuilder.subject,evalBuilder.domain,rec.unit,std,method);
+   const blob=[res.element,res.lessonLink,res.levels&&res.levels.very,res.levels&&res.levels.good,res.levels&&res.levels.effort].join(" ");
+   if(typeof aiFixHasNewStdCode==="function"&&aiFixHasNewStdCode(blob,std))
+    throw new Error("AI 응답에 제공되지 않은 성취기준 코드가 있어 거부했습니다.");
+   if(/숙제|과제형\s*수행|점수\s*부여|석차|등수/.test(blob))
+    throw new Error("AI 응답에 금지 표현(과제형·점수·석차)이 있어 거부했습니다.");
+   if(!res.element||!res.levels||!res.levels.very||!res.levels.good||!res.levels.effort)
+    throw new Error("AI 응답에 평가요소·상/중/하 중 빈 항목이 있습니다.");
+   draft=res;source="AI 생성 (Gemini)";
+  }catch(e){error=e.message;}
+ }
+ if(!draft){
+  draft=buildRuleRubricFromStandard(std,evalBuilder.subject,evalBuilder.domain,rec.unit,method);
+  source=geminiKey()?"규칙 기반 대체 (AI 실패)":"규칙 기반 생성 (API 키 없음)";
+ }
+ modalState={type:"v42eval",rec,standard:std,method,source,error,
+  draft:{element:draft.element||"",lessonLink:draft.lessonLink||"",
+   levels:{very:(draft.levels&&draft.levels.very)||"",good:(draft.levels&&draft.levels.good)||"",effort:(draft.levels&&draft.levels.effort)||""}}};
+ render();
+}
+function v42EvalModalHtml(){
+ const m=modalState, d=m.draft;
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:860px" role="dialog" aria-label="평가틀 미리보기">
+  <div class="modal-head"><h3>평가틀 미리보기 — ${esc(evalBuilder.subject)} · ${esc(evalBuilder.domain)} · ${esc(m.rec.unit)}</h3>
+  <button type="button" class="btn sm sub" id="v42EvalCancel">닫기</button></div>
+  <div class="modal-body">
+   <div class="notice ${m.error?"warn":"info"}" style="text-align:left">${esc(m.source)}${m.error?` — AI 실패 이유: ${esc(m.error)}`:""} · ${esc(evalBuilder.sem)} · 시기 ${esc(evalBuilder.timing)} · 방법 ${esc(m.method)}<br>
+   성취기준(원문 그대로): ${esc(m.standard)}</div>
+   <label>평가요소</label><input id="v42Element" value="${esc(d.element)}" style="min-height:34px">
+   <label>수업·평가 방법, 연계의 주안점</label>
+   <textarea id="v42LessonLink" rows="4" style="font-size:13px">${esc(d.lessonLink)}</textarea>
+   <div class="grid3" style="gap:8px">
+    <div><label>상</label><textarea id="v42LvVery" rows="3" style="font-size:13px">${esc(d.levels.very)}</textarea></div>
+    <div><label>중</label><textarea id="v42LvGood" rows="3" style="font-size:13px">${esc(d.levels.good)}</textarea></div>
+    <div><label>하</label><textarea id="v42LvEffort" rows="3" style="font-size:13px">${esc(d.levels.effort)}</textarea></div>
+   </div>
+   <p class="small">같은 교과·영역·학기 평가가 이미 있으면 그 항목을 이 내용으로 교체하고, 없으면 새로 추가합니다. 적용 후 Ctrl+Z로 되돌릴 수 있습니다.</p>
+   <div style="text-align:right;margin-top:10px">
+    <button type="button" class="btn sub" id="v42EvalCancel2">취소</button>
+    <button type="button" class="btn navy" id="v42EvalApply">이 평가틀 적용</button>
+   </div>
+  </div></div></div>`;
+}
+function v42ApplyEval(){
+ const m=modalState;if(!m||m.type!=="v42eval")return;
+ const element=($("#v42Element")?.value||"").trim();
+ const lessonLink=($("#v42LessonLink")?.value||"").trim();
+ const levels={very:($("#v42LvVery")?.value||"").trim(),good:($("#v42LvGood")?.value||"").trim(),effort:($("#v42LvEffort")?.value||"").trim(),normal:""};
+ if(!element||!levels.very||!levels.good||!levels.effort){
+  showToast("⚠ 평가요소와 상·중·하를 모두 채워 주세요.","warn");return;
+ }
+ pushGlobalSnapshot("평가 영역별 단원 추천 적용");
+ const doc=curGradeObj().curriculumDoc;
+ if(!Array.isArray(doc.evaluations))doc.evaluations=[];
+ const rec={subject:evalBuilder.subject,sem:evalBuilder.sem,domain:evalBuilder.domain,unit:m.rec.unit,
+  standard:m.standard,element,lessonLink,method:m.method,timing:evalBuilder.timing,scale:"3",levels};
+ const idx=doc.evaluations.findIndex(e=>e.subject===rec.subject&&e.domain===rec.domain&&e.sem===rec.sem);
+ if(idx>=0)doc.evaluations[idx]={...doc.evaluations[idx],...rec};else doc.evaluations.push(rec);
+ evalBuilder.element=element;evalBuilder.lessonLink=lessonLink;evalBuilder.levels={...levels};
+ S.sample=false;modalState=null;save();
+ showToast(`✔ ${rec.subject} [${rec.domain}] ${rec.unit} 평가를 ${idx>=0?"교체":"추가"}했습니다. (Ctrl+Z 되돌리기 가능)`,"ok");
+ render();
+}
+/* ---- 진도 단원 순서·교체 ---- */
+function v42UnitGroups(){
+ const cs=curClassSem();
+ const rows=(cs.progress||[]).filter(p=>p.subject===progSubject).sort((a,b)=>a.seq-b.seq);
+ const groups=[],seen=new Map();
+ rows.forEach(p=>{
+  const unit=String(p.unit||"").trim()||"(단원 없음)";
+  if(!seen.has(unit)){const gr={unit,rows:[]};seen.set(unit,gr);groups.push(gr);}
+  seen.get(unit).rows.push(p);
+ });
+ return {cs,rows,groups};
+}
+function v42UnitPanelHtml(){
+ const {groups}=v42UnitGroups();
+ if(groups.length<1)return "";
+ const gd=curGradeObj(), subjObj=gd.subjects.find(s=>s.name===progSubject);
+ const altUnits=[...new Set([1,2].flatMap(sem=>{
+   const fromProg=(curClassSem(curClass(),sem).progress||[]).filter(p=>p.subject===progSubject&&p.unit).map(p=>p.unit);
+   const fromDb=typeof unitNamesFor==="function"?unitNamesFor(curGradeStr(),sem,subjObj):[];
+   return [...fromProg,...fromDb];
+  }))];
+ return `<div id="v42UnitPanel" style="background:#f6f9fe;border:1px solid #cddaf0;border-radius:10px;padding:10px 12px;margin:10px 0">
+  <b class="small" style="color:var(--navy-d)">단원 순서 수시 수정 — ${esc(progSubject)} ${curSem()}학기 (현재 학급)</b>
+  <span class="small">드래그하거나 ▲▼로 단원 묶음을 옮기면 차시 번호가 다시 매겨지고, 평가 단원 추천·연간시간표 날짜·문서에 바로 반영됩니다. 아래 표에서 단원·학습내용도 바로 고칠 수 있습니다. (Ctrl+Z 되돌리기)</span>
+  <div style="display:grid;gap:6px;margin-top:8px">
+   ${groups.map((gr,i)=>`<div class="flex-between" draggable="true" data-v42-unit-row="${esc(gr.unit)}"
+     style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;gap:8px;cursor:grab">
+    <span class="small" style="text-align:left"><b>${i+1}. ${esc(gr.unit)}</b> · ${gr.rows.length}차시 (${Math.min(...gr.rows.map(p=>p.seq))}~${Math.max(...gr.rows.map(p=>p.seq))}차시)</span>
+    <span class="inline-row" style="gap:4px;flex:none">
+     <button type="button" class="btn sm sub" data-v42-unit-move="${esc(gr.unit)}:-1" ${i===0?"disabled":""} title="단원 묶음 위로">▲</button>
+     <button type="button" class="btn sm sub" data-v42-unit-move="${esc(gr.unit)}:1" ${i===groups.length-1?"disabled":""} title="단원 묶음 아래로">▼</button>
+     <select data-v42-unit-replace="${esc(gr.unit)}" title="이 단원을 다른 단원으로 교체" style="width:150px;min-height:30px">
+      <option value="">단원 교체…</option>
+      ${altUnits.filter(u=>u!==gr.unit).map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join("")}
+     </select>
+    </span></div>`).join("")}
+  </div></div>`;
+}
+function v42ReorderUnit(unit,dir,targetUnit){
+ const {cs,rows,groups}=v42UnitGroups();
+ const from=groups.findIndex(g=>g.unit===unit);if(from<0)return false;
+ let to;
+ if(targetUnit){to=groups.findIndex(g=>g.unit===targetUnit);if(to<0||to===from)return false;}
+ else{to=from+dir;if(to<0||to>=groups.length)return false;}
+ pushGlobalSnapshot("진도 단원 순서 변경");
+ const [moved]=groups.splice(from,1);
+ groups.splice(to,0,moved);
+ const ordered=groups.flatMap(g=>g.rows);
+ ordered.forEach((p,i)=>{p.seq=i+1;});
+ if(typeof syncProgressForClass==="function")syncProgressForClass(curClass(),curSem());
+ S.sample=false;invalidateCache();save();
+ showToast(`✔ ${progSubject} 단원 순서를 바꿨습니다: ${unit} → ${to+1}번째 (Ctrl+Z 되돌리기 가능)`,"ok");
+ render();return true;
+}
+function v42ReplaceUnit(oldUnit,newUnit){
+ if(!newUnit||newUnit===oldUnit)return;
+ const {groups}=v42UnitGroups();
+ const gr=groups.find(g=>g.unit===oldUnit);if(!gr)return;
+ pushGlobalSnapshot("진도 단원 교체");
+ gr.rows.forEach(p=>{p.unit=newUnit;});
+ const doc=curGradeObj().curriculumDoc;
+ let evalChanged=0;
+ (doc.evaluations||[]).forEach(e=>{
+  if(e.subject===progSubject&&e.unit===oldUnit){e.unit=newUnit;evalChanged++;}
+ });
+ if(evalBuilder.subject===progSubject&&evalBuilder.unit===oldUnit)evalBuilder.unit=newUnit;
+ S.sample=false;invalidateCache();save();
+ showToast(`✔ ${progSubject} 단원 교체: ${oldUnit} → ${newUnit} (${gr.rows.length}차시${evalChanged?` · 평가 ${evalChanged}건 단원도 함께 교체`:""})`,"ok");
+ render();
+}
+function bindV42(){
+ document.querySelectorAll("[data-v42-rec]").forEach(b=>b.addEventListener("click",()=>{
+  const rec=v42EvalRecommendations()[+b.dataset.v42Rec];
+  if(rec)v42PickRecommendation(rec);
+ }));
+ const apply=document.getElementById("v42EvalApply");
+ if(apply)apply.addEventListener("click",v42ApplyEval);
+ ["v42EvalCancel","v42EvalCancel2"].forEach(id=>{
+  const b=document.getElementById(id);
+  if(b)b.addEventListener("click",()=>{modalState=null;render();});
+ });
+ document.querySelectorAll("[data-v42-unit-move]").forEach(b=>b.addEventListener("click",()=>{
+  const raw=b.dataset.v42UnitMove, cut=raw.lastIndexOf(":");
+  v42ReorderUnit(raw.slice(0,cut),+raw.slice(cut+1));
+ }));
+ document.querySelectorAll("[data-v42-unit-replace]").forEach(sel=>sel.addEventListener("change",()=>{
+  v42ReplaceUnit(sel.dataset.v42UnitReplace,sel.value);
+ }));
+ document.querySelectorAll("[data-v42-unit-row]").forEach(row=>{
+  row.addEventListener("dragstart",e=>{
+   e.dataTransfer.effectAllowed="move";
+   e.dataTransfer.setData("text/plain",row.dataset.v42UnitRow);
+  });
+  row.addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="move";});
+  row.addEventListener("drop",e=>{
+   e.preventDefault();
+   const unit=e.dataTransfer.getData("text/plain");
+   if(unit)v42ReorderUnit(unit,0,row.dataset.v42UnitRow);
+  });
+ });
+ /* 차시 단원·학습내용 수정에도 되돌리기 스냅샷 (기존 onchange 교체) */
+ document.querySelectorAll("[data-prog-unit]").forEach(inp=>{
+  inp.onchange=()=>{
+   const p=curClassSem().progress.find(x=>x.id===+inp.dataset.progUnit);if(!p)return;
+   pushGlobalSnapshot("진도 단원 수정");p.unit=inp.value;S.sample=false;invalidateCache();save();render();
+  };
+ });
+ document.querySelectorAll("[data-prog-title]").forEach(inp=>{
+  inp.onchange=()=>{
+   const p=curClassSem().progress.find(x=>x.id===+inp.dataset.progTitle);if(!p)return;
+   pushGlobalSnapshot("진도 학습내용 수정");p.title=inp.value;S.sample=false;invalidateCache();save();
+   showToast("✔ 학습내용을 수정했습니다. (Ctrl+Z 되돌리기 가능)","ok");
+  };
+ });
+}
+function injectV42Panels(){
+ try{
+  if(tab===6&&!document.getElementById("v42EvalRec")){
+   const anchor=document.getElementById("ebUnitInp");
+   const html=v42EvalPanelHtml();
+   if(anchor&&html){
+    const host=document.createElement("div");host.innerHTML=html;
+    const panel=host.firstElementChild;
+    const container=anchor.closest("div");
+    if(container&&container.parentNode)container.parentNode.insertBefore(panel,container);
+   }
+  }
+  if(tab===5&&(typeof subTab==="undefined"||!subTab.operation||subTab.operation==="progress")
+     &&!document.getElementById("v42UnitPanel")){
+   const first=document.querySelector("[data-prog-unit]");
+   const html=v42UnitPanelHtml();
+   if(first&&html){
+    const host=document.createElement("div");host.innerHTML=html;
+    const panel=host.firstElementChild;
+    const wrap=first.closest(".tbl-wrap");
+    if(wrap&&wrap.parentNode)wrap.parentNode.insertBefore(panel,wrap);
+   }
+  }
+ }catch(e){console.error("injectV42Panels",e);}
+ bindV42();
+}
+const _renderModalV42=renderModal;
+renderModal=function(){
+ if(modalState&&modalState.type==="v42eval")return v42EvalModalHtml();
+ return _renderModalV42();
+};
+const _renderV42=render;
+render=function(){_renderV42();injectV42Panels();};
+
 
 
 /* ---------- 부트스트랩 ---------- */
