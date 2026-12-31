@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v39 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v40 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -696,7 +696,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v39</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v40</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -712,7 +712,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
     <circle cx="24" cy="23" r="5.5" fill="#2f6f47"/>
    </svg>
    <div>
-    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v39</span></h1>
+    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v40</span></h1>
     <p class="sub">2022 개정 초등 전교 시수편성 · 창체 · 안전(51) · 범교과 · 전담시간표 · 학년교육과정(Ⅰ~Ⅴ) 제작 · HWPX/XLSX/PDF 원클릭</p>
    </div>
   </div>
@@ -733,7 +733,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v39";
+const APP_VERSION="v40";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -14106,6 +14106,574 @@ function foldLongParagraphsV39(){
 }
 const _renderV39=render;
 render=function(){_renderV39();try{foldLongParagraphsV39();}catch(e){console.error("foldLongParagraphsV39",e);}};
+
+
+/* ---------- v40: Gemini API 키 기반 "부족 해결" (미리보기→체크→적용, 자동 적용 없음) ----------
+   - 범교과·안전 부족: 기존 차시 태그/safetyId 연결 또는 창체 자율·자치 신설 전환 내용 제안
+   - 신설 전환 차시 내용 구체화: 제목(title)만 교체
+   - 빈약한 문장 보완: 평가 element/lessonLink/levels, 학년목표·특색·실태·경영중점·프로젝트 역량
+   원칙: 시수·날짜 변경 없음, 성취기준 원문은 제공된 것만 사용, 허용 id/종목 외 응답 거부,
+   적용 전 pushGlobalSnapshot으로 Ctrl+Z 되돌리기. API 키는 기존 localStorage에만 둔다. */
+const AI_FIX_STD_CODE_RE=/\[?[246][가-힣]{1,3}\d{2}-\d{2}\]?/g;
+function aiFixStdCodes(text){return [...new Set(String(text||"").match(AI_FIX_STD_CODE_RE)||[])].map(x=>x.replace(/[\[\]]/g,""));}
+function aiFixHasNewStdCode(text,allowedText){
+ const allowed=new Set(aiFixStdCodes(allowedText));
+ return aiFixStdCodes(text).some(c=>!allowed.has(c));
+}
+function aiFixCleanText(v,max){
+ return String(v??"").replace(/\s+/g," ").trim().slice(0,max||200);
+}
+function aiFixLessonKey(sem,p){return sem+"|"+p.subject+"|"+p.seq;}
+function aiFixRepClass(grade){return classesOfGrade(grade)[0]||curClass();}
+function aiFixAllRows(grade){
+ const cls=aiFixRepClass(grade), rows=[];
+ [1,2].forEach(sem=>(curClassSem(cls,sem).progress||[]).forEach(p=>{
+  if(p.excess)return;
+  rows.push({sem,p,key:aiFixLessonKey(sem,p)});
+ }));
+ return rows;
+}
+function aiFixLackItems(grade){
+ const cls=aiFixRepClass(grade);
+ const topics=getTopicSummary(cls).filter(t=>t.lack>0&&!t.notApplicable)
+  .map(t=>({kind:"topic",item:t.name,label:t.name,lack:t.lack,actual:t.actual,req:t.req,
+   unconfirmed:!!t.unconfirmed,kw:t.kw||"",cat:t.cat||""}));
+ const safety=getSafetySummary(cls).rows.map(r=>{
+  const semLack=Math.max(0,r.minSem-r.sem1)+Math.max(0,r.minSem-r.sem2);
+  const lack=Math.max(Math.max(0,r.target-r.actual),semLack);
+  return {kind:"safety",item:r.id,label:r.name,lack,actual:r.actual,req:r.target,
+   sem1:r.sem1,sem2:r.sem2,minSem:r.minSem,subcats:r.subcats||[],kw:r.kw||""};
+ }).filter(r=>r.lack>0);
+ return {cls,topics,safety,items:[...topics,...safety]};
+}
+function aiFixCandidateScore(item,row){
+ const p=row.p, txt=normMatchText(String(p.unit||"")+" "+String(p.title||""));
+ const kws=String(item.kw||"").split(",").map(x=>normMatchText(x)).filter(k=>k.length>=2);
+ let score=kws.filter(k=>txt.includes(k)).length*3;
+ const core=normMatchText(String(item.label||"").replace(/교육$/,""));
+ if(core.length>=3&&txt.includes(core))score+=4;
+ if(item.kind==="topic"&&(TOPIC_SUBJECT_AFFINITY[item.item]||[]).includes(p.subject))score+=2;
+ if(item.kind==="safety"&&["체육","과학","창체","도덕","실과"].includes(p.subject))score+=1;
+ if(p.subject==="창체")score+=1;
+ return score;
+}
+function aiFixCandidates(grade,lack){
+ const rows=aiFixAllRows(grade).filter(r=>String(r.p.title||"").trim());
+ const picked=new Map();
+ lack.items.forEach(item=>{
+  const eligible=rows.filter(r=>{
+   if(item.kind==="topic")return !(r.p.tags||[]).includes(item.item);
+   return !r.p.safetyId;
+  });
+  eligible.map(r=>({r,score:aiFixCandidateScore(item,r)}))
+   .sort((a,b)=>b.score-a.score||a.r.sem-b.r.sem||a.r.p.seq-b.r.p.seq)
+   .slice(0,14).forEach(({r,score})=>{
+    const prev=picked.get(r.key);
+    if(!prev||score>prev.score)picked.set(r.key,{...r,score});
+   });
+ });
+ // 신설 전환 후보(창체 자율·자치)도 포함
+ rows.filter(r=>isConvertibleCreativeRow(r.p)).slice(0,40).forEach(r=>{
+  if(!picked.has(r.key))picked.set(r.key,{...r,score:0});
+ });
+ return [...picked.values()].slice(0,180);
+}
+function aiFixValidateLackProposals(raw,grade,lack,candidates){
+ const accepted=[],rejected=[];
+ const candMap=new Map(candidates.map(c=>[c.key,c]));
+ const itemMap=new Map(lack.items.map(i=>[i.kind+"|"+i.item,i]));
+ const perItem={}, seen=new Set();
+ let newCount=0;
+ const convCap=(()=>{try{const pl=planCompletion(S,grade);return Math.max(0,pl.conversionCap-pl.existingConverted);}catch(e){return 0;}})();
+ const list=Array.isArray(raw&&raw.proposals)?raw.proposals:[];
+ list.slice(0,120).forEach((pr,idx)=>{
+  const reject=why=>rejected.push({idx:idx+1,why});
+  const kind=String(pr&&pr.kind||""), itemName=String(pr&&pr.item||"");
+  const item=itemMap.get(kind+"|"+itemName);
+  if(!item)return reject("허용되지 않은 종목: "+(kind+"/"+itemName||"(빈 값)"));
+  const type=pr.type==="new"?"new":"link";
+  const cand=candMap.get(String(pr.lessonKey||""));
+  if(!cand)return reject("후보에 없는 차시 id: "+String(pr.lessonKey||"(빈 값)"));
+  const dedupe=kind+"|"+itemName+"|"+cand.key;
+  if(seen.has(dedupe))return reject("중복 제안: "+item.label+" · "+cand.key);
+  if((perItem[dedupe.split("|").slice(0,2).join("|")]||0)>=item.lack)
+   return reject(item.label+" 부족분("+item.lack+"차시)을 넘는 제안");
+  const reason=aiFixCleanText(pr.reason,140);
+  const title=type==="new"?aiFixCleanText(pr.title,90):"";
+  const allowedText=String(cand.p.unit||"")+" "+String(cand.p.title||"");
+  if(aiFixHasNewStdCode(reason+" "+title,allowedText))
+   return reject("제공되지 않은 성취기준 코드가 새로 등장함");
+  if(type==="new"){
+   if(!isConvertibleCreativeRow(cand.p))return reject("신설 전환이 가능한 창체 자율·자치 차시가 아님: "+cand.key);
+   if(title.length<8)return reject("신설 차시 제목이 너무 짧음");
+   if(newCount>=convCap)return reject("신설 전환 상한("+convCap+"차시)을 넘는 제안");
+  }else{
+   if(kind==="topic"&&(cand.p.tags||[]).includes(itemName))return reject("이미 연결된 차시");
+   if(kind==="safety"&&cand.p.safetyId)return reject("이미 다른 안전영역이 배정된 차시");
+  }
+  seen.add(dedupe);
+  const pk=kind+"|"+itemName;perItem[pk]=(perItem[pk]||0)+1;
+  if(type==="new")newCount++;
+  accepted.push({id:"ai-lack-"+accepted.length,kind,item:itemName,label:item.label,type,
+   lessonKey:cand.key,sem:cand.sem,subject:cand.p.subject,seq:cand.p.seq,
+   unit:cand.p.unit||"",beforeTitle:cand.p.title||"",reason,
+   title:type==="new"?(title.startsWith("신설 차시—확인 필요")?title:"신설 차시—확인 필요: "+title):"",
+   unconfirmed:!!item.unconfirmed,checked:true});
+ });
+ return {accepted,rejected};
+}
+async function aiFixFetchLack(grade){
+ const lack=aiFixLackItems(grade);
+ if(!lack.items.length)throw new Error("범교과·안전 부족 종목이 없습니다. 규칙 기반 점검에서 이미 충족 상태입니다.");
+ const candidates=aiFixCandidates(grade,lack);
+ const prompt=[
+  "당신은 대한민국 초등학교 교육과정 편성 전문가입니다. 아래 부족 종목과 후보 차시만 사용해 연결 제안을 JSON으로만 출력하세요.",
+  "절대 규칙:",
+  "- 시수·날짜 계산 금지. 차시를 새로 만들거나 날짜·시수를 바꾸는 제안을 하지 마세요.",
+  "- 성취기준은 제공된 원문만 사용하고 새로 만들지 말 것. 성취기준 코드를 새로 쓰지 마세요.",
+  "- lessonKey는 후보 목록에 있는 값만 정확히 복사하세요. 없는 차시를 지어내지 마세요.",
+  "- 종목별 제안 수는 부족분(lack)을 넘지 마세요. 내용 관련성이 약하면 제안하지 마세요(억지 연결 금지).",
+  "- type link: 기존 차시에 범교과 태그 또는 안전영역을 연결. type new: convertible=true인 창체 차시를 신설 차시로 전환하는 내용 제안이며 title(8~90자)이 필요합니다.",
+  "- reason은 140자 이내로, 후보 차시의 단원·학습내용과 종목이 왜 관련되는지 근거를 쓰세요.",
+  "출력 형식: {\"proposals\":[{\"kind\":\"topic|safety\",\"item\":\"종목명 또는 안전영역 id\",\"type\":\"link|new\",\"lessonKey\":\"후보 key\",\"reason\":\"근거\",\"title\":\"new일 때만\"}]}",
+  "대상 학년: "+grade+"학년",
+  "부족 종목: "+JSON.stringify(lack.items),
+  "후보 차시: "+JSON.stringify(candidates.map(c=>({lessonKey:c.key,sem:c.sem,subject:c.p.subject,unit:c.p.unit||"",title:c.p.title||"",tags:c.p.tags||[],safetyId:c.p.safetyId||"",convertible:isConvertibleCreativeRow(c.p)})))
+ ].join("\n");
+ const raw=await callGemini(prompt,{json:true,temperature:0.3});
+ const v=aiFixValidateLackProposals(raw,grade,lack,candidates);
+ if(!v.accepted.length)throw new Error("AI 제안 중 검증(허용 차시·종목·성취기준 코드)을 통과한 항목이 없습니다."
+  +(v.rejected.length?" 거부 사유: "+v.rejected.slice(0,3).map(r=>r.why).join(" / "):""));
+ return {...v,lack};
+}
+function aiFixApplyLack(grade,proposals){
+ const classes=classesOfGrade(grade), gd=S.grades[grade];
+ let applied=0;
+ proposals.forEach(pr=>{
+  classes.forEach(cls=>{
+   const cs=curClassSem(cls,pr.sem);
+   const p=(cs.progress||[]).find(x=>x.subject===pr.subject&&x.seq===pr.seq&&!x.excess);
+   if(!p)return;
+   if(pr.type==="new"){
+    p.convertedNew=true;p.crDom="auto";p.title=pr.title;p.unit=p.unit||"자율·자치활동";
+    try{
+     const slot=annualSlotOfState(S,cls,pr.sem,"창체",pr.seq);
+     if(slot){
+      if(!cs.annualOverrides)cs.annualOverrides={};
+      if(!cs.annualOverrides[slot.date])cs.annualOverrides[slot.date]={};
+      cs.annualOverrides[slot.date][slot.period-1]={subj:"창체",kind:"edit",note:"신설 차시—확인 필요",crDom:"auto"};
+     }
+    }catch(e){}
+   }
+   if(pr.kind==="topic"){if(!Array.isArray(p.tags))p.tags=[];if(!p.tags.includes(pr.item))p.tags.push(pr.item);}
+   if(pr.kind==="safety"&&!p.safetyId){
+    p.safetyId=pr.item;
+    const dom=SAFETY_7_DOMAINS.find(d=>d.id===pr.item);
+    if(dom)p.safetySub=dom.subcats[0];
+   }
+  });
+  if(pr.type==="new"){
+   const acts=(gd.creative&&gd.creative.activities)||[];
+   const donor=acts.filter(a=>+a.sem===pr.sem&&a.domain==="auto"&&+a.hours>1&&/정기\s*운영/.test(a.title))
+     .sort((a,b)=>(+b.hours)-(+a.hours))[0]
+     ||acts.filter(a=>+a.sem===pr.sem&&a.domain==="auto"&&+a.hours>1&&!/시업식|방학식|현장체험|임원선거/.test(a.title))
+     .sort((a,b)=>(+b.hours)-(+a.hours))[0];
+   if(donor){
+    donor.hours=(+donor.hours)-1;
+    const exist=acts.find(a=>+a.sem===pr.sem&&a.domain==="auto"&&a.title===pr.title);
+    if(exist)exist.hours=(+exist.hours)+1;
+    else acts.push({sem:pr.sem,month:donor.month||(pr.sem===1?"4월":"10월"),domain:"auto",subarea:"자율활동",
+     title:pr.title,hours:1,note:"신설 차시—확인 필요",convertedNew:true});
+   }
+  }
+  applied++;
+ });
+ return applied;
+}
+function aiFixConvertedRows(grade){
+ const seen=new Map();
+ classesOfGrade(grade).forEach(cls=>[1,2].forEach(sem=>{
+  (curClassSem(cls,sem).progress||[]).forEach(p=>{
+   if(p.excess)return;
+   if(!(p.convertedNew||String(p.title||"").includes("신설 차시—확인 필요")))return;
+   const key=aiFixLessonKey(sem,p);
+   if(!seen.has(key))seen.set(key,{sem,p,key});
+  });
+ }));
+ return [...seen.values()];
+}
+async function aiFixFetchConverted(grade){
+ const rows=aiFixConvertedRows(grade);
+ if(!rows.length)throw new Error("신설 전환 차시(신설 차시—확인 필요)가 없습니다.");
+ const prompt=[
+  "당신은 대한민국 초등학교 교사입니다. 아래 신설 전환 차시의 학습내용(title)을 실제 수업에서 바로 운영할 수 있게 구체화해 JSON으로만 출력하세요.",
+  "절대 규칙:",
+  "- 시수·날짜 계산 금지. 날짜·시수·교과·단원을 바꾸지 마세요.",
+  "- 성취기준은 제공된 원문만 사용하고 새로 만들지 말 것. 성취기준 코드를 새로 쓰지 마세요.",
+  "- lessonKey는 목록에 있는 값만 정확히 복사하세요.",
+  "- title은 '신설 차시—확인 필요: '로 시작하고 전체 90자 이내, 활동·산출물·실천 약속이 드러나게 쓰세요.",
+  "출력 형식: {\"proposals\":[{\"lessonKey\":\"목록 key\",\"title\":\"신설 차시—확인 필요: ...\",\"reason\":\"140자 이내\"}]}",
+  "대상 학년: "+grade+"학년",
+  "신설 차시 목록: "+JSON.stringify(rows.slice(0,60).map(r=>({lessonKey:r.key,sem:r.sem,subject:r.p.subject,unit:r.p.unit||"",title:r.p.title||"",tags:r.p.tags||[],safetyId:r.p.safetyId||""})))
+ ].join("\n");
+ const raw=await callGemini(prompt,{json:true,temperature:0.4});
+ const rowMap=new Map(rows.map(r=>[r.key,r])), accepted=[], rejected=[], seen=new Set();
+ (Array.isArray(raw&&raw.proposals)?raw.proposals:[]).slice(0,80).forEach((pr,idx)=>{
+  const row=rowMap.get(String(pr&&pr.lessonKey||""));
+  if(!row){rejected.push({idx:idx+1,why:"목록에 없는 차시 id: "+String(pr&&pr.lessonKey||"(빈 값)")});return;}
+  if(seen.has(row.key)){rejected.push({idx:idx+1,why:"중복 제안: "+row.key});return;}
+  let title=aiFixCleanText(pr.title,90);
+  if(!title.startsWith("신설 차시—확인 필요"))title="신설 차시—확인 필요: "+title;
+  title=title.slice(0,100);
+  const reason=aiFixCleanText(pr.reason,140);
+  if(title.length<16){rejected.push({idx:idx+1,why:"제목이 너무 짧음"});return;}
+  if(aiFixHasNewStdCode(title+" "+reason,String(row.p.unit||"")+" "+String(row.p.title||""))){
+   rejected.push({idx:idx+1,why:"제공되지 않은 성취기준 코드가 새로 등장함"});return;}
+  seen.add(row.key);
+  accepted.push({id:"ai-conv-"+accepted.length,lessonKey:row.key,sem:row.sem,subject:row.p.subject,seq:row.p.seq,
+   unit:row.p.unit||"",beforeTitle:row.p.title||"",title,reason,checked:true});
+ });
+ if(!accepted.length)throw new Error("AI 제안 중 검증을 통과한 항목이 없습니다."
+  +(rejected.length?" 거부 사유: "+rejected.slice(0,3).map(r=>r.why).join(" / "):""));
+ return {accepted,rejected,rows};
+}
+function aiFixApplyConverted(grade,proposals){
+ let applied=0;
+ proposals.forEach(pr=>{
+  classesOfGrade(grade).forEach(cls=>{
+   const p=(curClassSem(cls,pr.sem).progress||[]).find(x=>x.subject===pr.subject&&x.seq===pr.seq&&!x.excess);
+   if(p)p.title=pr.title;
+  });
+  applied++;
+ });
+ return applied;
+}
+const AI_FIX_FIELD_LIMITS={element:80,lessonLink:500,very:140,good:140,effort:140,text:220,status:140,implication:140,focus:140,action:200,competency:90};
+function aiFixWeakSentenceItems(grade){
+ const gd=S.grades[grade], doc=gd.curriculumDoc||{}, items=[];
+ (doc.evaluations||[]).forEach((e,i)=>{
+  const lv=e.levels||{};
+  const weak=[];
+  if(String(e.element||"").trim().length<12)weak.push("element");
+  if(String(e.lessonLink||"").trim().length<40)weak.push("lessonLink");
+  ["very","good","effort"].forEach(k=>{if(String(lv[k]||"").trim().length<15)weak.push(k);});
+  if(weak.length)items.push({id:"eval:"+i,type:"eval",index:i,
+   label:(e.subject||"교과")+" 평가 · "+(e.domain||"")+" · "+(e.unit||""),
+   context:"성취기준 원문: "+(e.standard||"")+" / 평가방법: "+(e.method||"")+" / 학기: "+(e.sem||""),
+   allowedText:String(e.standard||""),
+   fields:{element:e.element||"",lessonLink:e.lessonLink||"",very:lv.very||"",good:lv.good||"",effort:lv.effort||""},
+   weak});
+ });
+ (doc.goals||[]).forEach((g,i)=>{
+  if(String(g||"").trim().length<15)items.push({id:"goal:"+i,type:"goal",index:i,label:"학년 교육목표 "+(i+1),
+   context:grade+"학년 기존 목표: "+(doc.goals||[]).filter(Boolean).join(" / "),allowedText:"",fields:{text:g||""},weak:["text"]});
+ });
+ if(String(doc.specialFeature||"").trim().length<20)
+  items.push({id:"special",type:"special",label:"학년 교육 특색",context:grade+"학년",allowedText:"",
+   fields:{text:doc.specialFeature||""},weak:["text"]});
+ (doc.analysis||[]).forEach((a,i)=>{
+  const weak=[];
+  if(String(a.status||"").trim().length<15)weak.push("status");
+  if(String(a.implication||"").trim().length<10)weak.push("implication");
+  if(weak.length)items.push({id:"analysis:"+i,type:"analysis",index:i,label:"실태 분석 · "+(a.cat||""),
+   context:grade+"학년",allowedText:"",fields:{status:a.status||"",implication:a.implication||""},weak});
+ });
+ (doc.priorities||[]).forEach((a,i)=>{
+  const weak=[];
+  if(String(a.focus||"").trim().length<10)weak.push("focus");
+  if(String(a.action||"").trim().length<15)weak.push("action");
+  if(weak.length)items.push({id:"priority:"+i,type:"priority",index:i,label:"경영 중점 · "+(a.area||""),
+   context:grade+"학년",allowedText:"",fields:{focus:a.focus||"",action:a.action||""},weak});
+ });
+ (gd.projects||[]).forEach((pr,i)=>{
+  if(String(pr.competency||"").trim().length<6)
+   items.push({id:"project:"+i,type:"project",index:i,label:"프로젝트 역량 · "+(pr.title||""),
+    context:"프로젝트 주제: "+(pr.title||"")+" / 시기: "+(pr.term||""),allowedText:"",
+    fields:{competency:pr.competency||""},weak:["competency"]});
+ });
+ const evalItems=items.filter(i=>i.type==="eval").slice(0,16);
+ const otherItems=items.filter(i=>i.type!=="eval").slice(0,12);
+ return [...evalItems,...otherItems].slice(0,24);
+}
+async function aiFixFetchSentences(grade){
+ const items=aiFixWeakSentenceItems(grade);
+ if(!items.length)throw new Error("보완이 필요한 빈약한 문장(평가·목표·특색·실태·경영중점·프로젝트 역량)이 없습니다.");
+ const prompt=[
+  "당신은 대한민국 초등학교 학년교육과정·과정중심평가 작성 전문가입니다. 아래 빈약한 항목의 weak 필드만 보완해 JSON으로만 출력하세요.",
+  "절대 규칙:",
+  "- 시수·날짜 계산 금지. 시수·날짜·교과·단원을 바꾸지 마세요.",
+  "- 성취기준은 제공된 원문만 사용하고 새로 만들지 말 것. 성취기준 코드를 새로 쓰지 마세요. standard 필드는 출력하지 마세요.",
+  "- id는 목록에 있는 값만 정확히 복사하고, fields에는 weak에 있는 필드만 넣으세요.",
+  "- 평가 문장은 과제형(숙제) 금지, 수업 시간 내 수행·과정 중 피드백·자기평가를 반영하고 점수·석차 표현을 쓰지 마세요.",
+  "- 기존 문장이 있으면 뜻을 유지하며 구체화하고, 없으면 맥락에 맞게 새로 쓰세요. 학생 개인정보를 지어내지 마세요.",
+  "출력 형식: {\"items\":[{\"id\":\"목록 id\",\"fields\":{\"필드명\":\"보완 문장\"}}]}",
+  "대상: "+(S.school.name||"초등학교")+" "+grade+"학년",
+  "빈약한 항목: "+JSON.stringify(items.map(i=>({id:i.id,label:i.label,context:i.context,weak:i.weak,fields:i.fields})))
+ ].join("\n");
+ const raw=await callGemini(prompt,{json:true,temperature:0.4});
+ const itemMap=new Map(items.map(i=>[i.id,i])), accepted=[], rejected=[], seen=new Set();
+ const banRe=/숙제|가정에서\s*제작|과제형|점수\s*부여|석차|등수/;
+ (Array.isArray(raw&&raw.items)?raw.items:[]).slice(0,40).forEach((pr,idx)=>{
+  const item=itemMap.get(String(pr&&pr.id||""));
+  if(!item){rejected.push({idx:idx+1,why:"목록에 없는 항목 id: "+String(pr&&pr.id||"(빈 값)")});return;}
+  if(seen.has(item.id)){rejected.push({idx:idx+1,why:"중복 제안: "+item.id});return;}
+  const fields={};
+  Object.entries(pr.fields||{}).forEach(([k,v])=>{
+   if(!item.weak.includes(k))return;
+   const text=String(v??"").trim().slice(0,AI_FIX_FIELD_LIMITS[k]||200);
+   if(text.length>=6)fields[k]=text;
+  });
+  if(!Object.keys(fields).length){rejected.push({idx:idx+1,why:item.label+": 허용 필드의 보완 문장이 없음"});return;}
+  const blob=Object.values(fields).join(" ");
+  if(aiFixHasNewStdCode(blob,item.allowedText+" "+Object.values(item.fields).join(" "))){
+   rejected.push({idx:idx+1,why:item.label+": 제공되지 않은 성취기준 코드가 새로 등장함"});return;}
+  if(item.type==="eval"&&banRe.test(blob)){
+   rejected.push({idx:idx+1,why:item.label+": 금지 표현(과제형·점수·석차 등) 포함"});return;}
+  seen.add(item.id);
+  accepted.push({id:"ai-sent-"+accepted.length,itemId:item.id,type:item.type,index:item.index,
+   label:item.label,before:item.fields,fields,checked:true});
+ });
+ if(!accepted.length)throw new Error("AI 제안 중 검증을 통과한 항목이 없습니다."
+  +(rejected.length?" 거부 사유: "+rejected.slice(0,3).map(r=>r.why).join(" / "):""));
+ return {accepted,rejected,items};
+}
+function aiFixApplySentences(grade,proposals){
+ const gd=S.grades[grade], doc=gd.curriculumDoc||{};
+ let applied=0;
+ proposals.forEach(pr=>{
+  const f=pr.fields||{};
+  if(pr.type==="eval"){
+   const e=(doc.evaluations||[])[pr.index];if(!e)return;
+   if(f.element)e.element=f.element;
+   if(f.lessonLink)e.lessonLink=f.lessonLink;
+   if(!e.levels)e.levels={very:"",good:"",normal:"",effort:""};
+   ["very","good","effort"].forEach(k=>{if(f[k])e.levels[k]=f[k];});
+  }else if(pr.type==="goal"){if(f.text)doc.goals[pr.index]=f.text;}
+  else if(pr.type==="special"){if(f.text)doc.specialFeature=f.text;}
+  else if(pr.type==="analysis"){
+   const a=(doc.analysis||[])[pr.index];if(!a)return;
+   if(f.status)a.status=f.status;if(f.implication)a.implication=f.implication;
+  }else if(pr.type==="priority"){
+   const a=(doc.priorities||[])[pr.index];if(!a)return;
+   if(f.focus)a.focus=f.focus;if(f.action)a.action=f.action;
+  }else if(pr.type==="project"){
+   const a=(gd.projects||[])[pr.index];if(!a)return;
+   if(f.competency)a.competency=f.competency;
+  }
+  applied++;
+ });
+ return applied;
+}
+function aiFixModeLabel(mode){
+ return mode==="lacks"?"범교과·안전 부족 AI 해결":mode==="converted"?"신설 차시 내용 AI 구체화":"빈약한 문장 AI 보완";
+}
+function aiFixListHtml(mode,grade){
+ if(mode==="lacks"){
+  const lack=aiFixLackItems(grade);
+  if(!lack.items.length)return `<div class="notice info">범교과·안전 부족 종목이 없습니다. 규칙 기반 점검에서 충족 상태입니다.</div>`;
+  return `<p class="small">${grade}학년 대표 학급 기준 부족 ${lack.items.length}종입니다. AI가 후보 차시(교과·단원·학습내용)를 보고 기존 차시 연결 또는 창체 신설 전환 내용을 제안합니다. 시수·날짜는 바꾸지 않습니다.</p>
+   <div class="tbl-wrap"><table><thead><tr><th>구분</th><th>종목</th><th>현재/요구</th><th>부족</th></tr></thead><tbody>
+   ${lack.items.map(i=>`<tr><td>${i.kind==="topic"?"범교과":"안전"}</td><td class="left"><b>${esc(i.label)}</b>${i.unconfirmed?' <span class="pill warn">기준 미확인</span>':""}</td><td>${i.actual}/${i.req}</td><td>${i.lack}차시</td></tr>`).join("")}
+   </tbody></table></div>`;
+ }
+ if(mode==="converted"){
+  const rows=aiFixConvertedRows(grade);
+  if(!rows.length)return `<div class="notice info">신설 전환 차시(신설 차시—확인 필요)가 없습니다.</div>`;
+  return `<p class="small">${grade}학년 신설 전환 차시 ${rows.length}건입니다. AI가 제목(학습내용)만 구체화해 제안합니다.</p>
+   <div class="tbl-wrap" style="max-height:320px;overflow:auto"><table><thead><tr><th>학기</th><th>교과·차시</th><th>현재 제목</th></tr></thead><tbody>
+   ${rows.slice(0,60).map(r=>`<tr><td>${r.sem}학기</td><td>${esc(r.p.subject)} ${r.p.seq}차시</td><td class="left">${esc(r.p.title)}</td></tr>`).join("")}
+   </tbody></table></div>${rows.length>60?`<p class="small">외 ${rows.length-60}건은 이번 제안 대상에서 제외됩니다.</p>`:""}`;
+ }
+ const items=aiFixWeakSentenceItems(grade);
+ if(!items.length)return `<div class="notice info">보완이 필요한 빈약한 문장이 없습니다.</div>`;
+ return `<p class="small">${grade}학년 빈약한 항목 ${items.length}건입니다. 평가계획·학년목표·특색·실태·경영중점·프로젝트 역량 중 비었거나 짧은 필드만 보완 제안합니다. 성취기준 원문은 바꾸지 않습니다.</p>
+  <div class="tbl-wrap" style="max-height:320px;overflow:auto"><table><thead><tr><th>항목</th><th>보완 필드</th><th>현재</th></tr></thead><tbody>
+  ${items.map(i=>`<tr><td class="left"><b>${esc(i.label)}</b></td><td>${esc(i.weak.join(", "))}</td><td class="left small">${esc(Object.entries(i.fields).filter(([k])=>i.weak.includes(k)).map(([k,v])=>k+": "+(v||"(비어 있음)")).join(" / ").slice(0,220))}</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+function aiFixPreviewHtml(mode){
+ const props=modalState.proposals||[], rejected=modalState.rejected||[];
+ const body=props.map(pr=>{
+  let main="";
+  if(mode==="lacks"){
+   main=`<b>${esc(pr.label)}</b> ${pr.type==="new"?"신설 전환":"기존 차시 연결"}${pr.unconfirmed?' <span class="pill warn">기준 미확인</span>':""}<br>
+    <span class="small">${pr.sem}학기 ${esc(pr.subject)} ${pr.seq}차시 · ${esc(pr.unit)} · ${esc(pr.beforeTitle)}</span>
+    ${pr.type==="new"?`<br><span class="small">새 제목: <b>${esc(pr.title)}</b></span>`:""}
+    ${pr.reason?`<br><span class="small">근거: ${esc(pr.reason)}</span>`:""}`;
+  }else if(mode==="converted"){
+   main=`<b>${pr.sem}학기 ${esc(pr.subject)} ${pr.seq}차시</b> <span class="small">${esc(pr.unit)}</span><br>
+    <span class="small">현재: ${esc(pr.beforeTitle)}</span><br><span class="small">제안: <b>${esc(pr.title)}</b></span>
+    ${pr.reason?`<br><span class="small">근거: ${esc(pr.reason)}</span>`:""}`;
+  }else{
+   main=`<b>${esc(pr.label)}</b>`+Object.entries(pr.fields).map(([k,v])=>
+    `<br><span class="small">${esc(k)}: ${esc(String(pr.before[k]||"(비어 있음)"))} → <b>${esc(v)}</b></span>`).join("");
+  }
+  return `<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:600;cursor:pointer">
+   <input type="checkbox" data-ai-fix-prop="${pr.id}" ${pr.checked?"checked":""} style="margin-top:3px"><span>${main}</span></label>`;
+ }).join("");
+ return `<p class="small">AI 제안 ${props.length}건입니다. 체크한 것만 적용되며, 적용 전 스냅샷을 보관해 Ctrl+Z로 되돌릴 수 있습니다. 시수·날짜는 바뀌지 않습니다.</p>
+  ${body||'<div class="notice info">적용할 제안이 없습니다.</div>'}
+  ${rejected.length?`<div class="notice warn">검증에서 제외된 제안 ${rejected.length}건: ${esc(rejected.slice(0,5).map(r=>r.why).join(" / "))}</div>`:""}`;
+}
+function aiFixModalHtml(){
+ const mode=modalState.mode||"lacks", grade=modalState.grade||curGradeStr(), stage=modalState.stage||"list";
+ const hasKey=!!geminiKey();
+ let body="";
+ if(!hasKey){
+  body=`<div class="notice warn">AI 부족 해결을 쓰려면 Gemini API 키가 필요합니다. 상단 [API 설정]에서 키를 저장해 주세요. 키는 이 브라우저에만 저장되고 백업·드라이브 파일에는 들어가지 않습니다. 키가 없어도 기존 규칙 기반 부족분 보강 제안은 그대로 쓸 수 있습니다.</div>
+   ${aiFixListHtml(mode,grade)}
+   <div class="inline-row" style="margin-top:14px;gap:8px">
+    <button type="button" class="btn navy" id="aiFixOpenApiBtn">API 설정 열기</button>
+    <button type="button" class="btn sub" id="closeModalBtn2">닫기</button></div>`;
+ }else if(stage==="loading"){
+  body=`<div class="notice info">⏳ AI 제안을 받고 검증하고 있습니다… 잠시만 기다려 주세요. (모델: ${esc(geminiModel())})</div>`;
+ }else if(stage==="error"){
+  body=`<div class="notice err">⚠ AI 제안 실패: ${esc(modalState.error||"알 수 없는 오류")}</div>
+   ${aiFixListHtml(mode,grade)}
+   <div class="inline-row" style="margin-top:14px;gap:8px">
+    <button type="button" class="btn good" id="aiFixFetchBtn">다시 AI 제안 받기</button>
+    <button type="button" class="btn sub" id="closeModalBtn2">닫기</button></div>`;
+ }else if(stage==="preview"){
+  body=`${aiFixPreviewHtml(mode)}
+   <div class="inline-row" style="margin-top:16px;gap:8px">
+    <button type="button" class="btn good" id="aiFixApplyBtn">체크한 제안 적용 (스냅샷 보관 후)</button>
+    <button type="button" class="btn sub" id="aiFixBackBtn">목록으로</button>
+    <button type="button" class="btn sub" id="closeModalBtn2">취소 (적용 안 함)</button></div>`;
+ }else{
+  body=`${aiFixListHtml(mode,grade)}
+   <div class="inline-row" style="margin-top:14px;gap:8px">
+    <button type="button" class="btn good" id="aiFixFetchBtn">AI 제안 받기 (미리보기)</button>
+    <button type="button" class="btn sub" id="closeModalBtn2">닫기</button></div>`;
+ }
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:920px" role="dialog" aria-label="AI 부족 해결">
+  <div class="modal-head"><h3>${aiFixModeLabel(mode)} — ${grade}학년</h3>
+  <button type="button" class="btn sm sub" id="closeModalBtn">닫기</button></div>
+  <div class="modal-body">
+   <div class="inline-row" style="gap:6px;margin-bottom:12px;flex-wrap:wrap">
+    ${[["lacks","범교과·안전 부족"],["converted","신설 차시 구체화"],["sentences","빈약한 문장 보완"]].map(([m,l])=>
+     `<button type="button" class="btn sm ${m===mode?"navy":"sub"}" data-ai-fix-mode="${m}">${l}</button>`).join("")}
+   </div>
+   ${body}
+  </div></div></div>`;
+}
+function openAiFix(mode){
+ modalState={type:"aiFix",mode:mode||"lacks",grade:curGradeStr(),stage:"list",proposals:[],rejected:[],error:""};
+ render();
+}
+async function aiFixFetch(){
+ if(!modalState||modalState.type!=="aiFix")return;
+ const mode=modalState.mode, grade=modalState.grade;
+ if(!geminiKey()){modalState.stage="list";render();return;}
+ modalState.stage="loading";modalState.error="";render();
+ try{
+  const r=mode==="lacks"?await aiFixFetchLack(grade)
+   :mode==="converted"?await aiFixFetchConverted(grade)
+   :await aiFixFetchSentences(grade);
+  if(!modalState||modalState.type!=="aiFix"||modalState.mode!==mode)return;
+  modalState.proposals=r.accepted;modalState.rejected=r.rejected||[];modalState.stage="preview";
+  render();
+ }catch(e){
+  if(!modalState||modalState.type!=="aiFix")return;
+  modalState.stage="error";modalState.error=e.message||String(e);
+  render();
+  showToast("⚠ AI 제안 실패: "+modalState.error,"err");render();
+ }
+}
+function aiFixApply(){
+ if(!modalState||modalState.type!=="aiFix")return;
+ const mode=modalState.mode, grade=modalState.grade;
+ const selected=new Set([...document.querySelectorAll("[data-ai-fix-prop]:checked")].map(el=>el.dataset.aiFixProp));
+ const props=(modalState.proposals||[]).filter(p=>selected.has(p.id));
+ if(!props.length){showToast("⚠ 체크한 제안이 없습니다. 적용할 항목을 체크해 주세요.","warn");render();return;}
+ pushGlobalSnapshot("AI 부족 해결 적용 ("+aiFixModeLabel(mode)+")");
+ let applied=0;
+ try{
+  applied=mode==="lacks"?aiFixApplyLack(grade,props)
+   :mode==="converted"?aiFixApplyConverted(grade,props)
+   :aiFixApplySentences(grade,props);
+ }catch(e){
+  showToast("⚠ AI 제안 적용 실패: "+e.message+" (Ctrl+Z로 되돌릴 수 있습니다)","err");render();return;
+ }
+ S.sample=false;invalidateCache();save();modalState=null;render();
+ showToast("✔ AI 제안 "+applied+"건을 적용했습니다. 시수·날짜는 바뀌지 않았고 Ctrl+Z로 되돌릴 수 있습니다.","ok");
+ render();
+}
+/* 막힌 것 목록: AI 해결 가능 항목(topics/safety/doc)에만 버튼 추가 */
+blockedItemsHtml=function(){
+ const ev=evaluateGrade(curGradeStr());
+ const blocked=ev.items.filter(it=>it.state!=="ok");
+ if(!blocked.length)return "";
+ const aiMode=id=>id==="topics"||id==="safety"?"lacks":id==="doc"?"sentences":"";
+ return `<details class="notice warn fold-notice" style="margin-bottom:12px;text-align:left"><summary><b>막힌 것 ${blocked.length}건 (${curGradeStr()}학년)</b></summary>
+  <ul style="margin:6px 0 0 18px;padding:0">${blocked.map(it=>`<li><b>${esc(it.name)}</b> — ${esc(it.msg)}<br>
+   <span class="small">왜: ${esc(it.why||"")} · 고치는 법: ${esc(it.fix||"")}</span>
+   <button type="button" class="btn sm sub" data-goto="${it.tab}" style="margin-left:6px">${it.tab+1}단계로 이동</button>${aiMode(it.id)?`<button type="button" class="btn sm navy" data-ai-fix="${aiMode(it.id)}" style="margin-left:6px">AI로 해결</button>`:""}</li>`).join("")}</ul></details>`;
+};
+const _renderModalV40=renderModal;
+renderModal=function(){
+ if(modalState&&modalState.type==="aiFix")return aiFixModalHtml();
+ return _renderModalV40();
+};
+function bindV40(){
+ document.querySelectorAll("[data-ai-fix]").forEach(b=>{
+  b.addEventListener("click",e=>{e.preventDefault();openAiFix(b.dataset.aiFix);});
+ });
+ document.querySelectorAll("[data-ai-fix-mode]").forEach(b=>{
+  b.addEventListener("click",()=>{
+   if(!modalState||modalState.type!=="aiFix")return;
+   modalState.mode=b.dataset.aiFixMode;modalState.stage="list";
+   modalState.proposals=[];modalState.rejected=[];modalState.error="";render();
+  });
+ });
+ const fetchBtn=document.getElementById("aiFixFetchBtn");
+ if(fetchBtn)fetchBtn.addEventListener("click",aiFixFetch);
+ const applyBtn=document.getElementById("aiFixApplyBtn");
+ if(applyBtn)applyBtn.addEventListener("click",aiFixApply);
+ const backBtn=document.getElementById("aiFixBackBtn");
+ if(backBtn)backBtn.addEventListener("click",()=>{
+  if(modalState&&modalState.type==="aiFix"){modalState.stage="list";render();}
+ });
+ const apiBtn=document.getElementById("aiFixOpenApiBtn");
+ if(apiBtn)apiBtn.addEventListener("click",()=>{
+  geminiMsg="AI 부족 해결을 사용하려면 먼저 Gemini API 키를 저장해 주세요.";
+  modalState={type:"api"};render();
+ });
+ const close2=document.getElementById("closeModalBtn2");
+ if(close2&&modalState&&modalState.type==="aiFix")
+  close2.addEventListener("click",()=>{modalState=null;render();});
+ // 진입 버튼: 부족분 보강 제안 옆 / 신설 검토·평가 목록 제목 옆 (기존 구성 유지, 버튼만 추가)
+ const planBtn=document.getElementById("autoAssignSafety")||document.getElementById("autoAssignTopicsBtn");
+ if(planBtn&&!document.getElementById("aiFixLacksBtn")){
+  const b=document.createElement("button");
+  b.type="button";b.className="btn navy";b.id="aiFixLacksBtn";b.textContent="AI로 부족 해결";
+  b.setAttribute("aria-label","범교과·안전 부족 AI 해결 열기");
+  b.addEventListener("click",()=>openAiFix("lacks"));
+  planBtn.parentNode.insertBefore(b,planBtn.nextSibling);
+ }
+ document.querySelectorAll("h3").forEach(h=>{
+  const t=h.textContent||"";
+  if(t.includes("신설 전환 차시 일괄 검토")&&!h.querySelector("[data-ai-fix-injected]")){
+   const b=document.createElement("button");
+   b.type="button";b.className="btn sm navy";b.textContent="AI로 내용 구체화";
+   b.dataset.aiFixInjected="converted";b.style.marginLeft="8px";
+   b.addEventListener("click",()=>openAiFix("converted"));
+   h.appendChild(b);
+  }
+  if(t.includes("과정중심 수행평가 계획 목록")&&!h.querySelector("[data-ai-fix-injected]")){
+   const b=document.createElement("button");
+   b.type="button";b.className="btn sm navy";b.textContent="AI로 빈약한 문장 보완";
+   b.dataset.aiFixInjected="sentences";b.style.marginLeft="8px";
+   b.addEventListener("click",()=>openAiFix("sentences"));
+   h.appendChild(b);
+  }
+ });
+}
+const _bindAllV40=bindAll;
+bindAll=function(){
+ _bindAllV40();
+ try{bindV40();}catch(e){console.error("bindV40",e);}
+};
+
 
 /* ---------- 부트스트랩 ---------- */
 (async function init(){
