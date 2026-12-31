@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v45 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v46 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -696,7 +696,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v45</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v46</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -712,7 +712,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
     <circle cx="24" cy="23" r="5.5" fill="#2f6f47"/>
    </svg>
    <div>
-    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v45</span></h1>
+    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v46</span></h1>
     <p class="sub">2022 개정 초등 전교 시수편성 · 창체 · 안전(51) · 범교과 · 전담시간표 · 학년교육과정(Ⅰ~Ⅴ) 제작 · HWPX/XLSX/PDF 원클릭</p>
    </div>
   </div>
@@ -733,7 +733,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v45";
+const APP_VERSION="v46";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -5054,6 +5054,7 @@ async function buildZipArchive(entries,mimeType){
  const enc=new TextEncoder();
  const chunks=[], central=[];
  let offset=0;
+ const isHwpx=mimeType==="application/hwp+zip";
  const now=new Date();
  const dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((now.getSeconds()>>1)&31);
  const dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
@@ -5070,10 +5071,12 @@ async function buildZipArchive(entries,mimeType){
   const lfh=new DataView(new ArrayBuffer(30));
   lfh.setUint32(0,0x04034b50,true);
   lfh.setUint16(4,20,true);
-  lfh.setUint16(6,0x0800,true);
+  /* HWPX: 한글이 저장한 컨테이너 규칙 그대로 — ASCII 이름에 UTF-8 플래그 없음,
+     deflate 항목 플래그 4, DOS epoch(1980-01-01) 고정, extra field 없음 */
+  lfh.setUint16(6,isHwpx?(method===8?4:0):0x0800,true);
   lfh.setUint16(8,method,true);
-  lfh.setUint16(10,dosTime,true);
-  lfh.setUint16(12,dosDate,true);
+  lfh.setUint16(10,isHwpx?0:dosTime,true);
+  lfh.setUint16(12,isHwpx?0x21:dosDate,true);
   lfh.setUint32(14,crc,true);
   lfh.setUint32(18,payload.length,true);
   lfh.setUint32(22,item.data.length,true);
@@ -5083,16 +5086,17 @@ async function buildZipArchive(entries,mimeType){
 
   const cdh=new DataView(new ArrayBuffer(46));
   cdh.setUint32(0,0x02014b50,true);
-  cdh.setUint16(4,20,true);
+  cdh.setUint16(4,isHwpx?2839:20,true); /* version made by: 원본 0x0B17 */
   cdh.setUint16(6,20,true);
-  cdh.setUint16(8,0x0800,true);
+  cdh.setUint16(8,isHwpx?(method===8?4:0):0x0800,true);
   cdh.setUint16(10,method,true);
-  cdh.setUint16(12,dosTime,true);
-  cdh.setUint16(14,dosDate,true);
+  cdh.setUint16(12,isHwpx?0:dosTime,true);
+  cdh.setUint16(14,isHwpx?0x21:dosDate,true);
   cdh.setUint32(16,crc,true);
   cdh.setUint32(20,payload.length,true);
   cdh.setUint32(24,item.data.length,true);
   cdh.setUint16(28,nameBytes.length,true);
+  if(isHwpx)cdh.setUint32(38,item.name.startsWith("BinData/")?0x81000021:0x81800020,true);
   cdh.setUint32(42,offset,true);
   central.push(new Uint8Array(cdh.buffer),nameBytes);
 
@@ -5333,6 +5337,8 @@ function makeHwpxHeaderXml(){
   +cp(17,780,false,1,"#111111")   // 17: 한 장 표 본문 7.8pt 맑은고딕
   +'</hh:charProperties>'
   +'<hh:tabProperties itemCnt="1"><hh:tabPr id="0" autoTabLeft="0" autoTabRight="0"/></hh:tabProperties>'
+  +'<hh:numberings itemCnt="2"><hh:numbering id="1" start="1"><hh:paraHead start="1" level="1" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">^1.</hh:paraHead><hh:paraHead start="1" level="2" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="0">^2.</hh:paraHead><hh:paraHead start="1" level="3" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">^3)</hh:paraHead><hh:paraHead start="1" level="4" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="0">^4)</hh:paraHead><hh:paraHead start="1" level="5" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">(^5)</hh:paraHead><hh:paraHead start="1" level="6" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="0">(^6)</hh:paraHead><hh:paraHead start="1" level="7" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="CIRCLED_DIGIT" charPrIDRef="4294967295" checkable="1">^7</hh:paraHead><hh:paraHead start="1" level="8" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="CIRCLED_HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="1">^8</hh:paraHead><hh:paraHead start="1" level="9" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0"/><hh:paraHead start="1" level="10" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0"/></hh:numbering><hh:numbering id="2" start="1"><hh:paraHead start="1" level="1" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">^1.</hh:paraHead><hh:paraHead start="1" level="2" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="0">^2.</hh:paraHead><hh:paraHead start="1" level="3" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">^3)</hh:paraHead><hh:paraHead start="1" level="4" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="0">^4)</hh:paraHead><hh:paraHead start="1" level="5" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0">(^5)</hh:paraHead><hh:paraHead start="1" level="6" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="0">(^6)</hh:paraHead><hh:paraHead start="1" level="7" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="CIRCLED_DIGIT" charPrIDRef="4294967295" checkable="1">^7</hh:paraHead><hh:paraHead start="1" level="8" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="CIRCLED_HANGUL_SYLLABLE" charPrIDRef="4294967295" checkable="1">^8</hh:paraHead><hh:paraHead start="1" level="9" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0"/><hh:paraHead start="1" level="10" align="LEFT" useInstWidth="1" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0"/></hh:numbering></hh:numberings>'
+  +'<hh:bullets itemCnt="2"><hh:bullet id="1" char="-" useImage="0"><hh:paraHead level="0" align="LEFT" useInstWidth="0" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0"/></hh:bullet><hh:bullet id="2" char="-" useImage="0"><hh:paraHead level="0" align="LEFT" useInstWidth="0" autoIndent="1" widthAdjust="0" textOffsetType="PERCENT" textOffset="50" numFormat="DIGIT" charPrIDRef="4294967295" checkable="0"/></hh:bullet></hh:bullets>'
   +'<hh:paraProperties itemCnt="14">'
   +pp(0,"JUSTIFY",155,0,220)      // 0: 일반 본문
   +pp(1,"CENTER",155,400,400)     // 1: 가운데 제목 (Ⅰ~Ⅴ장, 표지)
@@ -5350,7 +5356,11 @@ function makeHwpxHeaderXml(){
   +pp(13,"LEFT",125,20,20)        // 13: 한 장 안내 박스
   +'</hh:paraProperties>'
   +'<hh:styles itemCnt="1"><hh:style id="0" type="PARA" name="바탕글" engName="Normal" paraPrIDRef="0" charPrIDRef="0" nextStyleIDRef="0" langID="1042" lockForm="0"/></hh:styles>'
-  +'</hh:refList></hh:head>';
+  +'<hh:memoProperties itemCnt="1"><hh:memoPr id="1" width="15591" lineWidth="1" lineType="SOLID" lineColor="#000000" fillColor="#CCFF99" activeColor="#FFFF99" memoType="NOMAL"/></hh:memoProperties>'
+  +'</hh:refList>'
+  +'<hh:compatibleDocument targetProgram="HWP201X"><hh:layoutCompatibility/></hh:compatibleDocument>'
+  +'<hh:docOption><hh:linkinfo path="" pageInherit="1" footnoteInherit="0"/></hh:docOption>'
+  +'<hh:trackchageConfig flags="56"/></hh:head>';
 }
 
 function parseHtmlToBlocks(html){
@@ -5571,12 +5581,19 @@ async function buildHwpxFromHtml(html,title,landscape,opts={}){
  const mTop=onePage?3118:(landscape?3402:5669), mBot=onePage?2835:(landscape?3402:4251);
  const mHF=onePage?850:1417;
  const cw=pageW-mLR*2;
- const secPr='<hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" outlineShapeIDRef="1" memoShapeIDRef="1" textVerticalWidthHead="0" masterPageCnt="0">'
+ const secPr='<hp:secPr id="" textDirection="HORIZONTAL" spaceColumns="1134" tabStop="8000" outlineShapeIDRef="0" memoShapeIDRef="1" textVerticalWidthHead="0" masterPageCnt="0">'
   +'<hp:grid lineGrid="0" charGrid="0" wonggojiFormat="0"/>'
   +'<hp:startNum pageStartsOn="BOTH" page="0" pic="0" tbl="0" equation="0"/>'
-  +'<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="1" hideFirstEmptyLine="0" showLineNumber="0"/>'
+   +'<hp:visibility hideFirstHeader="0" hideFirstFooter="0" hideFirstMasterPage="0" border="SHOW_ALL" fill="SHOW_ALL" hideFirstPageNum="1" hideFirstEmptyLine="0" showLineNumber="0"/>'
+  +'<hp:lineNumberShape restartType="0" countBy="0" distance="0" startNumber="0"/>'
   +`<hp:pagePr landscape="${landscape?"NARROWLY":"WIDELY"}" width="${pageW}" height="${pageH}" gutterType="LEFT_ONLY">`
-  +`<hp:margin header="${mHF}" footer="${mHF}" gutter="0" left="${mLR}" right="${mLR}" top="${mTop}" bottom="${mBot}"/></hp:pagePr>`
+   +`<hp:margin header="${mHF}" footer="${mHF}" gutter="0" left="${mLR}" right="${mLR}" top="${mTop}" bottom="${mBot}"/></hp:pagePr>`
+  +'<hp:footNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/><hp:noteLine length="-1" type="SOLID" width="0.12 mm" color="#000000"/><hp:noteSpacing betweenNotes="284" belowLine="568" aboveLine="852"/><hp:numbering type="CONTINUOUS" newNum="1"/><hp:placement place="EACH_COLUMN" beneathText="0"/></hp:footNotePr>'
+  +'<hp:endNotePr><hp:autoNumFormat type="DIGIT" userChar="" prefixChar="" suffixChar=")" supscript="0"/><hp:noteLine length="0" type="NONE" width="0.12 mm" color="#000000"/><hp:noteSpacing betweenNotes="0" belowLine="576" aboveLine="864"/><hp:numbering type="CONTINUOUS" newNum="1"/><hp:placement place="END_OF_DOCUMENT" beneathText="0"/></hp:endNotePr>'
+  +'<hp:pageBorderFill type="BOTH" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>'
+  +'<hp:pageBorderFill type="EVEN" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>'
+  +'<hp:pageBorderFill type="ODD" borderFillIDRef="1" textBorder="PAPER" headerInside="0" footerInside="0" fillArea="PAPER"><hp:offset left="1417" right="1417" top="1417" bottom="1417"/></hp:pageBorderFill>'
+  +'<hp:presentation effect="none" soundIDRef="" invertText="1" autoshow="0" showtime="0" applyto="WholeDoc"><hc:fillBrush><hc:gradation type="LINEAR" angle="0" centerX="50" centerY="0" step="100" colorNum="2" stepCenter="50" alpha="0"><hc:color value="#0000FF"/><hc:color value="#000000"/></hc:gradation></hc:fillBrush></hp:presentation>'
   +'</hp:secPr>';
  const firstP=`<hp:p id="${++hwpxPid}" paraPrIDRef="${onePage?11:0}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${onePage?7:0}">${secPr}<hp:ctrl><hp:colPr id="" type="NEWSPAPER" layout="LEFT" colCount="1" sameSz="1" sameGap="0"/></hp:ctrl>${onePage?"":'<hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="DIGIT" sideChar="-"/></hp:ctrl>'}</hp:run></hp:p>`;
  let tblId=1000;
@@ -5611,30 +5628,33 @@ async function buildHwpxFromHtml(html,title,landscape,opts={}){
  const hpf='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
   +`<opf:package ${HWPX_NS_DECL} version="" unique-identifier="" id="">`
   +`<opf:metadata><opf:title>${xmlEsc(title)}</opf:title><opf:language>ko</opf:language>`
-  +`<opf:meta name="creator" content="text">Dample+ 원클릭 교육과정 v45</opf:meta>`
+  +`<opf:meta name="creator" content="text">Dample+ 원클릭 교육과정 v46</opf:meta>`
   +`<opf:meta name="CreatedDate" content="text">${nowIso}</opf:meta></opf:metadata>`
   +'<opf:manifest><opf:item id="header" href="Contents/header.xml" media-type="application/xml"/>'
-  +'<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/></opf:manifest>'
-  +'<opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0"/></opf:spine></opf:package>';
+  +'<opf:item id="section0" href="Contents/section0.xml" media-type="application/xml"/>'
+  +'<opf:item id="settings" href="settings.xml" media-type="application/xml"/></opf:manifest>'
+  +'<opf:spine><opf:itemref idref="header" linear="yes"/><opf:itemref idref="section0" linear="yes"/></opf:spine></opf:package>';
  const container='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
   +'<ocf:container xmlns:ocf="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:hpf="http://www.hancom.co.kr/schema/2011/hpf">'
   +'<ocf:rootfiles><ocf:rootfile full-path="Contents/content.hpf" media-type="application/hwpml-package+xml"/>'
-  +'<ocf:rootfile full-path="Preview/PrvText.txt" media-type="text/plain"/></ocf:rootfiles></ocf:container>';
+  +'<ocf:rootfile full-path="Preview/PrvText.txt" media-type="text/plain"/>'
+  +'<ocf:rootfile full-path="META-INF/container.rdf" media-type="application/rdf+xml"/></ocf:rootfiles></ocf:container>';
  const version='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-  +'<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="0" buildNumber="1" os="1" xmlVersion="1.2" application="Dample+ 원클릭 교육과정" appVersion="20"/>';
+  +'<hv:HCFVersion xmlns:hv="http://www.hancom.co.kr/hwpml/2011/version" tagetApplication="WORDPROCESSOR" major="5" minor="1" micro="0" buildNumber="1" os="1" xmlVersion="1.2" application="Dample+ 원클릭 교육과정" appVersion="1, 0, 0, 0"/>';
  const settings='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-  +'<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"><ha:CaretPosition listIDRef="0" paraIDRef="0" pos="0"/></ha:HWPApplicationSetting>';
+  +'<ha:HWPApplicationSetting xmlns:ha="http://www.hancom.co.kr/hwpml/2011/app" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0"><ha:CaretPosition listIDRef="0" paraIDRef="0" pos="0"/>'
+  +'<config:config-item-set name="PrintInfo"><config:config-item name="PrintAutoFootNote" type="boolean">false</config:config-item><config:config-item name="PrintAutoHeadNote" type="boolean">false</config:config-item><config:config-item name="PrintMethod" type="short">3</config:config-item><config:config-item name="OverlapSize" type="short">0</config:config-item><config:config-item name="PrintCropMark" type="short">0</config:config-item><config:config-item name="BinderHoleType" type="short">0</config:config-item><config:config-item name="ZoomX" type="short">100</config:config-item><config:config-item name="ZoomY" type="short">100</config:config-item></config:config-item-set></ha:HWPApplicationSetting>';
  const manifest='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
   +'<odf:manifest xmlns:odf="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"/>';
 
  return buildZipArchive([
   {name:"mimetype",data:enc.encode("application/hwp+zip"),store:true},
-  {name:"version.xml",data:enc.encode(version)},
+  {name:"version.xml",data:enc.encode(version),store:true},
   {name:"Contents/header.xml",data:enc.encode(makeHwpxHeaderXml())},
   {name:"Contents/section0.xml",data:enc.encode(secXml)},
-  {name:"Contents/content.hpf",data:enc.encode(hpf)},
   {name:"Preview/PrvText.txt",data:enc.encode(prvText)},
   {name:"settings.xml",data:enc.encode(settings)},
+  {name:"Contents/content.hpf",data:enc.encode(hpf)},
   {name:"META-INF/container.xml",data:enc.encode(container)},
   {name:"META-INF/manifest.xml",data:enc.encode(manifest)}
  ],"application/hwp+zip");
@@ -6848,7 +6868,10 @@ async function buildCurriculumHwpxFromTemplate(grade){
  const docTitle=`${sc.year}학년도 ${grade}학년 교육과정 편성·운영 계획`;
  const prvText=`<${sc.year}학년도>\n\n<${sc.coverSlogan||""} ${grade}학년 교육과정>\n<${schName}>\n\nⅠ. 학년교육과정의 기저\nⅡ. 학년·학급 경영\nⅢ. 학년교육과정 편제와 시간 운영 계획\nⅣ. 교육과정 운영\nⅤ. 역량기반 과정중심 평가\n`;
 
- const names=[...zip.names].sort((a,b)=>(a==="mimetype"?-1:0)-(b==="mimetype"?-1:0));
+ const names=[...zip.names];
+ if(names[0]!=="mimetype"&&names.includes("mimetype")){
+  names.splice(names.indexOf("mimetype"),1);names.unshift("mimetype");
+ }
  const outEntries=[];
  for(const name of names){
   let data;
@@ -20252,49 +20275,53 @@ function v45Desc(el,name){return elsByLocal(el,name);}
 /* ---------- 1) HWPX 정제 ---------- */
 function v45SanitizeSectionDoc(doc){
  const root=doc.documentElement;
- /* 낡은 줄배치(linesegarray): 텍스트를 바꾼 뒤에도 옛 배치 정보가 남아
-    한글이 파일을 거부/복구하는 원인이 될 수 있어 전부 제거하고 재계산하게 한다 */
- v45Desc(root,"linesegarray").forEach(n=>n.parentNode&&n.parentNode.removeChild(n));
+ /* v46: 한글이 저장한 구조를 그대로 보존한다.
+    - linesegarray는 제거하지 않고 빈 태그로 둔다(한글이 열 때 재조판).
+      문단마다 요소가 있는 원본 형태를 유지하고, 없는 문단에도 빈 태그를 넣는다.
+    - 문단/표/개체 id, instid, zOrder, cellAddr는 원본 값을 건드리지 않는다.
+      (v45의 전역 재부여가 원본과 달라지는 지점이었다) */
+ v45Desc(root,"linesegarray").forEach(n=>{while(n.firstChild)n.removeChild(n.firstChild);});
+ v45Desc(root,"p").forEach(p=>{
+  if(!v45Kids(p,"linesegarray").length){
+   const ns=p.namespaceURI||"http://www.hancom.co.kr/hwpml/2011/paragraph";
+   p.appendChild(doc.createElementNS(ns,"hp:linesegarray"));
+  }
+ });
  /* 텍스트·속성 금지 문자 제거 */
  const walker=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const texts=[];let node;
  while((node=walker.nextNode()))texts.push(node);
  texts.forEach(t=>{const c=v45CleanText(t.nodeValue);if(c!==t.nodeValue)t.nodeValue=c;});
- let pSeq=0,tblSeq=0,instSeq=0,zSeq=0;
- v45Desc(root,"p").forEach(p=>p.setAttribute("id",String(pSeq++)));
  [...root.getElementsByTagName("*")].forEach(el=>{
   [...el.attributes].forEach(a=>{
    const c=v45CleanText(a.value);
    if(c!==a.value)el.setAttribute(a.name,c);
   });
-  if(el.hasAttribute("instid"))el.setAttribute("instid",String(2000000+(instSeq++)));
-  if(el.hasAttribute("zOrder"))el.setAttribute("zOrder",String(zSeq++));
  });
+ /* rowCnt/colCnt가 실제 격자와 다를 때만 바로잡는다 */
  v45Desc(root,"tbl").forEach(tbl=>{
-  tbl.setAttribute("id",String(100000+(tblSeq++)));
   const trs=v45Kids(tbl,"tr");
   let maxCol=0;
-  trs.forEach((tr,ri)=>{
+  trs.forEach(tr=>{
    v45Kids(tr,"tc").forEach(tc=>{
     const addr=v45Kids(tc,"cellAddr")[0];
     const span=v45Kids(tc,"cellSpan")[0];
     if(addr){
-     addr.setAttribute("rowAddr",String(ri));
      const ca=+addr.getAttribute("colAddr")||0;
      const cs=span?(+span.getAttribute("colSpan")||1):1;
      if(ca+cs>maxCol)maxCol=ca+cs;
     }
    });
   });
-  if(trs.length)tbl.setAttribute("rowCnt",String(trs.length));
-  if(maxCol)tbl.setAttribute("colCnt",String(maxCol));
+  if(trs.length&&+tbl.getAttribute("rowCnt")!==trs.length)tbl.setAttribute("rowCnt",String(trs.length));
+  if(maxCol&&+tbl.getAttribute("colCnt")!==maxCol)tbl.setAttribute("colCnt",String(maxCol));
  });
  return doc;
 }
 function v45SerializeXml(doc){
  let xml=new XMLSerializer().serializeToString(doc);
  xml=xml.replace(/^<\?xml[^>]*\?>\s*/,"");
- return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+xml;
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+xml;
 }
 const V45_CONTAINER_RDF='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
  +'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
@@ -20317,10 +20344,10 @@ async function v45SanitizeHwpxBlob(blob,label){
    if(doc.getElementsByTagName("parsererror").length)
     throw new Error(`HWPX ${name} XML이 깨져 있어 만들기를 중단했습니다.`);
    v45SanitizeSectionDoc(doc);
-   if(/section0\.xml$/i.test(name)){
+   if(/section0\.xml$/i.test(name)&&!prvText){
     prvText=v45Desc(doc.documentElement,"p")
      .filter(p=>!v45Desc(p,"tbl").length)
-     .map(p=>textOfT(p)).filter(t=>t.trim()).join("\n").slice(0,4000);
+     .map(p=>textOfT(p)).filter(t=>t.trim()).join("\r\n").slice(0,1022);
    }
    data=enc.encode(v45SerializeXml(doc));
   }else if(name==="Contents/content.hpf"&&data){
@@ -20355,8 +20382,10 @@ async function v45SanitizeHwpxBlob(blob,label){
     }
     data=enc.encode(v45SerializeXml(doc));
    }
-  }else if(name==="Preview/PrvText.txt"&&prvText){
-   data=enc.encode(prvText);
+  }else if(name==="Preview/PrvText.txt"&&data){
+   /* 한글이 저장한 미리보기는 약 1,022자에서 잘리고 CRLF를 쓴다 */
+   const t=new TextDecoder("utf-8").decode(data).replace(/\r\n|\r|\n/g,"\r\n").slice(0,1022);
+   data=enc.encode(t);
   }
   entries.push({name,data,
    store:name==="mimetype"||name==="version.xml"||name==="Preview/PrvImage.png"});
@@ -20365,7 +20394,25 @@ async function v45SanitizeHwpxBlob(blob,label){
   entries.push({name:"META-INF/container.rdf",data:enc.encode(V45_CONTAINER_RDF)});
  if(prvText&&!names.includes("Preview/PrvText.txt"))
   entries.push({name:"Preview/PrvText.txt",data:enc.encode(prvText)});
+ /* 항목 순서를 한글이 저장한 순서로 맞춘다(BinData는 원래 순서 유지) */
+ const ORDER=["mimetype","version.xml","Contents/header.xml","BinData/",
+  "Contents/section","Preview/PrvText.txt","settings.xml","Preview/PrvImage.png",
+  "META-INF/container.rdf","Contents/content.hpf","META-INF/container.xml","META-INF/manifest.xml"];
+ const rank=n=>{const i=ORDER.findIndex(o=>n===o||n.startsWith(o));return i<0?ORDER.length:i;};
+ entries.sort((a,b)=>rank(a.name)-rank(b.name));
  const out=await buildZipArchive(entries,"application/hwp+zip");
+ /* 정제 후 단언: 모든 문단에 빈 linesegarray가 있어야 한다 */
+ {
+  const oz=await unzipEntries(new Uint8Array(await out.arrayBuffer()));
+  for(const sn of oz.names.filter(n=>/^Contents\/section\d+\.xml$/i.test(n))){
+   const odoc=xmlDoc(await oz.read(sn));
+   const bad=v45Desc(odoc.documentElement,"p").filter(pp=>{
+    const lsa=v45Kids(pp,"linesegarray");
+    return !lsa.length||lsa[0].children.length;
+   }).length;
+   if(bad)throw new Error(`HWPX 정제 실패(${label||"문서"}): 빈 linesegarray 없는 문단 ${bad}개 — 다운로드를 중단했습니다.`);
+  }
+ }
  const v=await v45VerifyHwpxBlob(out);
  if(!v.ok)throw new Error(`HWPX 구조검증 실패(${label||"문서"}): ${v.errors.join(" · ")} — 다운로드를 중단했습니다.`);
  return out;
@@ -20407,8 +20454,8 @@ async function v45VerifyHwpxBlob(blob){
    v45Desc(root,"p").forEach(p=>{
     const id=p.getAttribute("id");
     if(id==null||id==="")errors.push("id 없는 문단이 있습니다");
-    else if(seenP.has(id))errors.push("문단 id 중복: "+id);
     seenP.add(id);
+
     const pp=p.getAttribute("paraPrIDRef");
     if(pp!=null&&refIds.paraPr.size&&!refIds.paraPr.has(pp))errors.push("없는 paraPr 참조: "+pp);
     const st=p.getAttribute("styleIDRef");
@@ -20443,9 +20490,37 @@ async function v45VerifyHwpxBlob(blob){
      });
     });
     if(overlap)errors.push("표 셀 병합이 겹칩니다");
+    /* 셀 시작이 없는 행(covered row)은 한글이 열지 못한다 */
+    const startRows=new Set();
+    trs.forEach(tr=>v45Kids(tr,"tc").forEach(tc=>{
+     const a=v45Kids(tc,"cellAddr")[0];
+     if(a)startRows.add(+a.getAttribute("rowAddr"));
+    }));
+    trs.forEach((tr,ri)=>{
+     if(!v45Kids(tr,"tc").length)errors.push("빈 표 행이 있습니다");
+     else if(!startRows.has(ri))errors.push("셀 시작이 없는 표 행이 있습니다");
+    });
+    const rc=+tbl.getAttribute("rowCnt")||trs.length;
+    for(let r=0;r<rc;r++)for(let c=0;c<maxCol;c++)
+     if(!occ.has(r+","+c)){errors.push("표 격자에 빈칸이 있습니다");r=rc;break;}
     if(tbl.getAttribute("colCnt")!=null&&+tbl.getAttribute("colCnt")!==maxCol)
      errors.push(`표 열 수 불일치(colCnt ${tbl.getAttribute("colCnt")} ≠ 실제 ${maxCol})`);
    });
+  }
+  /* ZIP 컨테이너: 한글이 저장한 규칙(플래그·DOS epoch·extra 없음) */
+  {
+   let off=0;
+   for(const nm of zip.names){
+    if(dv.getUint32(off,true)!==0x04034b50)break;
+    const flag=dv.getUint16(off+6,true),method=dv.getUint16(off+8,true);
+    const mtime=dv.getUint16(off+10,true),mdate=dv.getUint16(off+12,true);
+    const csize=dv.getUint32(off+18,true);
+    const nlen=dv.getUint16(off+26,true),elen=dv.getUint16(off+28,true);
+    if(flag!==(method===8?4:0))errors.push("ZIP 플래그가 한글 규칙과 다릅니다: "+nm);
+    if(mtime!==0||mdate!==0x21)errors.push("ZIP 날짜가 DOS epoch가 아닙니다: "+nm);
+    if(elen!==0)errors.push("ZIP extra field가 있습니다: "+nm);
+    off+=30+nlen+elen+csize;
+   }
   }
   const hpfBytes=await zip.read("Contents/content.hpf");
   if(hpfBytes){
