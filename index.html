@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v53 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v54 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -351,10 +351,17 @@ td.cell.conflict{outline:3px solid var(--err);outline-offset:-3px}
 
 /* Drop zone */
 #drop{
- border:1.5px dashed #d5886c;border-radius:14px;padding:24px 18px;text-align:center;
- background:#fff8f3;font-size:15px;color:#5a4d3a;display:flex;flex-direction:column;align-items:center;gap:8px;
+ border:2px dashed #d5886c;border-radius:14px;padding:34px 18px;text-align:center;cursor:pointer;
+ background:#fff8f3;font-size:15px;color:#5a4d3a;display:flex;flex-direction:column;align-items:center;gap:10px;
+ transition:background .15s,border-color .15s,transform .15s;
 }
-#drop.over{background:var(--terra-soft);border-color:var(--terra)}
+#drop:hover,#drop:focus-visible{background:#fff1e6;border-color:var(--terra);outline:3px solid rgba(192,83,58,.25);outline-offset:2px}
+#drop.over{background:var(--terra-soft);border-color:var(--terra);transform:scale(1.01)}
+#v54DropOverlay{position:fixed;inset:14px;z-index:9999;display:none;align-items:center;justify-content:center;
+ border:3px dashed var(--terra);border-radius:22px;background:rgba(255,248,243,.94);pointer-events:none;
+ color:#7a2d1a;font-size:clamp(22px,4vw,38px);font-weight:900;text-align:center;padding:24px;box-shadow:0 18px 60px rgba(60,30,10,.25)}
+#v54DropOverlay.on{display:flex}
+#v54DropOverlay small{display:block;margin-top:12px;font-size:16px;font-weight:700;color:#6b5540}
 .log{border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:8px;padding:11px 15px;margin-top:10px;background:var(--paper);max-height:260px;overflow:auto;font-size:13.5px}
 
 /* Checklist */
@@ -706,7 +713,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
 <p style="margin:-12px 0 18px;font-size:13.5px;line-height:1.55">자료가 많이 들어 있는 대용량 파일이라 처음 여는 데 몇 초 정도 걸릴 수 있어요. 잠시만 기다려 주세요.<br>AI 기능을 쓰려면 API 연결을 권장합니다.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v51</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v54</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -743,7 +750,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v53";
+const APP_VERSION="v54";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -5308,7 +5315,7 @@ async function handleIntakeFiles(files){
  const _queue=[];
  for(const file of [...files]){
   const ext=(file.name.split(".").pop()||"").toLowerCase();
-  const rec={name:file.name,status:"분석 중…",ok:null,chars:0,preview:""};
+  const rec={id:"in"+Date.now()+"-"+Math.random().toString(36).slice(2,8),name:file.name,status:"분석 중…",ok:null,chars:0,preview:""};
   intakeFiles.push(rec);render();
   try{
    const buf=new Uint8Array(await file.arrayBuffer());
@@ -5316,14 +5323,14 @@ async function handleIntakeFiles(files){
      const v=JSON.parse(new TextDecoder("utf-8").decode(buf));
      if(!v||!v.grades||!Array.isArray(v.classes))throw new Error("원클릭 교육과정 백업 JSON 형식이 아닙니다.");
      rec.ok=true;rec.chars=buf.length;
-     _queue.push({kind:"json",fileName:file.name,data:v});
+     _queue.push({kind:"json",fileName:file.name,data:v,recId:rec.id});
      rec.status=`JSON 분석 완료 — 미리보기에서 적용 여부를 선택하세요 (아직 적용 안 됨)`;
      render();continue;
    }
    if(["txt","csv","md"].includes(ext)||file.type.startsWith("text/")){
     const text=new TextDecoder("utf-8").decode(buf);
     rec.ok=true;rec.chars=text.length;rec.preview=text.slice(0,1500);
-    _queue.push({kind:"text",fileName:file.name,text});
+    _queue.push({kind:"text",fileName:file.name,text,recId:rec.id});
     rec.status=`텍스트 분석 완료 — 미리보기에서 적용 여부를 선택하세요 (아직 적용 안 됨)`;
     render();continue;
    }
@@ -5334,17 +5341,26 @@ async function handleIntakeFiles(files){
      if(proposal.isResearch){
       rec.ok=true;rec.chars=sheets.reduce((a,sh)=>a+sh.rows.length,0);
       rec.status=`연구부장 엑셀 분석 완료 — 미리보기에서 적용 여부를 선택하세요 (아직 적용 안 됨)`;
-      _queue.push({kind:"research",fileName:file.name,proposal});
+      _queue.push({kind:"research",fileName:file.name,proposal,recId:rec.id});
       render();continue;
      }
     }
     const text=ext==="xlsx"?await extractXlsx(buf):ext==="hwpx"?await extractHwpx(buf):await extractDocx(buf);
     rec.ok=true;rec.chars=text.length;rec.preview=text.slice(0,1500);
     rec.status=`${ext.toUpperCase()} 직접 추출(${text.length}자) — 미리보기에서 적용 여부를 선택하세요 (아직 적용 안 됨)`;
-    _queue.push({kind:"text",fileName:file.name,text});
+    _queue.push({kind:"text",fileName:file.name,text,recId:rec.id});
     render();continue;
    }
-   rec.ok=false;rec.status="지원 형식: hwpx, xlsx, docx, json(취합), txt, csv (구형 hwp/xls는 hwpx/xlsx로 저장 후 투입)";
+   rec.ok=false;
+   rec.status=file.size===0?"실패: 빈 파일이라 읽을 내용이 없습니다."
+    :file.size>80*1024*1024?"실패: 파일이 80MB를 넘어 브라우저가 멈출 수 있어 건너뛰었습니다. 나눠서 넣어 주세요."
+    :ext==="hwp"?"지원 안 됨: 구형 한글(.hwp)은 직접 읽지 못합니다. 한글에서 .hwpx로 저장한 뒤 넣어 주세요."
+    :ext==="xls"?"지원 안 됨: 구형 엑셀(.xls)은 직접 읽지 못합니다. 엑셀에서 .xlsx로 저장한 뒤 넣어 주세요."
+    :ext==="pdf"?"지원 안 됨: PDF는 직접 해석하지 않습니다. 원본 .hwpx/.xlsx/.docx를 넣거나, PDF에서 글자를 복사해 아래 텍스트 붙여넣기를 써 주세요."
+    :["png","jpg","jpeg","gif","webp","bmp"].includes(ext)?"지원 안 됨: 사진·이미지는 직접 해석하지 않습니다. 원본 문서 파일을 넣어 주세요."
+    :["zip","7z","rar"].includes(ext)?"지원 안 됨: 압축 파일은 먼저 풀어 주세요. 푼 폴더를 그대로 끌어다 놓으면 안의 파일을 순서대로 읽습니다."
+    :["ppt","pptx"].includes(ext)?"지원 안 됨: 발표 파일은 직접 해석하지 않습니다. .hwpx/.xlsx/.docx로 바꿔 넣어 주세요."
+    :`지원 안 됨: .${ext||"(확장자 없음)"} 형식은 읽지 못합니다. 지원 형식은 .hwpx .xlsx .docx .json .txt .csv 입니다.`;
    render();
   }catch(e){
    rec.ok=false;
@@ -10029,9 +10045,9 @@ function renderInfoTab(){
    <h3 style="margin-top:0">통합 자료 투입구 (미리보기 확인 후 반영)</h3>
    <p class="small">학교 시수편성 엑셀(<b>.xlsx</b>), 학년교육과정 한글(<b>.hwpx</b>), 워드(<b>.docx</b>), 백업(<b>.json</b>)을 여러 개 동시에 넣을 수 있습니다. 파일 형식에 따라 반영 범위가 다릅니다: 연구부장 엑셀은 학사일정·현장체험·프로젝트·동아리·특별실·전담교사 명단을 반영하고 <b>과목별 계획시수·기초시간표 배정·진도·평가·담임은 반영하지 않습니다</b>. 시수표 형식 텍스트·엑셀은 과목별 계획시수까지 인식합니다. 적용 전 미리보기에서 반영/미반영과 개인정보 시트를 꼭 확인하세요.</p>
    <div id="drop">
-    <div><b>한글(.hwpx) · 엑셀(.xlsx) · 워드(.docx) · 취합(.json)</b><br>여기로 끌어다 놓거나 파일을 선택하세요 (복수 파일 가능)</div>
+    <div><b>자료 파일을 여기로 끌어다 놓으세요</b><br>한글(.hwpx) · 엑셀(.xlsx) · 워드(.docx) · 취합(.json) · 텍스트(.txt/.csv)<br><span class="small">여러 개 한꺼번에 · 폴더째 가능 · 화면 어디에 놓아도 됩니다. 넣은 순서대로 하나씩 미리보기합니다.</span></div>
     <button type="button" class="btn" id="pickFileBtn">파일 선택하기</button>
-    <input type="file" id="fileInput" multiple style="display:none">
+    <input type="file" id="fileInput" multiple accept=".hwpx,.xlsx,.docx,.json,.txt,.csv,.md" style="display:none">
    </div>
    <label>또는 주요 정보 텍스트 붙여넣기 (학사일정·시수·범교과 등)</label>
    <textarea id="pasteText" placeholder="예) 2027학년도 4학년&#10;2027-04-16 봄 현장체험학습&#10;인성교육 8시간, 환경·지속가능발전교육 6시간">${esc(intakeText)}</textarea>
@@ -10039,7 +10055,7 @@ function renderInfoTab(){
     <button type="button" class="btn" id="parsePasteBtn">붙여넣은 내용 자동 분배</button>
     <button type="button" class="btn sub" id="sampleIntakeBtn">예시 텍스트 넣어보기</button>
    </div>
-   ${intakeFiles.length?`<div class="log"><b>투입 파일 처리 현황</b><ul>${intakeFiles.slice(-8).map(f=>`<li>${f.ok?"✔":f.ok===false?"✘":"⏳"} <b>${esc(f.name)}</b> — ${esc(f.status)}</li>`).join("")}</ul></div>`:""}
+   ${intakeFiles.length?`<div class="log"><b>투입 파일 처리 현황</b> <span class="small">(최근 ${Math.min(intakeFiles.length,30)}개 · 넣은 순서)</span><ul>${intakeFiles.slice(-30).map(f=>`<li>${f.ok?"✔":f.ok===false?"✘":"⏳"} ${f.batchOrder?`<b>${f.batchOrder}/${f.batchTotal}</b> `:""}<b>${esc(f.name)}</b> — ${esc(f.status)}</li>`).join("")}</ul></div>`:""}
    ${intakePreviewHtml()}
    ${S.intakeLog.length?`<div class="log"><b>단계별 자동 분배 기록</b><ul>${S.intakeLog.slice(-10).map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
   </div>
@@ -12942,10 +12958,10 @@ function bindAll(){
       markIntakeCoverage("school",p.fileName+" 텍스트 투입");
     }
     if(intakeQueue.length)pendingIntake=intakeQueue.shift();
-    intakeFiles.forEach(f=>{if(f.name===p.fileName&&/아직 적용 안 됨/.test(f.status))f.status=f.status.replace(/ — 미리보기에서 적용 여부를 선택하세요 \(아직 적용 안 됨\)/,"")+" — 적용 완료 (Ctrl+Z·타임머신으로 되돌리기 가능)";});
+    intakeFiles.forEach(f=>{if((p.recId?f.id===p.recId:f.name===p.fileName)&&/아직 적용 안 됨/.test(f.status))f.status=f.status.replace(/ — 미리보기에서 적용 여부를 선택하세요 \(아직 적용 안 됨\)/,"")+" — 적용 완료 (Ctrl+Z·타임머신으로 되돌리기 가능)";});
     showToast("✔ 투입 자료를 적용했습니다. 반영되지 않은 항목은 미리보기 안내대로 기존 자료가 남아 있습니다. (Ctrl+Z·타임머신 되돌리기 가능)","ok");
     render();};
-  if(ic)ic.onclick=()=>{pendingIntake=intakeQueue.length?intakeQueue.shift():null;render();};
+  if(ic)ic.onclick=()=>{const p=pendingIntake;if(p)intakeFiles.forEach(f=>{if((p.recId?f.id===p.recId:f.name===p.fileName)&&/아직 적용 안 됨/.test(f.status))f.status=f.status.replace(/ — 미리보기에서 적용 여부를 선택하세요 \(아직 적용 안 됨\)/,"")+" — 건너뜀 (적용 안 함)";});pendingIntake=intakeQueue.length?intakeQueue.shift():null;render();};
   $("#sampleIntakeBtn").onclick=()=>{
     intakeText="2027학년도 4학년\n2027-04-21 과학의 날 체험행사\n2027-09-24 가을 운동회 전일행사\n인성교육 10시간, 환경·지속가능발전교육 8시간";
     pendingIntake={kind:"text",fileName:"예시 텍스트",text:intakeText};
@@ -23973,6 +23989,180 @@ window.__v53={needsAutoProjects:v53NeedsAutoProjects,autoFive:v53AutoFive,
  withProjects:v53WithProjects,fixFrontHtml:v53FixFrontHtml,fixFrontHwpx:v53FixFrontHwpx};
 })();
 
+
+/* ============================================================================
+   v54 패치 블록 — 자료 드래그앤드롭·다중 투입
+   - 화면 어디에 놓아도 1단계 투입구로 순서대로 해석→미리보기→승인
+   - 여러 파일·폴더째 투입, 배치 순서/성공/실패/지원 안 됨 사유 표시
+   - 기존 클릭 선택·미리보기 승인 흐름·메뉴·구성 보존
+   ============================================================================ */
+(function(){
+if(window.__v54PatchApplied)return;
+window.__v54PatchApplied=true;
+const SUPPORTED=["hwpx","xlsx","docx","json","txt","csv","md"];
+const extOf=n=>(String(n||"").split(".").pop()||"").toLowerCase();
+const isLocked=()=>!!document.getElementById("lockScreen");
+let dragDepth=0, overlay=null, batchChain=Promise.resolve(), batchSeq=0;
+function ensureOverlay(){
+ if(overlay&&document.body.contains(overlay))return overlay;
+ overlay=document.createElement("div");
+ overlay.id="v54DropOverlay";
+ overlay.innerHTML="<div>자료를 여기에 놓으세요<small>여러 개·폴더째 가능 · 넣은 순서대로 하나씩 미리보기합니다</small></div>";
+ document.body.appendChild(overlay);
+ return overlay;
+}
+function showOverlay(on){ensureOverlay().classList.toggle("on",!!on);}
+function hasFiles(e){
+ const t=e.dataTransfer&&e.dataTransfer.types;
+ return !!t&&[...t].includes("Files");
+}
+async function filesFromEntry(entry,out){
+ if(!entry)return;
+ if(entry.isFile){
+  const f=await new Promise((res,rej)=>entry.file(res,rej)).catch(()=>null);
+  if(f)out.push(f);
+  return;
+ }
+ if(entry.isDirectory){
+  const reader=entry.createReader();
+  const children=[];
+  for(;;){
+   const part=await new Promise((res,rej)=>reader.readEntries(res,rej)).catch(()=>[]);
+   if(!part||!part.length)break;
+   children.push(...part);
+  }
+  children.sort((a,b)=>a.name.localeCompare(b.name,"ko",{numeric:true}));
+  for(const c of children)await filesFromEntry(c,out);
+ }
+}
+async function extractDroppedFiles(dt){
+ const items=dt&&dt.items?[...dt.items]:[];
+ const entries=items.map(it=>it.webkitGetAsEntry?it.webkitGetAsEntry():null).filter(Boolean);
+ if(entries.length&&entries.some(en=>en.isDirectory)){
+  const out=[];
+  for(const en of entries)await filesFromEntry(en,out);
+  return out;
+ }
+ return dt&&dt.files?[...dt.files]:[];
+}
+const _v54HandlePrev=handleIntakeFiles;
+async function runBatch(rawFiles,source){
+ const all=[...rawFiles].filter(Boolean);
+ if(!all.length)return {total:0,ok:0,fail:0,skipped:0};
+ /* 시스템 파일·중복(같은 이름·크기·수정시각)은 사유를 남기고 건너뛴다 */
+ const seen=new Set(), list=[];let skipped=0;
+ for(const f of all){
+  if(f.name===".DS_Store"||f.name==="Thumbs.db"||f.name.startsWith("~$")){
+   intakeFiles.push({id:"in-skip-"+Date.now()+"-"+skipped,name:f.name,ok:false,status:"건너뜀: 임시·시스템 파일이라 읽지 않았습니다.",chars:0,preview:""});
+   skipped++;continue;
+  }
+  const key=f.name+"|"+f.size+"|"+(f.lastModified||0);
+  if(seen.has(key)){
+   intakeFiles.push({id:"in-dup-"+Date.now()+"-"+skipped,name:f.name,ok:false,status:"건너뜀: 같은 파일이 이번 투입에 이미 있어 중복으로 넣지 않았습니다.",chars:0,preview:""});
+   skipped++;continue;
+  }
+  seen.add(key);list.push(f);
+ }
+ const seq=++batchSeq, startIdx=intakeFiles.length;
+ if(list.length>1&&typeof showToast==="function")
+  showToast(`자료 ${list.length}개를 넣은 순서대로 분석합니다. 미리보기에서 하나씩 적용/건너뛰기를 고르세요.`,"info");
+ tab=0;modalState=null;render();
+ await _v54HandlePrev(list);
+ const recs=intakeFiles.slice(startIdx);
+ recs.forEach((r,i)=>{r.batchSeq=seq;r.batchOrder=i+1;r.batchTotal=list.length;});
+ const ok=recs.filter(r=>r.ok).length, fail=recs.filter(r=>r.ok===false).length;
+ window.__v54LastBatch={seq,source:source||"drop",total:list.length,ok,fail,skipped,
+  names:list.map(f=>f.name),statuses:recs.map(r=>({name:r.name,ok:r.ok,status:r.status}))};
+ if(typeof showToast==="function"){
+  if(fail||skipped)showToast(`투입 분석 완료: 미리보기 ${ok}개 · 실패/지원 안 됨 ${fail}개${skipped?` · 건너뜀 ${skipped}개`:""}. 사유는 1단계 처리 현황에 표시했습니다.`,"warn");
+  else if(list.length>1)showToast(`자료 ${ok}개 분석 완료. 미리보기에서 순서대로 적용하세요.`,"ok");
+ }
+ render();
+ return window.__v54LastBatch;
+}
+handleIntakeFiles=function(files,source){
+ /* 분석 중 또 넣어도 앞 배치가 끝난 뒤 순서대로 이어서 처리 */
+ const list=[...files];
+ const job=batchChain.then(()=>runBatch(list,source));
+ batchChain=job.catch(()=>{});
+ return job;
+};
+/* 큐 미리보기에 남은 파일 이름·순서 표시 */
+const _v54PreviewPrev=intakePreviewHtml;
+intakePreviewHtml=function(){
+ let html=_v54PreviewPrev();
+ const q=(typeof intakeQueue!=="undefined"?intakeQueue:[])||[];
+ if(pendingIntake&&q.length)
+  html+=`<div class="notice info" style="margin-top:10px"><b>다음 순서 (${q.length}개):</b> ${q.map((x,i)=>`${i+2}. ${esc(x.fileName)}`).join(" → ")}<br><span class="small">지금 파일을 적용하거나 건너뛰면 다음 파일 미리보기로 넘어갑니다.</span></div>`;
+ return html;
+};
+/* 투입구 클릭·키보드 접근 + 안내 보강 (기존 버튼 유지) */
+const _v54RenderPrev=render;
+render=function(){
+ _v54RenderPrev();
+ const drop=document.getElementById("drop");
+ if(drop&&!drop.dataset.v54){
+  drop.dataset.v54="1";
+  drop.setAttribute("role","button");
+  drop.setAttribute("tabindex","0");
+  drop.setAttribute("aria-label","자료 파일 끌어다 놓기 또는 눌러서 여러 파일 선택하기");
+  drop.addEventListener("click",e=>{
+   if(e.target.closest("button,input"))return;
+   const inp=document.getElementById("fileInput");if(inp)inp.click();
+  });
+  drop.addEventListener("keydown",e=>{
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();const inp=document.getElementById("fileInput");if(inp)inp.click();}
+  });
+ }
+ const wiz=document.getElementById("wizardPickBtn");
+ if(wiz&&wiz.parentElement&&!wiz.parentElement.querySelector(".v54-wiz-hint")){
+  const hint=document.createElement("span");
+  hint.className="small v54-wiz-hint";
+  hint.textContent=" 또는 파일을 화면에 끌어다 놓으세요 (여러 개·폴더째 가능)";
+  wiz.parentElement.appendChild(hint);
+ }
+};
+/* 화면 전체 드래그앤드롭: 빗나가 놓아도 브라우저가 파일을 열지 않게 막는다 */
+window.addEventListener("dragenter",e=>{
+ if(!hasFiles(e))return;
+ e.preventDefault();dragDepth++;
+ if(!isLocked())showOverlay(true);
+});
+window.addEventListener("dragover",e=>{
+ if(!hasFiles(e))return;
+ e.preventDefault();
+ if(e.dataTransfer)e.dataTransfer.dropEffect=isLocked()?"none":"copy";
+ if(!isLocked())showOverlay(true);
+});
+window.addEventListener("dragleave",e=>{
+ if(!hasFiles(e))return;
+ dragDepth=Math.max(0,dragDepth-1);
+ if(dragDepth===0)showOverlay(false);
+});
+window.addEventListener("drop",async e=>{
+ if(!hasFiles(e))return;
+ e.preventDefault();dragDepth=0;showOverlay(false);
+ if(isLocked()){
+  if(typeof showToast==="function")showToast("비밀번호를 먼저 입력한 뒤 자료를 넣어 주세요.","warn");
+  return;
+ }
+ const files=await extractDroppedFiles(e.dataTransfer);
+ if(files.length)await handleIntakeFiles(files,"drop");
+ else if(typeof showToast==="function")showToast("놓은 자료에서 읽을 파일을 찾지 못했습니다. 파일이나 폴더를 다시 끌어다 놓아 주세요.","warn");
+});
+/* 복사한 파일 붙여넣기(Ctrl+V)도 투입 (글자 입력 칸에서는 기존 붙여넣기 유지) */
+document.addEventListener("paste",async e=>{
+ if(isLocked())return;
+ const tag=(document.activeElement&&document.activeElement.tagName)||"";
+ if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+ const files=e.clipboardData&&e.clipboardData.files?[...e.clipboardData.files]:[];
+ if(!files.length)return;
+ e.preventDefault();
+ await handleIntakeFiles(files,"paste");
+});
+window.__v54={extractDroppedFiles,filesFromEntry,runBatch,SUPPORTED,
+ get lastBatch(){return window.__v54LastBatch||null;}};
+})();
 
 /* ---------- 부트스트랩 ---------- */
 (async function init(){
