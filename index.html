@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v51 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v52 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -743,7 +743,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v51";
+const APP_VERSION="v52";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -1721,7 +1721,17 @@ function generateProgressForSem(subjects,sem,grade,autoTag){
    구체어)>Tier1(약한 맥락어) 순, 같은 등급에서는 창체 우선. 광범위어
    (안전·환경·건강 등) 단독으로는 근거가 되지 않는다. 후보가 희소한
    영역·주제부터 배정해 밀림을 막는다. 관련 차시가 모자라면 부족으로 남긴다. */
-function normMatchText(s){return String(s||"").toLowerCase().replace(/[\s·ㆍ.,/()\[\]{}<>:;'"“”‘’\-–—_~+*=!?|]/g,"");}
+const _normMatchCache=new Map();
+function normMatchText(s){
+ const key=String(s||"");
+ let v=_normMatchCache.get(key);
+ if(v===undefined){
+  v=key.toLowerCase().replace(/[\s·ㆍ.,/()\[\]{}<>:;'"“”‘’\-–—_~+*=!?|]/g,"");
+  if(_normMatchCache.size>=200000)_normMatchCache.clear();
+  _normMatchCache.set(key,v);
+ }
+ return v;
+}
 function lessonTextOf(p){return String(p.subject||"")+" "+String(p.unit||"")+" "+String(p.title||"");}
 const BROAD_MATCH_WORDS=new Set(["안전","건강","환경","생명","마음","친구","미래","세계","공공","참여","예방","보호","가족","행복","상담","교육","활동","생활","사회","문화","이해","꿈","적성","차별","신고","다양한문화"]);
 const SAFETY_MATCH_KEYWORDS={
@@ -1760,18 +1770,45 @@ const TOPIC_MATCH_EXTRA={
  "사제동행행복시간":["사제동행"],
  "도박예방교육":["도박예방"]
 };
+const _kwListCache=new Map();
+function _normKwList(words){
+ const arr=words||[];
+ const key=arr.join("\u0001");
+ let v=_kwListCache.get(key);
+ if(!v){
+  v=arr.map(normMatchText).filter(w=>w.length>=2&&!BROAD_MATCH_WORDS.has(w));
+  if(_kwListCache.size>=5000)_kwListCache.clear();
+  _kwListCache.set(key,v);
+ }
+ return v;
+}
+const _evidenceCache=new WeakMap();
 function matchEvidence(p,strongWords,weakWords){
  if(!p||p.excess)return {tier:0,hits:[]};
+ const cacheKey=(strongWords||[]).join("\u0001")+"\u0002"+(weakWords||[]).join("\u0001");
+ let per=_evidenceCache.get(p);
+ if(per){
+  const hit=per.get(cacheKey);
+  if(hit&&hit.unit===p.unit&&hit.title===p.title)return hit.result;
+ }
  const unit=normMatchText(p.unit), title=normMatchText(p.title);
- const strong=(strongWords||[]).map(normMatchText).filter(w=>w.length>=2&&!BROAD_MATCH_WORDS.has(w));
- const weak=(weakWords||[]).map(normMatchText).filter(w=>w.length>=2&&!BROAD_MATCH_WORDS.has(w));
+ const strong=_normKwList(strongWords);
+ const weak=_normKwList(weakWords);
+ let result;
  const unitHits=strong.filter(w=>unit.includes(w));
- if(unitHits.length)return {tier:3,hits:unitHits};
- const titleHits=strong.filter(w=>title.includes(w));
- if(titleHits.length)return {tier:2,hits:titleHits};
- const weakHits=weak.filter(w=>unit.includes(w)||title.includes(w));
- if(weakHits.length)return {tier:1,hits:weakHits};
- return {tier:0,hits:[]};
+ if(unitHits.length)result={tier:3,hits:unitHits};
+ else{
+  const titleHits=strong.filter(w=>title.includes(w));
+  if(titleHits.length)result={tier:2,hits:titleHits};
+  else{
+   const weakHits=weak.filter(w=>unit.includes(w)||title.includes(w));
+   result=weakHits.length?{tier:1,hits:weakHits}:{tier:0,hits:[]};
+  }
+ }
+ if(!per){per=new Map();_evidenceCache.set(p,per);}
+ if(per.size>=200)per.clear();
+ per.set(cacheKey,{unit:p.unit,title:p.title,result});
+ return result;
 }
 function safetyEvidence(dom,p){
  const kw=SAFETY_MATCH_KEYWORDS[dom.id]||{strong:String(dom.kw||"").split(","),weak:[]};
@@ -2633,7 +2670,19 @@ function blankState(){
 }
 
 /* ---------- 상태 접근 헬퍼 ---------- */
-let S=sampleState();
+let S=(()=>{ /* v52: 저장본이 있으면 샘플 생성(전 학년 자동 편성)을 건너뛴다. hydrateState가 IDB 본으로 교체하는 기존 흐름은 그대로다. */
+ try{
+  const raw=localStorage.getItem(STORE_KEY);
+  if(raw){const parsed=JSON.parse(raw);
+   if(parsed&&parsed.grades&&parsed.classes&&!(parsed.sample&&(parsed.version||0)<28))
+    return normalizeLoadedState(parsed);}
+  const rawPrev=localStorage.getItem(PREV_KEY);
+  if(rawPrev){const parsedPrev=JSON.parse(rawPrev);
+   if(parsedPrev&&parsedPrev.grades&&parsedPrev.classes)
+    return normalizeLoadedState(parsedPrev);}
+ }catch(e){}
+ return sampleState();
+})();
 let tab=0, subTab={timetable:"class",safety:"safety7",curriculum:"overview"};
 let selChip=null, selCell=null, undoStack=[], curProjectId=1, progSubject="국어";
 let neisDiffs=[], intakeText="", intakeFiles=[], toastMsg="", toastKind="ok";
@@ -3307,9 +3356,12 @@ function getSafetySummary(cls){
  const p1=(curClassSem(cls,1).progress||[]).filter(p=>!p.excess);
  const p2=(curClassSem(cls,2).progress||[]).filter(p=>!p.excess);
 
+ const _safetyById1={},_safetyById2={};
+ p1.forEach(p=>{if(p.safetyId)(_safetyById1[p.safetyId]||(_safetyById1[p.safetyId]=[])).push(p);});
+ p2.forEach(p=>{if(p.safetyId)(_safetyById2[p.safetyId]||(_safetyById2[p.safetyId]=[])).push(p);});
  const rows=SAFETY_7_DOMAINS.map(dom=>{
-  const items1=p1.filter(p=>p.safetyId===dom.id);
-  const items2=p2.filter(p=>p.safetyId===dom.id);
+  const items1=_safetyById1[dom.id]||[];
+  const items2=_safetyById2[dom.id]||[];
   const target=gd.safety&&gd.safety.targets&&gd.safety.targets[dom.id]!=null?+gd.safety.targets[dom.id]:dom.req;
   const minAllowed=Math.ceil(dom.req*0.8);
   const maxAllowed=Math.ceil(dom.req*1.2);
@@ -3364,9 +3416,36 @@ function getTopicSummary(cls){
  const gd=S.grades[String(cls.grade)];
  const p1=(curClassSem(cls,1).progress||[]).filter(p=>!p.excess);
  const p2=(curClassSem(cls,2).progress||[]).filter(p=>!p.excess);
+ const _dcOff=!!(S.policy&&S.policy.doubleCount===false);
+ const _topicIndex=lessons=>{
+  const byTag=new Map(),safety=[],sw=[];
+  lessons.forEach(p=>{
+   if(p.safetyId)safety.push(p);
+   if(!(p.safetyId&&_dcOff))(p.tags||[]).forEach(tag=>{
+    let arr=byTag.get(tag);if(!arr){arr=[];byTag.set(tag,arr);}arr.push(p);
+   });
+   if(!(p.safetyId&&_dcOff)&&(p.subject==="실과"||p.subject==="학교자율시간"||p.subject==="창체")
+     &&SW_LESSON_RE.test(String(p.unit||"")+" "+String(p.title||"")))sw.push(p);
+  });
+  return {byTag,safety,sw};
+ };
+ const _idx1=_topicIndex(p1),_idx2=_topicIndex(p2);
+ const _topicItems=(idx,t)=>{
+  const name=String((t&&t.name)||"");
+  if(name==="7대안전"||name==="안전·건강교육")return idx.safety.slice();
+  const tagged=idx.byTag.get(name);
+  if(name==="소프트웨어교육"){
+   /* topicLessonMatch: 태그 일치 또는 SW 수업. 원래 순서(진도 순) 유지 병합 */
+   if(!tagged||!tagged.length)return idx.sw.slice();
+   if(!idx.sw.length)return tagged.slice();
+   const set=new Set(tagged);idx.sw.forEach(p=>set.add(p));
+   return (idx===_idx1?p1:p2).filter(p=>set.has(p));
+  }
+  return tagged?tagged.slice():[];
+ };
  return (gd.topics||[]).map(t=>{
-  const i1=p1.filter(p=>topicLessonMatch(t,p));
-  const i2=p2.filter(p=>topicLessonMatch(t,p));
+  const i1=_topicItems(_idx1,t);
+  const i2=_topicItems(_idx2,t);
   const actual=i1.length+i2.length;
   const applyMode=t.applyMode||"check";
   const unconfirmed=t.confirmed===false&&applyMode!=="include";
@@ -4472,8 +4551,21 @@ async function unzipEntries(buf){
  }
  return {names:[...entries.keys()],read};
 }
-function xmlDoc(bytes){return new DOMParser().parseFromString(new TextDecoder("utf-8").decode(bytes),"text/xml");}
-function elsByLocal(root,name){return [...root.getElementsByTagNameNS("*",name)];}
+const _xmlDocCache=new Map();
+function xmlDoc(bytes){
+ const str=new TextDecoder("utf-8").decode(bytes);
+ /* v52: 같은 XML을 정제·검증 패스마다 다시 파싱하지 않는다. 원본은 보관하고 복제본을 준다(호출측 수정 안전). */
+ if(str.length>100000){
+  const hit=_xmlDocCache.get(str);
+  if(hit)return hit.cloneNode(true);
+  const doc=new DOMParser().parseFromString(str,"text/xml");
+  if(_xmlDocCache.size>=6)_xmlDocCache.delete(_xmlDocCache.keys().next().value);
+  _xmlDocCache.set(str,doc);
+  return doc.cloneNode(true);
+ }
+ return new DOMParser().parseFromString(str,"text/xml");
+}
+function elsByLocal(root,name){const list=root.getElementsByTagNameNS("*",name);const out=new Array(list.length);for(let i=0;i<list.length;i++)out[i]=list[i];return out;}
 function textOfT(el){return elsByLocal(el,"t").map(t=>t.textContent).join("");}
 
 async function extractXlsx(buf){
@@ -5294,9 +5386,24 @@ const CRC_TABLE=(()=>{
  return t;
 })();
 
+let _crcTables=null;
 function calcCrc32(bytes){
- let c=0xFFFFFFFF;
- for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xFF]^(c>>>8);
+ if(!_crcTables){
+  _crcTables=[CRC_TABLE];
+  for(let k=1;k<4;k++){
+   const prev=_crcTables[k-1],tab=new Int32Array(256);
+   for(let i=0;i<256;i++)tab[i]=(prev[i]>>>8)^CRC_TABLE[prev[i]&0xFF];
+   _crcTables.push(tab);
+  }
+ }
+ const t0=_crcTables[0],t1=_crcTables[1],t2=_crcTables[2],t3=_crcTables[3];
+ let c=0xFFFFFFFF,i=0;
+ const len=bytes.length,lim=len-(len%4);
+ for(;i<lim;i+=4){
+  c^=(bytes[i]|(bytes[i+1]<<8)|(bytes[i+2]<<16)|(bytes[i+3]<<24));
+  c=t3[c&0xFF]^t2[(c>>>8)&0xFF]^t1[(c>>>16)&0xFF]^t0[(c>>>24)&0xFF];
+ }
+ for(;i<len;i++)c=t0[(c^bytes[i])&0xFF]^(c>>>8);
  return (c^0xFFFFFFFF)>>>0;
 }
 
@@ -6148,6 +6255,24 @@ const PROGRESS_SAMPLE_TPL_B64 = "UEsDBBQAAAAAAAAAIQCC8EFHEwAAABMAAAAIAAAAbWltZXR
 /* ---------- 실제 경운초 공식 HWPX 마스터 틀 채우기 엔진 (1~6학년 공용) ---------- */
 const _HWP_NS = "http://www.hancom.co.kr/hwpml/2011/paragraph";
 
+/* v52: 내장 틀(불변) 디코드·압축해제·XML 파싱 캐시. 빌더는 복제본만 수정한다. */
+const _tplCache=new Map();
+async function _tplZip(b64){
+ let hit=_tplCache.get(b64);
+ if(hit)return hit;
+ const bytes=_b64ToBytes(b64);
+ const zip=await unzipEntries(bytes);
+ const entries=new Map();
+ for(const name of zip.names)entries.set(name,await zip.read(name));
+ let secDoc=null;
+ const secBytes=entries.get("Contents/section0.xml");
+ if(secBytes){try{secDoc=xmlDoc(secBytes);}catch(e){secDoc=null;}}
+ hit={names:[...zip.names],entries,secDoc,
+  read:async name=>{const b=entries.get(name);return b?b.slice():null;},
+  sectionDoc:()=>secDoc?secDoc.cloneNode(true):xmlDoc(entries.get("Contents/section0.xml"))};
+ _tplCache.set(b64,hit);
+ return hit;
+}
 function _b64ToBytes(b64){
  const bin=atob(b64);
  const len=bin.length;
@@ -7000,10 +7125,8 @@ async function buildCurriculumHwpxFromTemplate(grade){
  const ev=evaluateGrade(grade);
 
  // 1. 마스터 템플릿 ZIP 해제 & section0.xml 파싱
- const tplBytes=_b64ToBytes(HWPX_MASTER_TPL_B64);
- const zip=await unzipEntries(tplBytes);
- const secBytes=await zip.read("Contents/section0.xml");
- const xmlDocument=xmlDoc(secBytes);
+ const zip=await _tplZip(HWPX_MASTER_TPL_B64);
+ const xmlDocument=zip.sectionDoc();
  if(xmlDocument.getElementsByTagName("parsererror").length){
   throw new Error("마스터 HWPX section0.xml 파싱 실패");
  }
@@ -7655,10 +7778,8 @@ async function buildAssessmentHwpxFromTemplate(grade,semScope="both"){
  const gd=S.grades[grade], doc=gd.curriculumDoc, sc=S.school;
  const targetSems=semScope==="1"?["1학기"]:semScope==="2"?["2학기"]:["1학기","2학기"];
 
- const rawBytes=_b64ToBytes(ASSESSMENT_SAMPLE_TPL_B64);
- const zip=await unzipEntries(rawBytes);
- const secBytes=await zip.read("Contents/section0.xml");
- const xmlDocument=xmlDoc(secBytes);
+ const zip=await _tplZip(ASSESSMENT_SAMPLE_TPL_B64);
+ const xmlDocument=zip.sectionDoc();
  const secRoot=xmlDocument.documentElement;
  const protoP=_directChildren(secRoot,"p")[0];
  if(!protoP)throw new Error("평가계획표 샘플 틀에서 기준 표를 찾지 못했습니다.");
@@ -7811,10 +7932,8 @@ async function buildProgressHwpxFromTemplate(cls,semScope="both",subjectFilter="
  const gd=S.grades[String(cls.grade)], sc=S.school;
  const targetSems=semScope==="1"?[1]:semScope==="2"?[2]:[1,2];
 
- const rawBytes=_b64ToBytes(PROGRESS_SAMPLE_TPL_B64);
- const zip=await unzipEntries(rawBytes);
- const secBytes=await zip.read("Contents/section0.xml");
- const xmlDocument=xmlDoc(secBytes);
+ const zip=await _tplZip(PROGRESS_SAMPLE_TPL_B64);
+ const xmlDocument=zip.sectionDoc();
  const secRoot=xmlDocument.documentElement;
  const protoP=_directChildren(secRoot,"p")[0];
  if(!protoP)throw new Error("진도표 샘플 틀에서 기준 표를 찾지 못했습니다.");
@@ -21293,14 +21412,17 @@ if(window.__v45PatchApplied)return;
 window.__v45PatchApplied=true;
 
 /* ---------- 공통: XML 금지 문자 제거 ---------- */
+const _v45DirtyRe=/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF\uD800-\uDFFF]/;
 function v45CleanText(s){
- return String(s??"")
+ const str=String(s??"");
+ if(!_v45DirtyRe.test(str))return str;
+ return str
   .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g,"")
   .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g,"")
   .replace(/(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g,"$1");
 }
 function v45Local(el){return el.localName||String(el.tagName||"").split(":").pop();}
-function v45Kids(el,name){return [...el.children].filter(c=>v45Local(c)===name);}
+function v45Kids(el,name){const out=[];let c=el.firstElementChild;while(c){if(v45Local(c)===name)out.push(c);c=c.nextElementSibling;}return out;}
 function v45Desc(el,name){return elsByLocal(el,name);}
 
 /* ---------- 1) HWPX 정제 ---------- */
@@ -21321,13 +21443,18 @@ function v45CleanDoc(doc){
  const texts=[];let node;
  while((node=walker.nextNode()))texts.push(node);
  texts.forEach(tx=>{const c=v45CleanText(tx.nodeValue);if(c!==tx.nodeValue)tx.nodeValue=c;});
- [root,...root.getElementsByTagName("*")].forEach(el=>{
-  [...el.attributes].forEach(a=>{
+ const allEls=root.getElementsByTagName("*");
+ const cleanAttrs=el=>{
+  const attrs=el.attributes;
+  for(let i=0;i<attrs.length;i++){
+   const a=attrs[i];
    let c=v45CleanText(a.value);
    if(V45_COLOR_ATTRS.has(a.name))c=v45FixColor(c);
    if(c!==a.value)el.setAttribute(a.name,c);
-  });
- });
+  }
+ };
+ cleanAttrs(root);
+ for(let i=0;i<allEls.length;i++)cleanAttrs(allEls[i]);
 }
 function v45DirectTextLen(p){
  let len=0;
