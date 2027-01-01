@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v54 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v55 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -713,7 +713,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
 <p style="margin:-12px 0 18px;font-size:13.5px;line-height:1.55">자료가 많이 들어 있는 대용량 파일이라 처음 여는 데 몇 초 정도 걸릴 수 있어요. 잠시만 기다려 주세요.<br>AI 기능을 쓰려면 API 연결을 권장합니다.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v54</span></div>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v55</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -750,7 +750,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v54";
+const APP_VERSION="v55";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -24162,6 +24162,719 @@ document.addEventListener("paste",async e=>{
 });
 window.__v54={extractDroppedFiles,filesFromEntry,runBatch,SUPPORTED,
  get lastBatch(){return window.__v54LastBatch||null;}};
+})();
+
+
+/* ============================================================================
+ * Dample+ 원클릭 교육과정 v55 패치 블록
+ * 1) 전 교과 편차 0 자동 맞추기(고정시간·날짜별 시수 불변, 미리보기 후 적용)
+ * 2) 수행평가 과목별 랜덤 영역 일괄 생성 + 단원 클릭 시 나머지 자동 채우기
+ * 3) 최종 점검에서 학기별 전 영역 선택 여부 간단 점검
+ * 4) 최종 오류 점검 AI·규칙 개선(미리보기 → 적용 → 재점검)
+ * 메뉴·구성·기존 기능은 보존하고 버튼·패널·모달만 얹는다.
+ * ========================================================================== */
+(function(){
+"use strict";
+if(window.__v55PatchApplied)return;
+window.__v55PatchApplied=true;
+
+function v55Hash(str){
+ let h1=5381,h2=52711;const t=String(str||"");
+ for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=((h1*33)^c)>>>0;h2=((h2*31)+c)>>>0;}
+ return h1.toString(16)+"-"+h2.toString(16)+":"+t.length;
+}
+function v55PickEvenly(list,n){
+ if(n<=0)return [];
+ if(n>=list.length)return list.slice();
+ const out=[],used=new Set();
+ for(let i=0;i<n;i++){
+  let idx=Math.floor((i+0.5)*list.length/n);
+  while(used.has(idx)&&idx<list.length-1)idx++;
+  while(used.has(idx)&&idx>0)idx--;
+  used.add(idx);out.push(list[idx]);
+ }
+ return out;
+}
+
+/* ---------- 1. 전 교과 편차 0 자동 맞추기 ---------- */
+function v55LockedInfo(cls,sem){
+ const cs=curClassSem(cls,sem),ann=getAnnualData(cls,sem);
+ const specKeys=new Set(Object.keys(cs.assignments||{}).filter(k=>
+  cs.assignments[k]&&(cs.assignments[k].teacherId||cs.assignments[k].roomId)));
+ const fixedKeys=new Set(Object.keys(cs.fixed||{}));
+ const locked=[],adjustable=[],counts={event:0,spec:0,fixed:0,extended:0};
+ ann.lessons.forEach(L=>{
+  L.cells.forEach((subj,p)=>{
+   const meta=(L.cellMeta&&L.cellMeta[p])||{};
+   let reason="";
+   if(meta.kind==="event"||meta.kind==="theme"||(L.event&&subj==="창체"&&meta.kind!=="edit"))reason="event";
+   else if(specKeys.has(L.day+"-"+p))reason="spec";
+   else if(fixedKeys.has(L.day+"-"+p))reason="fixed";
+   else if(p>=(L.basePeriods==null?L.periods:L.basePeriods))reason="extended";
+   const slot={date:L.date,day:L.day,p,subj:subj||"",crDom:meta.crDom||"",reason};
+   if(reason){counts[reason]++;locked.push(slot);}else adjustable.push(slot);
+  });
+ });
+ const daily=ann.lessons.map(L=>[L.date,L.periods]);
+ const fixedCells=locked.map(s=>[s.date,s.p,s.subj,s.reason]);
+ return {ann,cs,locked,adjustable,counts,
+  dailyHash:v55Hash(JSON.stringify(daily)),
+  fixedHash:v55Hash(JSON.stringify({daily,fixedCells,
+   assignments:cs.assignments||{},fixed:cs.fixed||{}}))};
+}
+function v55BalancePlan(cls,sem){
+ cls=cls||curClass();sem=sem||curSem();
+ const gd=S.grades[String(cls.grade)];
+ const info=v55LockedInfo(cls,sem),ann=info.ann;
+ const subjects=gd.subjects.map(s=>s.name);
+ const plan={},before={},lockedCounts={},adjCounts={};
+ gd.subjects.forEach(s=>{
+  plan[s.name]=sem===1?(+s.plan1||0):(+s.plan2||0);
+  before[s.name]=ann.counts[s.name]||0;lockedCounts[s.name]=0;adjCounts[s.name]=0;
+ });
+ info.locked.forEach(s=>{if(s.subj in lockedCounts)lockedCounts[s.subj]++;});
+ let blankBefore=0;const unknownCounts={};
+ info.adjustable.forEach(s=>{
+  if(!s.subj)blankBefore++;
+  else if(s.subj in adjCounts)adjCounts[s.subj]++;
+  else unknownCounts[s.subj]=(unknownCounts[s.subj]||0)+1;
+ });
+ const targetAdj={},alloc={};
+ subjects.forEach(n=>{targetAdj[n]=Math.max(0,plan[n]-lockedCounts[n]);alloc[n]=Math.min(adjCounts[n],targetAdj[n]);});
+ let remaining=info.adjustable.length-subjects.reduce((a,n)=>a+alloc[n],0);
+ /* 부족 교과부터 채운다. 남은 조정 칸이 모자라면 부족이 큰 교과 우선이며,
+    고정 칸을 건드려 억지로 맞추지 않는다. */
+ while(remaining>0){
+  const deficits=subjects.map(n=>({n,d:targetAdj[n]-alloc[n]})).filter(x=>x.d>0)
+   .sort((a,b)=>b.d-a.d||subjects.indexOf(a.n)-subjects.indexOf(b.n));
+  if(!deficits.length)break;
+  /* 한 칸씩 가장 큰 부족부터 돌려 한 교과에만 부족이 몰리지 않게 한다. */
+  alloc[deficits[0].n]++;remaining--;
+ }
+ const blankAfter=remaining;
+ /* 기부 칸: 초과 교과·미등록 교과·빈 칸. 날짜 전체에 고르게 흩어 고른다. */
+ const donorPool=[];
+ subjects.forEach(n=>{
+  const excess=adjCounts[n]-alloc[n];
+  if(excess>0)donorPool.push(...v55PickEvenly(
+   info.adjustable.filter(s=>s.subj===n),excess));
+ });
+ Object.keys(unknownCounts).forEach(n=>{
+  donorPool.push(...info.adjustable.filter(s=>s.subj===n));
+ });
+ donorPool.push(...info.adjustable.filter(s=>!s.subj));
+ donorPool.sort((a,b)=>a.date.localeCompare(b.date)||a.p-b.p);
+ const moves=[];let donorIdx=0;
+ subjects.forEach(n=>{
+  const need=alloc[n]-adjCounts[n];
+  for(let i=0;i<need;i++){
+   const donor=donorPool[donorIdx++];
+   if(donor)moves.push({date:donor.date,day:donor.day,p:donor.p,from:donor.subj,to:n});
+  }
+ });
+ while(donorIdx<donorPool.length){
+  const donor=donorPool[donorIdx++];
+  if(donor.subj)moves.push({date:donor.date,day:donor.day,p:donor.p,from:donor.subj,to:""});
+ }
+ moves.sort((a,b)=>a.date.localeCompare(b.date)||a.p-b.p);
+ const rows=subjects.map(n=>{
+  const after=lockedCounts[n]+alloc[n];
+  return {name:n,plan:plan[n],before:before[n],after,
+   diffBefore:before[n]-plan[n],diffAfter:after-plan[n],
+   locked:lockedCounts[n],lockedExcess:Math.max(0,lockedCounts[n]-plan[n])};
+ });
+ const planTotal=subjects.reduce((a,n)=>a+plan[n],0);
+ const reasons=[];
+ rows.filter(r=>r.lockedExcess>0).forEach(r=>reasons.push(
+  `${r.name}: 전담·특별실·행사·고정 칸만으로 계획보다 ${r.lockedExcess}시간 많아 고정시간을 건드리지 않고는 편차 0이 불가능합니다.`));
+ if(ann.cap<planTotal)reasons.push(
+  `확보 ${ann.cap}시간이 계획 ${planTotal}시간보다 ${planTotal-ann.cap}시간 적어 날짜별 시수를 늘리지 않고는 전 교과 편차 0이 불가능합니다.`);
+ if(blankAfter>0)reasons.push(
+  `확보가 계획보다 많아 남는 ${blankAfter}칸은 교과에 얹지 않고 여유·행사보충 칸(빈 칸)으로 둡니다. 날짜별 교시 수는 그대로입니다.`);
+ const absBefore=rows.reduce((a,r)=>a+Math.abs(r.diffBefore),0);
+ const absAfter=rows.reduce((a,r)=>a+Math.abs(r.diffAfter),0);
+ return {classId:cls.id,grade:String(cls.grade),label:classLabel(cls),sem,
+  cap:ann.cap,planTotal,blankBefore,blankAfter,rows,moves,changed:moves.length,
+  lockCounts:info.counts,lockedTotal:info.locked.length,
+  dailyHash:info.dailyHash,fixedHash:info.fixedHash,
+  absBefore,absAfter,zero:absAfter===0,reasons};
+}
+function v55BalancePlans(scope){
+ if(scope==="all"){
+  const plans=[];
+  (S.classes||[]).forEach(c=>[1,2].forEach(sem=>plans.push(v55BalancePlan(c,sem))));
+  return plans;
+ }
+ return [v55BalancePlan(curClass(),curSem())];
+}
+function v55ApplyBalancePlan(plan){
+ const cls=(S.classes||[]).find(c=>c.id===plan.classId);
+ if(!cls)throw new Error(plan.label+" 학급을 찾지 못했습니다.");
+ const fresh=v55BalancePlan(cls,plan.sem);
+ if(fresh.fixedHash!==plan.fixedHash||fresh.dailyHash!==plan.dailyHash)
+  throw new Error(plan.label+" "+plan.sem+"학기 고정시간이 미리보기 이후 바뀌어 적용을 중단했습니다. 다시 미리보세요.");
+ const cs=curClassSem(cls,plan.sem);
+ const savedOverrides=clone(cs.annualOverrides||{});
+ if(!cs.annualOverrides)cs.annualOverrides={};
+ plan.moves.forEach(m=>{
+  if(!cs.annualOverrides[m.date])cs.annualOverrides[m.date]={};
+  cs.annualOverrides[m.date][m.p]={subj:m.to,kind:"edit",
+   note:m.to?"전 교과 편차 0 자동맞춤":"전 교과 편차 0 자동맞춤(여유·행사보충)",
+   crDom:m.to==="창체"?"auto":""};
+ });
+ invalidateCache();
+ const afterInfo=v55LockedInfo(cls,plan.sem);
+ const after=v55BalancePlan(cls,plan.sem);
+ if(afterInfo.fixedHash!==plan.fixedHash||afterInfo.dailyHash!==plan.dailyHash){
+  cs.annualOverrides=savedOverrides;invalidateCache();
+  throw new Error(plan.label+" 고정시간 불변 검증에 실패해 되돌렸습니다.");
+ }
+ return after;
+}
+function v55BalanceSummary(plans){
+ return {
+  changed:plans.reduce((a,p)=>a+p.changed,0),
+  absBefore:plans.reduce((a,p)=>a+p.absBefore,0),
+  absAfter:plans.reduce((a,p)=>a+p.absAfter,0),
+  zeroUnits:plans.filter(p=>p.zero).length,units:plans.length,
+  blankAfter:plans.reduce((a,p)=>a+p.blankAfter,0),
+  lockedTotal:plans.reduce((a,p)=>a+p.lockedTotal,0)
+ };
+}
+function v55OpenBalance(scope){
+ const plans=v55BalancePlans(scope||"current");
+ modalState={type:"v55balance",scope:scope||"current",plans,applied:null};
+ render();
+}
+function v55BalanceModalHtml(){
+ const m=modalState,plans=m.plans||[],sum=v55BalanceSummary(plans);
+ const nonzero=plans.flatMap(p=>p.rows.filter(r=>r.diffAfter!==0)
+  .map(r=>`${p.label} ${p.sem}학기 ${r.name} ${r.diffAfter>0?"+":""}${r.diffAfter}`));
+ const reasons=[...new Set(plans.flatMap(p=>p.reasons))];
+ const detail=plans.map(p=>`<h4 style="margin:14px 0 6px">${esc(p.label)} · ${p.sem}학기
+   <span class="pill ${p.zero?"ok":"warn"}">${p.zero?"전 교과 편차 0":"남은 편차 합 "+p.absAfter+"시간"}</span></h4>
+  <div class="small">확보 ${p.cap} · 계획 ${p.planTotal} · 조정 ${p.changed}칸 · 고정 칸 ${p.lockedTotal}칸
+   (행사 ${p.lockCounts.event}·전담/특별실 ${p.lockCounts.spec}·고정 ${p.lockCounts.fixed}·연장 ${p.lockCounts.extended})
+   · 여유 칸 ${p.blankAfter}칸</div>
+  <div class="tbl-wrap"><table><thead><tr><th>교과</th><th>계획</th><th>현재</th><th>적용 후</th><th>편차</th><th>고정 칸</th></tr></thead>
+  <tbody>${p.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${r.plan}</td><td>${r.before}</td>
+   <td><b>${r.after}</b></td><td>${r.diffAfter===0?"0":(r.diffAfter>0?"+"+r.diffAfter:r.diffAfter)}</td>
+   <td>${r.locked}</td></tr>`).join("")}</tbody></table></div>`).join("");
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:940px" role="dialog" aria-label="전 교과 편차 0 자동 맞추기">
+  <div class="modal-head"><h3>전 교과 편차 0 자동 맞추기 — 미리보기</h3>
+  <button type="button" class="btn sm sub" id="v55CloseModal">닫기</button></div>
+  <div class="modal-body">
+   <div class="inline-row" style="gap:6px;margin-bottom:10px">
+    <button type="button" class="btn sm ${m.scope==="current"?"navy":"sub"}" data-v55-balance-scope="current">현재 학급·학기</button>
+    <button type="button" class="btn sm ${m.scope==="all"?"navy":"sub"}" data-v55-balance-scope="all">전 학급·전 학기</button>
+   </div>
+   <div class="notice info">교과시간·행사·전담·특별실·고정 칸과 날짜별 교시 수는 <b>절대 바꾸지 않습니다</b>.
+    조정 가능한 칸만 재배정합니다. 적용 전 스냅샷을 보관해 Ctrl+Z로 되돌릴 수 있습니다.</div>
+   <p class="small"><b>편차 절대합 ${sum.absBefore} → ${sum.absAfter}시간</b> · 조정 ${sum.changed}칸 ·
+    편차 0 단위 ${sum.zeroUnits}/${sum.units} · 고정 칸 ${sum.lockedTotal}칸 불변 검증 예정</p>
+   ${nonzero.length?`<div class="notice warn">고정시간을 건드리지 않아 남는 편차: ${esc(nonzero.slice(0,24).join(" · "))}${nonzero.length>24?" 외 "+(nonzero.length-24)+"건":""}</div>`:""}
+   ${reasons.length?`<ul class="small">${reasons.slice(0,12).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+   <div style="max-height:48vh;overflow:auto">${detail}</div>
+   ${m.applied?`<div class="notice ok" style="margin-top:12px">${esc(m.applied)}</div>`:""}
+   <div class="inline-row" style="margin-top:16px;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn good" id="v55BalanceApply" ${sum.changed&&!m.applied?"":"disabled"}>미리보기대로 적용 (스냅샷 보관 후)</button>
+    <button type="button" class="btn sub" id="v55BalanceClose">닫기</button>
+   </div>
+  </div></div></div>`;
+}
+function v55ApplyBalanceFromModal(){
+ const m=modalState;if(!m||m.type!=="v55balance")return;
+ try{
+  pushGlobalSnapshot("전 교과 편차 0 자동 맞추기");
+  try{tmSnapshot("전 교과 편차 0 자동 맞추기 전 자동 보관",true);}catch(e){}
+  const preSum=v55BalanceSummary(m.plans);
+  const afters=m.plans.map(p=>v55ApplyBalancePlan(p));
+  const sum=v55BalanceSummary(afters);sum.changed=preSum.changed;
+  S.sample=false;invalidateCache();save();
+  m.plans=afters;
+  m.applied=`적용·재점검 완료: 조정 ${sum.changed}칸을 반영했고 현재 편차 절대합은 ${sum.absAfter}시간, 편차 0 단위는 ${sum.zeroUnits}/${sum.units}입니다. 고정시간·날짜별 교시 수 해시가 미리보기와 같습니다. Ctrl+Z로 되돌릴 수 있습니다.`;
+  showToast(`✔ 전 교과 편차 맞추기 적용 · 편차 절대합 ${sum.absAfter}시간 · 고정시간 불변`,sum.absAfter?"warn":"ok");
+ }catch(e){showToast("⚠ 전 교과 편차 맞추기 실패: "+e.message,"err");}
+ render();
+}
+
+/* ---------- 2·3. 수행평가 랜덤 영역·단원 자동 채우기·영역 점검 ---------- */
+function v55EvalDomains(grade,subject){
+ const band=bandKeyOf(grade);
+ const map=(typeof STANDARDS_DB_2022!=="undefined"&&STANDARDS_DB_2022[band]&&
+  STANDARDS_DB_2022[band][subject])||{};
+ return Object.keys(map).filter(d=>(map[d]||[]).length);
+}
+function v55RandomEvalSlots(grade,rng){
+ grade=String(grade||curGradeStr());rng=typeof rng==="function"?rng:Math.random;
+ const gd=S.grades[grade],slots=[],skipped=[];
+ (gd.subjects||[]).filter(s=>s.name!=="창체"&&s.name!=="학교자율시간").forEach(subj=>{
+  const domains=v55EvalDomains(grade,subj.name);
+  [1,2].forEach(sem=>{
+   if(!domains.length){skipped.push({subject:subj.name,sem,skip:"영역·성취기준 자료 없음"});return;}
+   const order=domains.slice();
+   for(let i=order.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+   let built=null;
+   for(const domain of order){
+    const slot=v43BuildEvalSlot({grade,subject:subj.name,domain,sem,
+     existing:!!((gd.curriculumDoc&&gd.curriculumDoc.evaluations)||[]).find(e=>
+      e.subject===subj.name&&e.domain===domain&&String(e.sem||"").includes(String(sem)))});
+    if(!slot.skip){built={...slot,randomDomain:order[0],fallback:domain!==order[0]};break;}
+   }
+   if(built)slots.push(built);
+   else skipped.push({subject:subj.name,sem,skip:"추천 단원·성취기준으로 만들 수 없음"});
+  });
+ });
+ return {slots,skipped};
+}
+function v55OpenRandomEval(){
+ modalState={type:"v55randomEval",stage:"setup",useAi:false,slots:[],skipped:[],progress:""};
+ render();
+}
+async function v55GenerateRandomEval(){
+ const m=modalState;if(!m||m.type!=="v55randomEval")return;
+ const aiEl=document.getElementById("v55RandomUseAi");
+ m.useAi=!!(aiEl&&aiEl.checked&&geminiKey());
+ m.stage="loading";m.progress="과목별 영역을 랜덤으로 고르는 중…";render();
+ const built=v55RandomEvalSlots(curGradeStr());
+ m.slots=built.slots;m.skipped=built.skipped;
+ if(m.useAi){
+  for(let i=0;i<m.slots.length;i++){
+   if(modalState!==m)return;
+   const s=m.slots[i];
+   m.progress=`${i+1}/${m.slots.length} · ${s.subject} ${s.domain} AI 평가틀 다듬는 중…`;render();
+   try{
+    const draft=await v43GenerateRubricForGrade(s.grade,s.subject,s.domain,s.rec.unit,s.standard,s.method);
+    v43ValidateEvalDraft(s,draft);s.draft=draft;s.source="AI 생성 (Gemini)";
+   }catch(e){s.source="규칙 기반 대체 (AI 실패)";s.error=(e&&e.message)||String(e);}
+  }
+ }
+ if(modalState!==m)return;
+ m.stage="preview";render();
+}
+function v55RandomEvalModalHtml(){
+ const m=modalState,hasKey=!!geminiKey();
+ let body="";
+ if(m.stage==="loading"){
+  body=`<div class="notice info">⏳ ${esc(m.progress||"평가틀을 만들고 있습니다…")}</div>`;
+ }else if(m.stage==="preview"){
+  body=`<p class="small">과목·학기마다 모든 영역 중 하나를 랜덤으로 골랐습니다.
+   체크한 것만 적용되며 같은 교과·영역·학기 평가가 있으면 교체, 없으면 추가합니다.</p>
+   ${m.skipped.length?`<div class="notice warn">만들지 못한 과목·학기 ${m.skipped.length}건:
+    ${esc(m.skipped.map(s=>s.subject+" "+s.sem+"학기("+s.skip+")").join(" / "))}</div>`:""}
+   <div style="max-height:54vh;overflow:auto">${m.slots.map((s,i)=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:600;cursor:pointer">
+    <input type="checkbox" data-v55-random-slot="${i}" checked style="margin-top:3px">
+    <span><b>${esc(s.subject)} · ${s.sem}학기 · 랜덤 영역 ${esc(s.domain)}</b>
+    ${s.fallback?`<span class="pill warn">처음 뽑힌 ${esc(s.randomDomain)}은 단원 자료가 없어 대체</span>`:""}
+    <span class="pill ${s.existing?"warn":"info"}">${s.existing?"기존 교체":"새로 추가"}</span>
+    <span class="pill info">${esc(s.source)}</span><br>
+    <span class="small">단원 <b>${esc(s.rec.unit)}</b> · 시기 ${esc(s.timing)} · 방법 ${esc(s.method)}</span><br>
+    <span class="small">성취기준(원문): ${esc(s.standard)}</span>
+    ${s.error?`<br><span class="small">AI 실패로 규칙 대체: ${esc(s.error)}</span>`:""}
+    <details><summary class="small">평가요소·수업연계·상/중/하 보기</summary>
+     <div class="small" style="white-space:pre-wrap;margin-top:4px">평가요소: ${esc(s.draft.element)}
+${esc(s.draft.lessonLink)}
+상: ${esc(s.draft.levels.very)}
+중: ${esc(s.draft.levels.good)}
+하: ${esc(s.draft.levels.effort)}</div></details></span></label>`).join("")||'<div class="notice info">적용할 평가가 없습니다.</div>'}</div>
+   <div class="inline-row" style="margin-top:16px;gap:8px;flex-wrap:wrap">
+    <button type="button" class="btn good" id="v55RandomApply" ${m.slots.length?"":"disabled"}>체크한 평가 적용 (스냅샷 보관 후)</button>
+    <button type="button" class="btn sub" id="v55RandomAgain">다시 랜덤으로 뽑기</button>
+    <button type="button" class="btn sub" id="v55RandomClose">취소</button></div>`;
+ }else{
+  body=`<p class="small">현재 ${curGradeStr()}학년의 과목·학기마다 모든 영역 중 하나를 랜덤으로 선정해
+   추천 단원·성취기준 원문·평가방법·평가요소·수업연계·상/중/하까지 완성합니다.
+   기존 전 영역 일괄 생성은 그대로 둡니다.</p>
+   <label style="display:flex;gap:8px;align-items:center;font-weight:600">
+    <input type="checkbox" id="v55RandomUseAi" ${hasKey?"":"disabled"}>
+    AI로 평가틀 다듬기 ${hasKey?"(모델: "+esc(geminiModel())+", 실패 시 규칙 기반 대체)":"(API 키 없음 — 규칙 기반 완성)"}</label>
+   <div class="inline-row" style="margin-top:16px;gap:8px">
+    <button type="button" class="btn good" id="v55RandomStart">랜덤 영역 뽑아 미리보기</button>
+    <button type="button" class="btn sub" id="v55RandomClose">닫기</button></div>`;
+ }
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:920px" role="dialog" aria-label="과목별 랜덤 영역 수행평가 일괄 생성">
+  <div class="modal-head"><h3>과목별 랜덤 영역 수행평가 일괄 생성</h3>
+  <button type="button" class="btn sm sub" id="v55CloseModal">닫기</button></div>
+  <div class="modal-body">${body}</div></div></div>`;
+}
+function v55ApplyRandomEval(){
+ const m=modalState;if(!m||m.type!=="v55randomEval"||m.stage!=="preview")return;
+ const selected=new Set([...document.querySelectorAll("[data-v55-random-slot]:checked")]
+  .map(el=>+el.dataset.v55RandomSlot));
+ const slots=m.slots.filter((s,i)=>selected.has(i));
+ if(!slots.length){showToast("⚠ 체크한 평가가 없습니다.","warn");render();return;}
+ pushGlobalSnapshot("과목별 랜덤 영역 수행평가 적용");
+ let added=0,replaced=0;
+ slots.forEach(s=>{
+  const gd=S.grades[s.grade];
+  if(!gd.curriculumDoc)gd.curriculumDoc={};
+  if(!Array.isArray(gd.curriculumDoc.evaluations))gd.curriculumDoc.evaluations=[];
+  const rec={subject:s.subject,sem:s.sem+"학기",domain:s.domain,unit:s.rec.unit,
+   standard:s.standard,element:s.draft.element,lessonLink:s.draft.lessonLink,
+   method:s.method,timing:s.timing,scale:"3",levels:{...s.draft.levels,normal:""}};
+  const idx=gd.curriculumDoc.evaluations.findIndex(e=>e.subject===rec.subject&&
+   e.domain===rec.domain&&e.sem===rec.sem);
+  if(idx>=0){gd.curriculumDoc.evaluations[idx]={...gd.curriculumDoc.evaluations[idx],...rec};replaced++;}
+  else{gd.curriculumDoc.evaluations.push(rec);added++;}
+ });
+ S.sample=false;invalidateCache();save();modalState=null;render();
+ showToast(`✔ 랜덤 영역 수행평가 적용: 추가 ${added}건 · 교체 ${replaced}건 (Ctrl+Z 되돌리기 가능)`,"ok");
+ render();
+}
+function v55AutoFillEvalUnit(unit){
+ unit=String(unit||"").trim();if(!unit)return false;
+ const grade=curGradeStr(),gd=curGradeObj();
+ evalBuilder.unit=unit;
+ let rec=null;
+ try{
+  const recs=v43EvalRecommendationsFor(grade,evalBuilder.subject,evalBuilder.domain,curSem());
+  rec=recs.find(r=>r.unit===unit)||null;
+ }catch(e){}
+ if(!rec){
+  let foundSem=curSem(),titles=[];
+  [1,2].forEach(sem=>{
+   (curClassSem(curClass(),sem).progress||[])
+    .filter(p=>!p.excess&&p.subject===evalBuilder.subject&&p.unit===unit)
+    .forEach(p=>{foundSem=sem;titles.push(p.title||"");});
+  });
+  rec={unit,sem:foundSem,firstSeq:1,titles};
+ }
+ let std="";
+ try{std=v43BestStdFor(grade,evalBuilder.subject,evalBuilder.domain,rec);}catch(e){}
+ if(!std){
+  const stds=v55EvalDomains(grade,evalBuilder.subject).includes(evalBuilder.domain)
+   ?((STANDARDS_DB_2022[bandKeyOf(grade)]||{})[evalBuilder.subject]||{})[evalBuilder.domain]||[]
+   :[];
+  std=stds[0]||(evalBuilder.subject==="학교자율시간"
+   ?`[${grade}자율] ${(gd.autonomy&&gd.autonomy.title)||"학교자율시간"} 활동에 주도적으로 참여하고 산출물을 공유한다.`:"");
+ }
+ if(std)evalBuilder.selectedStds=[std];
+ const guide=ASSESSMENT_GUIDE_BY_SUBJECT[evalBuilder.subject];
+ evalBuilder.methods=(guide&&guide.methods?guide.methods.slice(0,2):["관찰평가","서술·논술형"]);
+ evalBuilder.sem=rec.sem+"학기";
+ try{evalBuilder.timing=v43EvalTimingFor(grade,evalBuilder.subject,rec).timing;}
+ catch(e){evalBuilder.timing=rec.sem===1?"5월":"10월";}
+ {const m=parseInt(evalBuilder.timing)||0;
+  if(evalBuilder.sem==="2학기"&&m&&m<9)evalBuilder.timing="9월";
+  if(evalBuilder.sem==="1학기"&&m&&(m<3||m>7))evalBuilder.timing="6월";}
+ const method=evalBuilder.methods.join("·");
+ if(std){
+  const draft=buildRuleRubricFromStandard(std,evalBuilder.subject,evalBuilder.domain,unit,method);
+  evalBuilder.element=draft.element||"";
+  evalBuilder.lessonLink=draft.lessonLink||buildRuleLessonLink(
+   evalBuilder.subject,evalBuilder.domain,unit,method,std);
+  const lv=draft.levels||{};
+  evalBuilder.levels={very:lv.very||"",good:lv.good||"",normal:"",effort:lv.effort||""};
+ }
+ return !!std;
+}
+function v55EvalCoverage(grade){
+ grade=String(grade||curGradeStr());
+ const gd=S.grades[grade],evals=(gd.curriculumDoc&&gd.curriculumDoc.evaluations)||[];
+ const bySem={1:{total:0,selected:0,missing:[]},2:{total:0,selected:0,missing:[]}};
+ (gd.subjects||[]).filter(s=>s.name!=="창체"&&s.name!=="학교자율시간").forEach(subj=>{
+  v55EvalDomains(grade,subj.name).forEach(domain=>{
+   [1,2].forEach(sem=>{
+    bySem[sem].total++;
+    const has=evals.some(e=>e.subject===subj.name&&e.domain===domain&&
+     String(e.sem||"").includes(String(sem)));
+    if(has)bySem[sem].selected++;
+    else bySem[sem].missing.push(`${subj.name}·${domain}`);
+   });
+  });
+ });
+ return {grade,bySem,missingTotal:bySem[1].missing.length+bySem[2].missing.length,
+  ok:bySem[1].missing.length===0&&bySem[2].missing.length===0};
+}
+
+/* ---------- 4. 최종 오류 점검 AI·규칙 개선 ---------- */
+function v55FinalMetrics(){
+ const ev=evaluateSchool();
+ const plans=v55BalancePlans("all"),sum=v55BalanceSummary(plans);
+ const evalMissing=GRADES.reduce((a,g)=>a+v55EvalCoverage(g).missingTotal,0);
+ return {errors:ev.totalErrors,warns:ev.totalWarns,conflicts:ev.conflicts.length,
+  cleanGrades:ev.cleanGrades,evalMissing,deviation:sum.absAfter,
+  zeroUnits:sum.zeroUnits,units:sum.units,
+  remaining:ev.byGrade.flatMap(g=>g.items.filter(it=>it.state!=="ok")
+   .map(it=>`${g.grade}학년 ${it.name}: ${it.msg}`))};
+}
+function v55OpenFinal(){
+ modalState={type:"v55final",stage:"setup",useAi:!!geminiKey(),progress:"",
+  before:null,after:null,groups:[],draft:null,error:"",rechecked:null};
+ render();
+}
+async function v55GenerateFinal(){
+ const m=modalState;if(!m||m.type!=="v55final")return;
+ const aiEl=document.getElementById("v55FinalUseAi");
+ m.useAi=!!(aiEl&&aiEl.checked&&geminiKey());
+ m.stage="loading";m.error="";m.groups=[];m.progress="최종 오류를 점검하고 개선안을 만드는 중…";render();
+ const orig=S;
+ try{
+  m.before=v55FinalMetrics();
+  const autoPlan=planAutoFixes("school");
+  const draft=autoPlan.draft;
+  m.groups.push({title:"규칙 기반 자동 개선",items:autoPlan.changes.map(c=>
+   `${c.grade}학년 ${c.cat}: ${c.before} → ${c.after}`)});
+  S=draft;invalidateCache();
+  const plans=v55BalancePlans("all");
+  const afters=plans.map(p=>v55ApplyBalancePlan(p));
+  const bsum=v55BalanceSummary(afters);
+  m.groups.push({title:"전 교과 편차 맞추기(고정시간·날짜별 시수 불변)",items:[
+   `조정 ${bsum.changed}칸 · 편차 절대합 ${bsum.absBefore} → ${bsum.absAfter}시간 · 편차 0 단위 ${bsum.zeroUnits}/${bsum.units}`,
+   ...[...new Set(afters.flatMap(p=>p.reasons))].slice(0,8)]});
+  /* 평가 누락 영역 완성 */
+  const evalKeys=v43EvalSlotKeys(GRADES.slice(),true);
+  const evalItems=[];let evalApplied=0;
+  for(let i=0;i<evalKeys.length;i++){
+   const slot=v43BuildEvalSlot(evalKeys[i]);
+   if(slot.skip){evalItems.push(`${slot.grade}학년 ${slot.subject}·${slot.domain} ${slot.sem}학기: ${slot.skip}`);continue;}
+   if(m.useAi){
+    m.progress=`평가 누락 ${i+1}/${evalKeys.length} · ${slot.grade}학년 ${slot.subject} ${slot.domain} AI 평가틀 생성 중…`;
+    if(modalState===m)render();
+    try{
+     const d=await v43GenerateRubricForGrade(slot.grade,slot.subject,slot.domain,
+      slot.rec.unit,slot.standard,slot.method);
+     v43ValidateEvalDraft(slot,d);slot.draft=d;slot.source="AI 생성 (Gemini)";
+    }catch(e){slot.source="규칙 기반 대체 (AI 실패)";slot.error=(e&&e.message)||String(e);}
+   }
+   const gd=S.grades[slot.grade];
+   if(!gd.curriculumDoc)gd.curriculumDoc={};
+   if(!Array.isArray(gd.curriculumDoc.evaluations))gd.curriculumDoc.evaluations=[];
+   gd.curriculumDoc.evaluations.push({subject:slot.subject,sem:slot.sem+"학기",
+    domain:slot.domain,unit:slot.rec.unit,standard:slot.standard,
+    element:slot.draft.element,lessonLink:slot.draft.lessonLink,method:slot.method,
+    timing:slot.timing,scale:"3",levels:{...slot.draft.levels,normal:""}});
+   evalApplied++;
+   evalItems.push(`${slot.grade}학년 ${slot.subject}·${slot.domain} ${slot.sem}학기: ${slot.rec.unit} (${slot.source}${slot.error?" · "+slot.error:""})`);
+  }
+  m.groups.push({title:`평가 누락 영역 완성 ${evalApplied}건`,items:evalItems});
+  /* 범교과·안전 부족: AI 또는 규칙 */
+  const lackItems=[];
+  for(const grade of GRADES){
+   m.progress=`${grade}학년 범교과·안전 부족 ${m.useAi?"AI":"규칙"} 제안 받는 중…`;
+   if(modalState===m)render();
+   try{
+    const r=await v43FetchLacksGrade(grade,{useRule:!m.useAi,
+     isCancelled:()=>modalState!==m,onProgress:txt=>{m.progress=txt;if(modalState===m)render();}});
+    const applied=aiFixApplyLack(grade,r.accepted.filter(p=>p.type!=="retag"))+
+     v43ApplyRetag(grade,r.accepted.filter(p=>p.type==="retag"));
+    lackItems.push(`${grade}학년: 제안 적용 ${applied}건${r.note?" · "+r.note:""}`);
+    (r.rejected||[]).slice(0,4).forEach(x=>lackItems.push(`${grade}학년 제외: ${x.why}`));
+   }catch(e){lackItems.push(`${grade}학년 실패: ${(e&&e.message)||e}`);}
+  }
+  m.groups.push({title:m.useAi?"범교과·안전 부족 AI 해결":"범교과·안전 부족 규칙 기반 해결(키 없음/규칙 선택)",
+   items:lackItems});
+  if(m.useAi){
+   const convItems=[],sentItems=[];
+   for(const grade of GRADES){
+    try{
+     m.progress=`${grade}학년 신설 차시 AI 구체화 중…`;if(modalState===m)render();
+     const r=await v43FetchConvertedGrade(grade,{useRule:false,
+      isCancelled:()=>modalState!==m,onProgress:txt=>{m.progress=txt;if(modalState===m)render();}});
+     convItems.push(`${grade}학년: 적용 ${aiFixApplyConverted(grade,r.accepted)}건`);
+    }catch(e){convItems.push(`${grade}학년: ${(e&&e.message)||e}`);}
+    try{
+     m.progress=`${grade}학년 빈약한 문장 AI 보완 중…`;if(modalState===m)render();
+     const r=await v43FetchSentencesGrade(grade,{useRule:false,
+      isCancelled:()=>modalState!==m,onProgress:txt=>{m.progress=txt;if(modalState===m)render();}});
+     sentItems.push(`${grade}학년: 적용 ${aiFixApplySentences(grade,r.accepted)}건`);
+    }catch(e){sentItems.push(`${grade}학년: ${(e&&e.message)||e}`);}
+   }
+   m.groups.push({title:"신설 차시 AI 구체화",items:convItems});
+   m.groups.push({title:"빈약한 문장 AI 보완",items:sentItems});
+  }else{
+   m.groups.push({title:"AI 전용 보완",items:[
+    geminiKey()?"규칙 기반을 선택해 신설 차시 구체화·빈약한 문장 AI 보완은 하지 않았습니다."
+     :"Gemini API 키가 없어 신설 차시 구체화·빈약한 문장 보완은 하지 않았습니다. 규칙으로 가능한 자동 개선·편차·평가·범교과 연결까지만 미리보기했습니다."]});
+  }
+  invalidateCache();
+  m.after=v55FinalMetrics();
+  m.draft=draft;
+ }catch(e){
+  m.error=(e&&e.message)||String(e);m.draft=null;
+ }finally{
+  S=orig;invalidateCache();
+ }
+ if(modalState!==m)return;
+ m.stage=m.error?"error":"preview";render();
+}
+function v55FinalModalHtml(){
+ const m=modalState,hasKey=!!geminiKey();
+ let body="";
+ const metricLine=x=>x?`오류 ${x.errors}건 · 확인 ${x.warns}건 · 충돌 ${x.conflicts}건 ·
+  평가 누락 ${x.evalMissing}건 · 교과 편차 절대합 ${x.deviation}시간 · 편차 0 단위 ${x.zeroUnits}/${x.units}`:"";
+ if(m.stage==="loading"){
+  body=`<div class="notice info">⏳ ${esc(m.progress||"개선안을 만들고 있습니다…")}</div>
+   <p class="small">실제 자료는 아직 바꾸지 않았습니다. 미리보기에서 확인한 뒤 적용합니다.</p>`;
+ }else if(m.stage==="error"){
+  body=`<div class="notice err">⚠ 최종 개선안 생성 실패: ${esc(m.error)}</div>
+   <div class="inline-row" style="margin-top:14px;gap:8px">
+    <button type="button" class="btn sub" id="v55FinalBack">설정으로</button>
+    <button type="button" class="btn sub" id="v55FinalClose">닫기</button></div>`;
+ }else if(m.stage==="preview"||m.stage==="done"){
+  body=`<div class="notice ${m.after&&m.after.errors===0?"ok":"warn"}">
+    <b>적용 전:</b> ${esc(metricLine(m.before))}<br>
+    <b>${m.stage==="done"?"적용 후 재점검":"적용하면 예상"}:</b> ${esc(metricLine(m.stage==="done"?m.rechecked:m.after))}</div>
+   <div style="max-height:50vh;overflow:auto">
+   ${m.groups.map(g=>`<h4 style="margin:14px 0 6px">${esc(g.title)}</h4>
+    ${g.items.length?`<ul class="small" style="margin:0 0 0 18px;padding:0">
+     ${g.items.slice(0,40).map(x=>`<li>${esc(x)}</li>`).join("")}
+     ${g.items.length>40?`<li>외 ${g.items.length-40}건</li>`:""}</ul>`
+     :'<p class="small">해당 없음</p>'}`).join("")}
+   <h4 style="margin:14px 0 6px">그래도 남는 항목</h4>
+   ${((m.stage==="done"?m.rechecked:m.after)||{}).remaining&&((m.stage==="done"?m.rechecked:m.after).remaining.length)
+    ?`<ul class="small" style="margin:0 0 0 18px;padding:0">
+      ${(m.stage==="done"?m.rechecked:m.after).remaining.slice(0,30).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`
+    :'<p class="small">점검 항목 기준 남는 오류·확인 항목이 없습니다.</p>'}
+   </div>
+   <div class="inline-row" style="margin-top:16px;gap:8px;flex-wrap:wrap">
+    ${m.stage==="preview"?`<button type="button" class="btn good" id="v55FinalApply">미리보기대로 적용하고 재점검 (스냅샷 보관 후)</button>
+     <button type="button" class="btn sub" id="v55FinalBack">설정으로</button>`:""}
+    <button type="button" class="btn sub" id="v55FinalClose">닫기</button></div>`;
+ }else{
+  body=`<p class="small">최종 오류 점검 결과를 바탕으로 규칙 자동 개선, 전 교과 편차 맞추기,
+   평가 누락 영역 완성, 범교과·안전 부족 해결을 한 번에 미리보기합니다.
+   실제 자료는 적용 버튼을 누를 때만 바뀌고, 적용 직후 다시 점검합니다.</p>
+   <label style="display:flex;gap:8px;align-items:center;font-weight:600">
+    <input type="checkbox" id="v55FinalUseAi" ${m.useAi&&hasKey?"checked":""} ${hasKey?"":"disabled"}>
+    AI 기능으로 수정 ${hasKey?"(모델: "+esc(geminiModel())+")":"(API 키 없음 — 규칙 기반 가능한 범위만)"}</label>
+   ${hasKey?"":'<div class="notice warn" style="margin-top:10px">키가 없으면 신설 차시 구체화·빈약한 문장 보완은 할 수 없습니다. 그 이유를 미리보기에 표시합니다.</div>'}
+   <div class="inline-row" style="margin-top:16px;gap:8px">
+    <button type="button" class="btn good" id="v55FinalStart">개선안 미리보기 만들기</button>
+    <button type="button" class="btn sub" id="v55FinalClose">닫기</button></div>`;
+ }
+ return `<div class="modal-bg" id="modalBg"><div class="modal-box" style="max-width:960px" role="dialog" aria-label="최종 오류 AI·규칙 개선">
+  <div class="modal-head"><h3>최종 오류 점검 — AI·규칙으로 개선</h3>
+  <button type="button" class="btn sm sub" id="v55CloseModal">닫기</button></div>
+  <div class="modal-body">${body}</div></div></div>`;
+}
+function v55ApplyFinal(){
+ const m=modalState;if(!m||m.type!=="v55final"||m.stage!=="preview"||!m.draft)return;
+ pushGlobalSnapshot("최종 오류 AI·규칙 개선 적용");
+ try{tmSnapshot("최종 오류 AI·규칙 개선 전 자동 보관",true);}catch(e){}
+ S=m.draft;S.sample=false;invalidateCache();save();
+ m.rechecked=v55FinalMetrics();m.stage="done";
+ showToast(`✔ 최종 개선 적용·재점검 완료 · 오류 ${m.rechecked.errors}건 · 확인 ${m.rechecked.warns}건 · 평가 누락 ${m.rechecked.evalMissing}건 (Ctrl+Z 되돌리기 가능)`,
+  m.rechecked.errors?"warn":"ok");
+ render();
+}
+
+/* ---------- 화면 주입 ---------- */
+function v55Inject(){
+ /* 5단계 편차 0 버튼 */
+ const ae=document.getElementById("aeAutoBalanceBtn");
+ if(ae&&!document.getElementById("v55BalanceBtn")){
+  const b=document.createElement("button");
+  b.type="button";b.className="btn good sm";b.id="v55BalanceBtn";
+  b.textContent="🎯 전 교과 편차 0 맞추기 (미리보기)";
+  b.title="고정시간·날짜별 시수를 바꾸지 않고 조정 가능한 칸만 재배정합니다";
+  b.addEventListener("click",()=>v55OpenBalance("current"));
+  ae.parentNode.insertBefore(b,ae.nextSibling);
+ }
+ /* 7단계 랜덤 영역 버튼 */
+ if(typeof tab!=="undefined"&&tab===6&&!document.getElementById("v55RandomEvalBtn")){
+  const anchor=document.getElementById("v43EvalBatchBtn");
+  if(anchor){
+   const b=document.createElement("button");
+   b.type="button";b.className="btn sm navy";b.id="v55RandomEvalBtn";
+   b.textContent="🎲 과목별 랜덤 영역 일괄 생성";
+   b.style.margin="0 0 8px 8px";
+   b.addEventListener("click",v55OpenRandomEval);
+   anchor.parentNode.insertBefore(b,anchor.nextSibling);
+  }
+ }
+ /* 8단계 최종 AI 버튼 + 학기별 영역 점검 패널 */
+ if(typeof tab!=="undefined"&&tab===7){
+  const schoolBtn=document.getElementById("autoFixSchoolBtn");
+  if(schoolBtn&&!document.getElementById("v55FinalBtn")){
+   const b=document.createElement("button");
+   b.type="button";b.className="btn navy";b.id="v55FinalBtn";
+   b.textContent="🤖 AI·규칙으로 최종 오류 개선";
+   b.addEventListener("click",v55OpenFinal);
+   schoolBtn.parentNode.appendChild(b);
+  }
+  if(!document.getElementById("v55EvalCoveragePanel")){
+   const cov=v55EvalCoverage(curGradeStr());
+   const panel=document.createElement("div");
+   panel.id="v55EvalCoveragePanel";
+   panel.className="card white";
+   panel.style.marginBottom="16px";
+   const semHtml=[1,2].map(sem=>{
+    const x=cov.bySem[sem];
+    return `<div class="small" style="margin-top:6px"><b>${sem}학기</b>
+     <span class="pill ${x.missing.length?"warn":"ok"}">${x.selected}/${x.total} 영역 선택</span>
+     ${x.missing.length?` 빠진 영역: ${esc(x.missing.join(" · "))}`:" 빠진 영역 없음"}</div>`;
+   }).join("");
+   panel.innerHTML=`<div class="card-title"><h3 style="margin:0">${esc(cov.grade)}학년 학기별 평가 영역 선택 점검</h3>
+    <button type="button" class="btn sm navy" id="v55GoEvalBtn">7단계에서 채우기</button></div>
+    ${semHtml}
+    <div class="small" style="margin-top:6px">${cov.ok?"✔ 1·2학기 모든 영역이 선택됐습니다. 다음 단계로 넘어가도 됩니다."
+     :"빠진 영역만 위에 표시했습니다. 채운 뒤 다시 확인하세요."}</div>`;
+   const heads=[...document.querySelectorAll("h3")];
+   const target=heads.find(h=>(h.textContent||"").includes("전교 1~6학년 최종 점검표"));
+   if(target&&target.parentNode)target.parentNode.insertBefore(panel,target);
+   const go=document.getElementById("v55GoEvalBtn");
+   if(go)go.addEventListener("click",()=>{tab=6;render();});
+  }
+ }
+ v55BindModal();
+}
+function v55BindModal(){
+ const m=modalState;if(!m)return;
+ const close=()=>{modalState=null;render();};
+ ["v55CloseModal","v55BalanceClose","v55RandomClose","v55FinalClose"].forEach(id=>{
+  const el=document.getElementById(id);if(el)el.onclick=close;
+ });
+ if(m.type==="v55balance"){
+  document.querySelectorAll("[data-v55-balance-scope]").forEach(b=>{
+   b.onclick=()=>v55OpenBalance(b.dataset.v55BalanceScope);
+  });
+  const apply=document.getElementById("v55BalanceApply");
+  if(apply)apply.onclick=v55ApplyBalanceFromModal;
+ }else if(m.type==="v55randomEval"){
+  const start=document.getElementById("v55RandomStart");
+  if(start)start.onclick=v55GenerateRandomEval;
+  const again=document.getElementById("v55RandomAgain");
+  if(again)again.onclick=()=>{m.stage="setup";render();};
+  const apply=document.getElementById("v55RandomApply");
+  if(apply)apply.onclick=v55ApplyRandomEval;
+ }else if(m.type==="v55final"){
+  const start=document.getElementById("v55FinalStart");
+  if(start)start.onclick=v55GenerateFinal;
+  const back=document.getElementById("v55FinalBack");
+  if(back)back.onclick=()=>{m.stage="setup";m.draft=null;render();};
+  const apply=document.getElementById("v55FinalApply");
+  if(apply)apply.onclick=v55ApplyFinal;
+ }
+}
+/* 단원 클릭: 기존 핸들러보다 먼저 가로채 나머지를 자동 채운다. */
+document.addEventListener("click",e=>{
+ const btn=e.target&&e.target.closest?e.target.closest("[data-eb-unit]"):null;
+ if(!btn)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ const ok=v55AutoFillEvalUnit(btn.dataset.ebUnit);
+ showToast(ok?"✔ 단원을 고르면 성취기준·평가방법·시기·평가요소·상/중/하를 자동으로 채웠습니다. 필요하면 아래에서 고치세요."
+  :"⚠ 단원은 선택했지만 성취기준 원문을 찾지 못해 나머지를 자동으로 채우지 못했습니다.",ok?"ok":"warn");
+ render();
+},true);
+
+const _v55RenderModalPrev=renderModal;
+renderModal=function(){
+ if(modalState&&modalState.type==="v55balance")return v55BalanceModalHtml();
+ if(modalState&&modalState.type==="v55randomEval")return v55RandomEvalModalHtml();
+ if(modalState&&modalState.type==="v55final")return v55FinalModalHtml();
+ return _v55RenderModalPrev();
+};
+const _v55RenderPrev=render;
+render=function(){
+ _v55RenderPrev();
+ try{v55Inject();}catch(e){console.error("v55Inject",e);}
+};
+window.__v55={balancePlan:v55BalancePlan,balancePlans:v55BalancePlans,
+ applyBalancePlan:v55ApplyBalancePlan,balanceSummary:v55BalanceSummary,
+ randomEvalSlots:v55RandomEvalSlots,autoFillEvalUnit:v55AutoFillEvalUnit,
+ evalCoverage:v55EvalCoverage,finalMetrics:v55FinalMetrics,
+ openBalance:v55OpenBalance,openRandomEval:v55OpenRandomEval,openFinal:v55OpenFinal};
 })();
 
 /* ---------- 부트스트랩 ---------- */
