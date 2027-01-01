@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v50 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v51 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -705,7 +705,8 @@ details.fold-text[open]>summary::after{content:" 접기"}
 <div id="lockScreen"><div class="lockCard">
 <h2><span class="brandName">Dample+</span> 원클릭 교육과정</h2>
 <p>비밀번호를 넣으면 시작할 수 있어요.</p>
-<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v48</span></div>
+<p style="margin:-12px 0 18px;font-size:13.5px;line-height:1.55">자료가 많이 들어 있는 대용량 파일이라 처음 여는 데 몇 초 정도 걸릴 수 있어요. 잠시만 기다려 주세요.<br>AI 기능을 쓰려면 API 연결을 권장합니다.</p>
+<div style="margin:0 0 18px"><span style="display:inline-block;background:var(--warn-bg);color:var(--warn);border:1px solid #e8d3a8;border-radius:999px;padding:5px 15px;font-weight:700;font-size:14px">90% 완성 · 검증 중</span> <span style="color:var(--muted);font-size:13px;font-weight:700">v51</span></div>
 <input id="lockPw" type="password" placeholder="비밀번호" autocomplete="current-password">
 <button id="lockBtn" type="button">시작하기</button>
 <div id="lockMsg"></div>
@@ -721,7 +722,7 @@ details.fold-text[open]>summary::after{content:" 접기"}
     <circle cx="24" cy="23" r="5.5" fill="#2f6f47"/>
    </svg>
    <div>
-    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v50</span></h1>
+    <h1><span class="accent">Dample+</span> 원클릭 교육과정 <span style="font-size:14px;font-weight:700;color:#6f6a5e">v51</span></h1>
     <p class="sub">2022 개정 초등 전교 시수편성 · 창체 · 안전(51) · 범교과 · 전담시간표 · 학년교육과정(Ⅰ~Ⅴ) 제작 · HWPX/XLSX/PDF 원클릭</p>
    </div>
   </div>
@@ -742,7 +743,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v50";
+const APP_VERSION="v51";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -3519,7 +3520,7 @@ function resplitPlanSemesters(gd,cap1,cap2){
 /* ---------- 프로젝트 묶인 차시 해석 (단일 소스) ----------
    진도 id는 학기마다 1부터 다시 시작하므로, 프로젝트 시기(term) 학기의 진도에서만 찾는다.
    (이전에는 1·2학기를 합쳐 찾아 2학기 프로젝트 세부가 전부 1학기 국어로 나왔다.) */
-function projectSemOf(pr){return String((pr&&pr.term)||"").includes("2")?2:1;}
+function projectSemOf(pr){const t=String((pr&&pr.term)||"");if(t.includes("2학기"))return 2;if(t.includes("1학기"))return 1;return t.includes("2")?2:1;}
 function projectItems(cls,pr){
  if(!cls||!pr)return [];
  const sem=projectSemOf(pr);
@@ -7136,6 +7137,10 @@ async function buildCurriculumHwpxFromTemplate(grade){
   else if(i>0)secRoot.removeChild(goalPs[i]);
  }
  let lastGoalP=goalPs[Math.min(2,Math.max(0,goals.length-1))];
+ /* 원본 틀의 네 번째 목표 문단(라.)은 복제 문단과 겹치므로 제거한다(v51) */
+ if(origPs[79]&&origPs[79].parentNode===secRoot
+  &&/^\s*라\./.test(elsByLocal(origPs[79],"t").map(t=>t.textContent).join("")))
+  secRoot.removeChild(origPs[79]);
  for(let i=3;i<goals.length;i++){
   const gp=P.sec2Goal3.cloneNode(true);
   _setDirectParaText(gp,`${goalLabels[i]||String(i+1)}. ${goals[i]}`);
@@ -7333,7 +7338,10 @@ async function buildCurriculumHwpxFromTemplate(grade){
  // TBL#21: 자율화 시수 운영
  const _bfRemap=spec=>{if(!spec)return spec;const out={};for(const k of Object.keys(spec)){const m=spec[k]||{};out[k]={"0":m["0"],"1":m["1"],"3":m["2"],"4":m["3"],"5":m["4"],"6":m["5"]};}return out;};
  let autoBaseSum=0, autoAnnSum=0;
- const autoRows=subjOnly.map(s=>{
+ /* v51: 학교자율시간은 교과가 아니라 자율시간 영역에 한 번만 넣는다.
+    (교과 행과 자율시간 행에 겹쳐 들어가 경계에 이중선이 생기고 합계도 부풀었다.) */
+ const autoSubjOnly=subjOnly.filter(s=>s.name!=="학교자율시간");
+ const autoRows=autoSubjOnly.map(s=>{
   const b=+s.base||0, a=(+s.plan1||0)+(+s.plan2||0), d=a-b;
   autoBaseSum+=b;autoAnnSum+=a;
   return {0:"교과",1:s.name,3:String(b),4:(d>0?"+":"")+d,5:String(a),6:b?Math.round((d/b)*100)+"%":"0%"};
@@ -7345,7 +7353,15 @@ async function buildCurriculumHwpxFromTemplate(grade){
   autoAnnSum+=autoAnnA;
  }
  _rebuildDynamicRows(T.sec3AutoHoursP,1,2,autoRows,_bfRemap(BF.sec3AutoHoursP));
- _mergeSingleSpan(T.sec3AutoHoursP,1,1+subjOnly.length,0,"교과");
+ _mergeSingleSpan(T.sec3AutoHoursP,1,1+autoSubjOnly.length,0,"교과");
+ /* 자율시간 첫 셀은 위쪽 이중선(DOUBLE_SLIM) 패턴을 물려받지 않게
+    창의적 체험활동 행 첫 셀의 일반 실선 패턴으로 맞춘다(v51) */
+ {
+  const _ahTrs=_getTrs(T.sec3AutoHoursP);
+  const _creTc=_ahTrs[1+autoRows.length]?_tcAtCol(_ahTrs[1+autoRows.length],0):null;
+  const _autoTc=_ahTrs[autoSubjOnly.length+1]?_tcAtCol(_ahTrs[autoSubjOnly.length+1],0):null;
+  if(_creTc&&_autoTc)_autoTc.setAttribute("borderFillIDRef",_creTc.getAttribute("borderFillIDRef"));
+ }
  const ahTrs=_getTrs(T.sec3AutoHoursP);
  const creB=+creObj.base||0, creA=cCurAnn, creD=creA-creB;
  _setCell(ahTrs[1+autoRows.length],3,String(creB));
@@ -11383,25 +11399,16 @@ function renderExportTab(){
  if(!gd.subjects.some(s=>s.name===exportProgressSubject)&&gd.subjects.length){
   exportProgressSubject=gd.subjects[0].name;
  }
- /* v50: 내보내기 표 가독성 — 같은 분류·같은 출력 범위는 셀을 병합해 한 번만 보인다.
-    문서 행과 문서별 버튼 기능은 그대로 둔다. */
- const expScopeTxtOf=d=>(d.semSplit||["eval","curriculum","weekly"].includes(d.id))
-  ?(exportSemScope==="1"?"1학기만":exportSemScope==="2"?"2학기만":"1·2학기 모두"):"연간 통합";
+ /* v51: 내보내기 표 가독성 — 출력 범위는 맨 위 학기 탭에서 정하므로 열을 빼고,
+    같은 분류는 셀을 병합해 한 번만 보인다. 문서 행과 버튼 기능은 그대로 둔다. */
  const expGroupRuns=[];
  DOC_CATALOG.forEach(d=>{
   const last=expGroupRuns[expGroupRuns.length-1];
   if(last&&last.group===d.group)last.count++;
   else expGroupRuns.push({group:d.group,count:1});
  });
- const expScopeRuns=[];
- DOC_CATALOG.forEach(d=>{
-  const t=expScopeTxtOf(d);
-  const last=expScopeRuns[expScopeRuns.length-1];
-  if(last&&last.text===t)last.count++;
-  else expScopeRuns.push({text:t,count:1});
- });
  const expRowsHtml=(()=>{
-  let gi=0,gLeft=0,si=0,sLeft=0;
+  let gi=0,gLeft=0;
   return DOC_CATALOG.map(d=>{
    let groupCell="";
    if(gLeft===0){
@@ -11410,20 +11417,12 @@ function renderExportTab(){
     groupCell=`<td rowspan="${run.count}" style="vertical-align:middle"><span class="pill ${run.group==="각종 진도표"?"ok":"info"}">${esc(run.group)}</span></td>`;
    }
    gLeft--;
-   let scopeCell="";
-   if(sLeft===0){
-    const run=expScopeRuns[si++];
-    sLeft=run.count;
-    scopeCell=`<td rowspan="${run.count}" style="vertical-align:middle"><span class="pill ok">${esc(run.text)}</span></td>`;
-   }
-   sLeft--;
    const subjPicker=d.id==="progress_subject"
     ?` <select id="exportProgSubjSel" style="width:130px;min-height:28px;padding:2px 6px;font-size:12.5px;display:inline-block;margin-left:6px">${gd.subjects.map(x=>`<option value="${esc(x.name)}" ${x.name===exportProgressSubject?"selected":""}>${esc(x.name)}</option>`).join("")}</select>`:"";
    const tplBadge=d.tpl?` <span class="pill info" style="font-size:10.5px;padding:1px 6px;margin-left:4px">${esc(d.tpl)}</span>`:"";
    return `<tr style="${d.group==="각종 진도표"?"background:#fafdff":""}">
     ${groupCell}
     <td class="left"><b>${esc(d.label)}</b>${tplBadge}${subjPicker}</td>
-    ${scopeCell}
     <td><button type="button" class="btn sm sub" data-preview="${d.id}">보기</button></td>
     <td><button type="button" class="btn sm hwpx" data-exp-hwpx="${d.id}">HWPX</button></td>
     <td><button type="button" class="btn sm xlsx" data-exp-xlsx="${d.id}">엑셀</button></td>
@@ -11476,8 +11475,9 @@ function renderExportTab(){
    <button type="button" class="btn sm good" id="exportAllXlsxBtn">교육과정 통합 엑셀(19종·현재 학년/학급+전교 문서) 한 방에 받기</button>
   </div>
  </div>
- <div class="tbl-wrap"><table>
-  <thead><tr><th>분류</th><th>문서명</th><th>출력 범위</th><th>미리보기</th><th>한글 (HWPX)</th><th>엑셀 (XLSX)</th><th>PDF / 인쇄</th></tr></thead>
+ <div class="tbl-wrap"><table style="table-layout:fixed">
+  <colgroup><col style="width:15%"><col style="width:45%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:10%"></colgroup>
+  <thead><tr><th>분류</th><th>문서명</th><th>미리보기</th><th>한글 (HWPX)</th><th>엑셀 (XLSX)</th><th>PDF / 인쇄</th></tr></thead>
   <tbody>${expRowsHtml}</tbody>
  </table></div>
 
@@ -23211,6 +23211,402 @@ render=function(){
 
 window.__v50={redEnabled:v50RedEnabled,markHtml:v50MarkHtml,
  redHwpx:v50RedHwpxBlob,textHasIncomplete:v50TextHasIncomplete};
+})();
+
+
+
+/* ============================================================
+   Dample+ 원클릭 교육과정 v51 패치 블록
+   메뉴·구성·기존 기능 보존. 아래 항목만 얹는다.
+   3) 경운 교육의 방향 페이지: 샘플 파일 그대로, 빨간 표시 없음
+   4) 첫 페이지(표지·차례): 샘플 그대로, 빨간 표시 없음
+   5) 실태 분석·학년 교육 목표·경영 중점·교육 특색: 입력이 없으면
+      말이 되게 채워 넣고 빨갛게 칠하지 않는다. 단, 학년 경영 조직
+      표의 담임 이름·학교업무·학년업무·동아리활동은 미기입이면 빨강.
+   7) 교육과정 재구성 계획 프로젝트: 학급세우기 15시간 +
+      인문·자연·진로·인성 각 30시간(순서 무관, 분기별 배치).
+      입력이 없을 때만 탑재된 교과서 단원 자료(진도 단원)를 써서
+      관련 교과·단원·차시가 말이 되게 자동 구성한다.
+   저장 데이터는 건드리지 않는다(문서 제작 동안만 임시 적용 후 복원).
+   ============================================================ */
+(function(){
+if(window.__v51PatchApplied)return;
+window.__v51PatchApplied=true;
+
+const V51_RED="#D40000";
+const v51RedOn=()=>!(typeof window.v50RedEnabled==="function"&&!window.v50RedEnabled());
+const v51SampleActive=()=>{try{return typeof activeSampleResidue==="function"&&activeSampleResidue().length>0;}catch(e){return false;}};
+
+/* ---------- 5) 입력 없을 때 말이 되게 채우는 기본 문구 ---------- */
+function v51DefaultAnalysis(grade){
+ const g=+grade||4;
+ const learn=g<=2?"놀이와 체험 중심 활동에 흥미가 높고, 기초 문해·수리력의 개인차가 나타나기 시작함"
+  :g<=4?"교과 개념이 점차 추상화되는 시기이며, 탐구 활동에 대한 의욕은 높으나 스스로 계획을 세워 공부하는 습관은 아직 다져 가는 중임"
+  :"자기주도적 탐구와 토론 활동에 익숙해지고 있으나, 기초 학력의 개인차와 학습 동기 차이가 함께 나타남";
+ return [
+  {cat:"학생(학습면)",status:learn,implication:"기초 학력 진단 결과를 바탕으로 맞춤형 보충을 실시하고, 배움 공책으로 스스로 점검하는 습관을 기름"},
+  {cat:"학생(생활면)",status:"또래 관계가 활발해지고 디지털 기기 사용이 늘어나, 바른 언어 습관과 사이버 예절 지도가 함께 필요함",implication:"학급 자치 활동과 고운 말 쓰기 실천을 통해 자율적인 규칙 준수와 배려의 태도를 기름"},
+  {cat:"학생(신체면)",status:"활동량이 많아지고 운동 기능이 발달하는 반면, 일상 속 위험을 미리 살피고 대처하는 능력은 아직 부족함",implication:"놀이·체육 활동에서 안전 수칙을 습관화하고, 체험 중심의 안전교육을 연간 계획에 따라 운영함"},
+  {cat:"학생(환경면)",status:"가정의 정서적 지지와 학습 지원 환경에 개인별 차이가 있어, 학교 안에서의 세심한 보살핌이 중요함",implication:"학생 한 명 한 명을 살피는 맞춤형 지원과 학교 중심의 완결형 교육과정 운영으로 격차를 줄임"},
+  {cat:"학부모",status:"자녀의 기초 학력과 안전, 디지털 역량 교육에 대한 관심이 높고 학교 교육에 대한 신뢰와 기대가 큼",implication:"온라인 알림장과 상담 창구를 열어 가정과 학교가 함께 학생의 성장을 돕는 협력 체계를 만듦"},
+  {cat:"교사",status:"학생 맞춤형 생활지도와 디지털 교구를 활용한 수업에 전문성을 갖추고, 학년 공동 연구에 적극적임",implication:"학년 공통의 생활 약속을 세우고 협력적 학년 교육과정을 일관되게 운영함"}
+ ];
+}
+function v51DefaultGoals(grade){
+ const g=+grade||4;
+ return [
+  "기초 학력을 탄탄히 다져 스스로 배우는 힘의 토대를 마련한다.",
+  "궁금한 것을 스스로 묻고 탐구하며 문제를 해결하는 역량을 기른다.",
+  "친구와 소통하고 협력하며 함께 과제를 이루어 내는 능력을 기른다.",
+  "서로 존중하고 공감하며 공동체 속에서 평화롭게 살아가는 태도를 기른다."
+ ];
+}
+function v51DefaultPriorities(){
+ return [
+  {area:"교과",focus:"• 협력 중심의 프로젝트 학습 운영\n• 스스로 공부하는 습관 기르기",action:"① 교과를 넘나드는 통합 설계로 융합적 사고력을 기름\n② 서로 묻고 답하는 협동 탐구 문화를 만듦"},
+  {area:"창의적\n체험활동",focus:"• 자율·자치 활동\n• 동아리 활동\n• 진로 활동",action:"① 학생이 주도하는 학급 자치 문화로 성숙한 시민 의식의 바탕을 마련함\n② 다양한 체험 활동으로 소질을 계발함\n③ 자신의 강점을 알아 미래를 설계하는 역량을 기름"},
+  {area:"생활\n지도",focus:"• 존중과 공감의 생활교육으로 평화로운 교실 만들기\n• 바른 언어 습관과 기본 생활 습관 기르기",action:"① 서로를 살피는 관계 맺기로 심리적 안전망을 구축함\n② 일상 속 실천으로 자율적 도덕성과 바른 인성을 내면화함"}
+ ];
+}
+const V51_SAMPLE_ANALYSIS=(typeof SAMPLE_ANALYSIS_STATUSES!=="undefined")?SAMPLE_ANALYSIS_STATUSES:[];
+const V51_SAMPLE_GOALS=(typeof SAMPLE_GRADE_GOALS!=="undefined")?SAMPLE_GRADE_GOALS:[];
+
+/* ---------- 7) 프로젝트 자동 구성 ---------- */
+function v51IsSampleProjects(gd){
+ const ps=(gd&&gd.projects)||[];
+ if(!ps.length)return true;
+ return ps.every(p=>/^\d학년 (우리 동네 안전·환경|배움과 성장 융합) 프로젝트$/.test(String(p.title||"").trim()));
+}
+function v51PickProjectItems(cls,sem,quarter,subjects,target,used){
+ const pool=(curClassSem(cls,sem).progress||[]).filter(p=>!p.excess&&!String(p.unit||"").startsWith("◈"));
+ const bySubj=new Map();
+ pool.forEach(p=>{if(!bySubj.has(p.subject))bySubj.set(p.subject,[]);bySubj.get(p.subject).push(p);});
+ const inQuarter=p=>{
+  const list=bySubj.get(p.subject)||[];
+  const idx=list.indexOf(p);
+  if(idx<0||!list.length)return true;
+  const ratio=idx/list.length;
+  return quarter===1?ratio<0.5:ratio>=0.5;
+ };
+ const pick=(filterFn)=>{
+  const queues=subjects.map(sn=>(bySubj.get(sn)||[]).filter(p=>filterFn(p)&&!used.has(sem+":"+p.id)));
+  const out=[];
+  let progressed=true;
+  while(out.length<target&&progressed){
+   progressed=false;
+   for(const q of queues){
+    if(out.length>=target)break;
+    const p=q.shift();
+    if(p){out.push(p);used.add(sem+":"+p.id);progressed=true;}
+   }
+  }
+  return out;
+ };
+ let out=pick(inQuarter);
+ if(out.length<target){
+  const more=pick(()=>true).slice(0,target-out.length);
+  out=out.concat(more);
+ }
+ if(out.length<target){
+  /* 교과 제한을 풀어서라도 차시 수를 맞춘다 */
+  const rest=pool.filter(p=>!used.has(sem+":"+p.id));
+  for(const p of rest){
+   if(out.length>=target)break;
+   out.push(p);used.add(sem+":"+p.id);
+  }
+ }
+ return out;
+}
+function v51AutoProjects(grade,cls){
+ const used=new Set();
+ const defs=[
+  {title:"학급세우기 프로젝트",target:15,term:"1학기 초",sem:1,quarter:1,
+   subjects:["창체","국어","도덕","바른 생활","슬기로운 생활","즐거운 생활"],
+   competency:"공동체·자기관리"},
+  {title:"자연 프로젝트 — 우리 주변의 자연과 과학 탐구",target:30,term:"1학기 1분기",sem:1,quarter:1,
+   subjects:["과학","수학","실과","슬기로운 생활","체육","즐거운 생활"],
+   competency:"지식정보처리·창의적 사고"},
+  {title:"인문 프로젝트 — 책과 이야기로 만나는 우리 삶",target:30,term:"1학기 2분기",sem:1,quarter:2,
+   subjects:["국어","사회","도덕","음악","미술","바른 생활","즐거운 생활"],
+   competency:"창의적 사고·협력적 소통"},
+  {title:"인성 프로젝트 — 존중과 배려로 함께 사는 우리",target:30,term:"2학기 1분기(3분기)",sem:2,quarter:1,
+   subjects:["도덕","국어","창체","체육","바른 생활","즐거운 생활"],
+   competency:"공동체·심미적 감성"},
+  {title:"진로 프로젝트 — 나의 강점과 미래 설계",target:30,term:"2학기 2분기(4분기)",sem:2,quarter:2,
+   subjects:["창체","실과","국어","사회","슬기로운 생활","즐거운 생활"],
+   competency:"자기관리·진로탐색"}
+ ];
+ return defs.map((d,i)=>{
+  const items=v51PickProjectItems(cls,d.sem,d.quarter,d.subjects,d.target,used);
+  return {id:i+1,title:d.title,target:d.target,term:d.term,competency:d.competency,
+   ids:items.map(p=>p.id)};
+ });
+}
+
+/* 문서 제작 동안만 기본 문구·프로젝트를 임시 적용하고 끝나면 복원한다 */
+let v51Depth=0;
+function v51WithDocDefaults(grade,fn){
+ if(v51Depth>0)return fn();
+ grade=String(grade||curGradeStr());
+ const gd=S.grades[grade];
+ if(!gd)return fn();
+ const doc=gd.curriculumDoc||(gd.curriculumDoc={});
+ const undo=[];
+ const set=(obj,key,val)=>{
+  undo.push([obj,key,obj[key],Object.prototype.hasOwnProperty.call(obj,key)]);
+  obj[key]=val;
+ };
+ try{
+  /* 실태 분석 */
+  const defAna=v51DefaultAnalysis(grade);
+  const curAna=Array.isArray(doc.analysis)?doc.analysis:[];
+  const mergedAna=defAna.map(d=>{
+   const found=curAna.find(a=>String(a.cat||"").includes(d.cat.replace(/^학생\(|\)$/g,""))||a.cat===d.cat);
+   if(found&&String(found.status||"").trim()&&!V51_SAMPLE_ANALYSIS.includes(String(found.status).trim()))
+    return found;
+   return d;
+  });
+  set(doc,"analysis",mergedAna);
+  /* 학년 교육 목표 */
+  const curGoals=(doc.goals||[]).filter(x=>String(x||"").trim());
+  if(!curGoals.length||curGoals.every(g=>V51_SAMPLE_GOALS.includes(String(g).trim())))
+   set(doc,"goals",v51DefaultGoals(grade));
+  /* 학년 경영 중점(슬로건 + 표) */
+  if(!String(doc.slogan||"").trim()||/행복한\s*\d학년/.test(String(doc.slogan)))
+   set(doc,"slogan",grade+"학년, 함께 배우고 서로 돕는 행복한 교실");
+  const curPri=Array.isArray(doc.priorities)?doc.priorities:[];
+  const priSample=curPri.some(p=>/협력중심 프로젝트학습 활성화|존중과 공감의 회복적 생활교육을 통한 평화로운 교실/.test(String(p.focus||"")));
+  if(!curPri.length||priSample)set(doc,"priorities",v51DefaultPriorities());
+  /* 학년 교육 특색 */
+  if(!String(doc.specialFeature||"").trim()
+   ||String(doc.specialFeature).startsWith("협동 중심의 프로젝트 학습을 통한 소통과 협력의 공동체 가치 내면화"))
+   set(doc,"specialFeature",
+    "협력하는 프로젝트 학습으로 소통과 배려의 공동체 가치를 기름\n공감과 존중의 생활교육으로 건강한 또래 관계를 만듦");
+  /* 학교자율시간 주제(샘플 문구면 말이 되는 문구로) */
+  if(gd.autonomy&&gd.autonomy.enabled){
+   if(String(gd.autonomy.title||"").trim()==="우리 고장 생태·안전 탐구"){
+    set(gd.autonomy,"title","우리 고장 생태와 생활안전 탐구");
+    if(String(gd.autonomy.desc||"").trim()==="지역 생태 조사, 생활안전 지도 제작, 마을 프로젝트")
+     set(gd.autonomy,"desc","지역 생태 조사와 생활안전 지도 만들기, 마을 탐구 프로젝트");
+   }else if(String(gd.autonomy.title||"").trim()==="정보화 사회와 인공지능(데이터·AI)"){
+    set(gd.autonomy,"title","데이터와 인공지능으로 문제 해결하기");
+    if(String(gd.autonomy.desc||"").trim()==="온라인 협업, 슬기로운 데이터 생활, AI 문제해결 프로젝트")
+     set(gd.autonomy,"desc","온라인 협업과 슬기로운 데이터 생활, 인공지능 문제해결 프로젝트");
+   }
+  }
+  /* 프로젝트: 입력이 없을 때만 자동 구성 */
+  if(v51IsSampleProjects(gd)){
+   const cls=classesOfGrade(grade)[0]||curClass();
+   if(cls)set(gd,"projects",v51AutoProjects(grade,cls));
+  }
+ }catch(e){}
+ v51Depth++;
+ const restore=()=>{
+  v51Depth--;
+  undo.reverse().forEach(([o,k,v,had])=>{if(had)o[k]=v;else delete o[k];});
+ };
+ let result;
+ try{result=fn();}catch(e){restore();throw e;}
+ if(result&&typeof result.then==="function")
+  return result.then(v=>{restore();return v;},e=>{restore();throw e;});
+ restore();
+ return result;
+}
+
+/* ---------- 3·4·5) HTML 문서 후처리 ---------- */
+const V51_SAMPLE_DUTY=["교육과정·연구","생활·안전"];
+const V51_SAMPLE_GRADE_DUTY=["학년부장","학년연구"];
+const V51_SAMPLE_CLUB=["연극·창의 동아리","동요·표현 동아리","난타·스포츠·학술 동아리"];
+function v51OrgCellNeedsRed(colIdx,text){
+ const t=String(text||"").trim();
+ if(!t||t==="(입력 필요)")return true;
+ if(colIdx===1&&/샘플/.test(t))return true;
+ if(v51SampleActive()){
+  if(colIdx===4&&V51_SAMPLE_DUTY.includes(t))return true;
+  if(colIdx===5&&V51_SAMPLE_GRADE_DUTY.includes(t))return true;
+  if(colIdx===6&&V51_SAMPLE_CLUB.includes(t))return true;
+ }
+ return false;
+}
+function v51FixCurriculumHtml(html){
+ if(!v51RedOn())return html;
+ let out=String(html||"");
+ /* 3·4) 표지·차례·교육의 방향: 빨간 표시 제거(샘플 경고문은 유지) */
+ const marker='<h3 class="page-break">3. 학년 실태 분석</h3>';
+ const mi=out.indexOf(marker);
+ if(mi>0){
+  let front=out.slice(0,mi), rest=out.slice(mi);
+  let warn="";
+  const wm=front.match(/^<p><b>⚠ 샘플 잔존 경고:<\/b>[\s\S]*?<\/p>/);
+  if(wm){warn=wm[0];front=front.slice(warn.length);}
+  front=front.replace(/<span class="incomplete-red">([\s\S]*?)<\/span>/g,"$1")
+             .replace(/\(입력 필요\)/g,"");
+  out=warn+front+rest;
+ }
+ /* 5) 경영 조직 표: 담임·학교업무·학년업무·동아리활동 미기입이면 빨강 */
+ try{
+  const doc=new DOMParser().parseFromString(out,"text/html");
+  doc.querySelectorAll("table").forEach(tbl=>{
+   const head=tbl.textContent.replace(/\s+/g,"");
+   if(!head.includes("학교업무")||!head.includes("학년업무")||!head.includes("동아리활동"))return;
+   tbl.querySelectorAll("tbody tr").forEach(tr=>{
+    [...tr.children].forEach((td,ci)=>{
+     if(![1,4,5,6].includes(ci))return;
+     if(v51OrgCellNeedsRed(ci,td.textContent))
+      td.innerHTML='<span class="incomplete-red">(입력 필요)</span>';
+    });
+   });
+  });
+  out=doc.body.innerHTML;
+ }catch(e){}
+ return out;
+}
+
+/* ---------- 3·4·5·6) 템플릿 HWPX 후처리 ---------- */
+const v51Kids=(el,name)=>[...el.children].filter(c=>c.localName===name);
+const v51Desc=(el,name)=>[...el.getElementsByTagNameNS("*",name)];
+const v51TcText=tc=>v51Desc(tc,"t").map(t=>t.textContent).join("");
+function v51Serialize(doc){
+ let xml=new XMLSerializer().serializeToString(doc);
+ xml=xml.replace(/^<\?xml[^>]*\?>\s*/,"");
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+xml;
+}
+async function v51FixCurriculumHwpx(blob){
+ if(!v51RedOn())return blob;
+ const zip=await unzipEntries(new Uint8Array(await blob.arrayBuffer()));
+ const enc=new TextEncoder();
+ const entries=[];
+ let redToOrig={},origToRed={};
+ for(const name of zip.names){
+  let data=await zip.read(name);
+  if(name==="Contents/header.xml"&&data){
+   const doc=xmlDoc(data);
+   const cps=v51Desc(doc.documentElement,"charPr");
+   const sig=cp=>{
+    const clone=cp.cloneNode(true);
+    clone.removeAttribute("id");clone.removeAttribute("textColor");
+    return new XMLSerializer().serializeToString(clone);
+   };
+   const bySig={};
+   cps.forEach(cp=>{
+    if(String(cp.getAttribute("textColor")||"").toUpperCase()!==V51_RED)
+     bySig[sig(cp)]=cp.getAttribute("id");
+   });
+   cps.forEach(cp=>{
+    if(String(cp.getAttribute("textColor")||"").toUpperCase()===V51_RED){
+     const orig=bySig[sig(cp)];
+     if(orig!=null){redToOrig[cp.getAttribute("id")]=orig;origToRed[orig]=cp.getAttribute("id");}
+    }
+   });
+  }else if(/^Contents\/section\d+\.xml$/i.test(name)&&data){
+   const doc=xmlDoc(data);
+   if(!doc.getElementsByTagName("parsererror").length){
+    const root=doc.documentElement;
+    /* 3·4) 실태 분석 제목 앞부분(표지·차례·교육의 방향)은 원래 색으로 */
+    const ps=[...root.children];
+    let boundary=ps.findIndex(p=>{
+     const t=v51Desc(p,"t").map(x=>x.textContent).join("").replace(/\s+/g,"");
+     return t==="3.학년실태분석"; /* 차례 줄(쪽번호 붙음)과 구분 */
+    });
+    if(boundary<0)boundary=0;
+    ps.slice(0,boundary).forEach(p=>{
+     v51Desc(p,"t").forEach(t=>{
+      if((t.textContent||"").includes("(입력 필요)")){
+       t.textContent=t.textContent.replace(/\(입력 필요\)/g,"");
+       let anc=t.parentNode;
+       while(anc&&anc.nodeType===1){if(anc.localName==="p"){if(typeof _stripLineseg==="function")_stripLineseg(anc);break;}anc=anc.parentNode;}
+      }
+     });
+     v51Desc(p,"run").forEach(run=>{
+      const cur=run.getAttribute("charPrIDRef");
+      if(cur!=null&&redToOrig[cur])run.setAttribute("charPrIDRef",redToOrig[cur]);
+     });
+    });
+    /* 5) 경영 조직 표 + 6) 자율화 표 경계 이중선 */
+    v51Desc(root,"tbl").forEach(tbl=>{
+     const trs=v51Kids(tbl,"tr");
+     if(!trs.length)return;
+     const head=v51TcText(trs[0]).replace(/\s+/g,"");
+     if(head.includes("학반")&&head.includes("학교업무")&&head.includes("학년업무")){
+      trs.slice(1).forEach(tr=>{
+       v51Kids(tr,"tc").forEach(tc=>{
+        const addr=v51Kids(tc,"cellAddr")[0];
+        const ci=addr?(+addr.getAttribute("colAddr")||0):-1;
+        if(![1,4,5,6].includes(ci))return;
+        if(!v51OrgCellNeedsRed(ci,v51TcText(tc)))return;
+        const ts=v51Desc(tc,"t");
+        if(ts.length){
+         ts[0].textContent="(입력 필요)";
+         for(let i=1;i<ts.length;i++)ts[i].textContent="";
+         let anc=ts[0].parentNode,run=null,p=null;
+         while(anc&&anc.nodeType===1){
+          if(anc.localName==="run"&&!run)run=anc;
+          if(anc.localName==="p"){p=anc;break;}
+          anc=anc.parentNode;
+         }
+         if(run){
+          const cur=run.getAttribute("charPrIDRef");
+          if(cur!=null&&origToRed[cur])run.setAttribute("charPrIDRef",origToRed[cur]);
+         }
+         if(p&&typeof _stripLineseg==="function")_stripLineseg(p);
+        }
+       });
+      });
+     }
+     if(head.includes("우리학교기준시수")){
+      /* 자율시간 행 첫 셀의 위쪽 이중선을 일반 실선 패턴으로 교체 */
+      let solidBf=null;
+      trs.forEach(tr=>{
+       v51Kids(tr,"tc").forEach(tc=>{
+        if(v51TcText(tc).replace(/\s+/g,"")==="창의적체험활동")
+         solidBf=tc.getAttribute("borderFillIDRef");
+       });
+      });
+      trs.forEach(tr=>{
+       v51Kids(tr,"tc").forEach(tc=>{
+        const addr=v51Kids(tc,"cellAddr")[0];
+        const ci=addr?(+addr.getAttribute("colAddr")||0):-1;
+        if(ci===0&&v51TcText(tc).replace(/\s+/g,"")==="자율시간"&&solidBf)
+         tc.setAttribute("borderFillIDRef",solidBf);
+       });
+      });
+     }
+    });
+    data=enc.encode(v51Serialize(doc));
+   }
+  }
+  entries.push({name,data,store:name==="mimetype"||name==="version.xml"});
+ }
+ let out=await buildZipArchive(entries,"application/hwp+zip");
+ if(window.__v45&&typeof window.__v45.sanitizeHwpx==="function")
+  out=await window.__v45.sanitizeHwpx(out,"v51 앞부분·조직표 표시");
+ return out;
+}
+
+/* ---------- 래핑 ---------- */
+const _v51BuildDocHtmlPrev=buildDocHtml;
+buildDocHtml=function(kind,opts={}){
+ const grade=String(opts.grade||curGradeStr());
+ return v51WithDocDefaults(grade,()=>{
+  const html=_v51BuildDocHtmlPrev(kind,opts);
+  return kind==="curriculum"?v51FixCurriculumHtml(html):html;
+ });
+};
+const _v51BuildCurrPrev=window.buildCurriculumHwpxFromTemplate;
+if(typeof _v51BuildCurrPrev==="function"&&!_v51BuildCurrPrev.__v51){
+ const wrapped=async function(grade,...rest){
+  const g=String(grade||curGradeStr());
+  const blob=await v51WithDocDefaults(g,()=>_v51BuildCurrPrev(g,...rest));
+  return v51FixCurriculumHwpx(blob);
+ };
+ wrapped.__v51=true;
+ window.buildCurriculumHwpxFromTemplate=wrapped;
+ buildCurriculumHwpxFromTemplate=wrapped;
+}
+
+window.__v51={withDocDefaults:v51WithDocDefaults,autoProjects:v51AutoProjects,
+ fixHtml:v51FixCurriculumHtml,fixHwpx:v51FixCurriculumHwpx,
+ isSampleProjects:v51IsSampleProjects};
 })();
 
 
