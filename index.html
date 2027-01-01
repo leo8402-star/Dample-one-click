@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dample+ 원클릭 교육과정 v52 (초등 스쿨마스터 통합판)</title>
+<title>Dample+ 원클릭 교육과정 v53 (초등 스쿨마스터 통합판)</title>
 <style>
 :root{
  --bg:#f5f0e6;
@@ -743,7 +743,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const clone=x=>JSON.parse(JSON.stringify(x??null));
 const DAYS=["월","화","수","목","금"];
 const GRADES=["1","2","3","4","5","6"];
-const APP_VERSION="v52";
+const APP_VERSION="v53";
 /* ---------- 용어 한 줄 설명·기준값 출처 (지어내지 않고 탑재 기준만 표기) ---------- */
 const TERM_HELP={
  "확보시수":"수업일수×요일별 교시로 실제 운영 가능한 칸 수입니다. 계획시수(제출 기준)와 다를 수 있습니다.",
@@ -23734,6 +23734,243 @@ if(typeof _v51BuildCurrPrev==="function"&&!_v51BuildCurrPrev.__v51){
 window.__v51={withDocDefaults:v51WithDocDefaults,autoProjects:v51AutoProjects,
  fixHtml:v51FixCurriculumHtml,fixHwpx:v51FixCurriculumHwpx,
  isSampleProjects:v51IsSampleProjects};
+})();
+
+
+
+/* ============================================================
+   Dample+ 원클릭 교육과정 v53 패치 블록
+   1) 앞부분(표지·차례·대구·서부 방향·경운 방향) 빨간 표시·(입력 필요) 0 보장
+      - v51은 '3.학년실태분석' 제목 정확 일치로만 경계를 찾아, 제목 표기가
+        조금만 달라도 경계를 못 찾아 앞부분 정리가 통째로 건너뛰어졌다.
+      - 경계 판정을 강화하고(차례 줄 제외, 방향 제목 뒤 후보 선택),
+        경계를 못 찾아도 교육비전·학습자상 도표 문단은 반드시 정리한다.
+   2) 프로젝트 5개(학급세우기 15 + 인문·자연·진로·인성 각 30) 자동 구성
+      - 연구부장 자료 투입으로 들어온 프로젝트 4개(차시 연결·핵심역량 없음)는
+        '입력 있음'으로 판정돼 자동 구성이 막혀 있었다.
+      - 빈 경우·샘플만 있는 경우·투입 형태(연결·역량 없음)인 경우 5개로
+        구성하고, 투입된 주제명은 영역 프로젝트 제목으로 이어받는다.
+      - 사용자가 직접 추가·구성한 프로젝트(userEntered)는 보존한다.
+   저장 데이터는 건드리지 않는다(문서 제작 동안만 임시 적용 후 복원).
+   ============================================================ */
+(function(){
+if(window.__v53PatchApplied)return;
+window.__v53PatchApplied=true;
+
+const V53_RED="#D40000";
+const v53RedOn=()=>!(typeof window.v50RedEnabled==="function"&&!window.v50RedEnabled());
+const v53Kids=(el,name)=>[...el.children].filter(c=>c.localName===name);
+const v53Desc=(el,name)=>[...el.getElementsByTagNameNS("*",name)];
+const v53Norm=s=>String(s||"").replace(/\s+/g,"");
+const v53PText=p=>v53Desc(p,"t").map(t=>t.textContent).join("");
+function v53Serialize(doc){
+ let xml=new XMLSerializer().serializeToString(doc);
+ xml=xml.replace(/^<\?xml[^>]*\?>\s*/,"");
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>'+xml;
+}
+
+/* ---------- 2) 프로젝트 자동 구성 판정 ---------- */
+const V53_SAMPLE_TITLE=/^(\d학년\s*)?(우리 동네 안전·환경|배움과 성장 융합)\s*프로젝트$/;
+const V53_GENERIC_TITLE=/^(새\s*프로젝트|프로젝트\s*\d*|제목\s*없음|\(입력\s*필요\)|샘플.*)$/;
+const V53_SAMPLE_COMP=["공동체·문제해결","창의적 사고·소통"];
+function v53NeedsAutoProjects(gd){
+ const ps=(gd&&gd.projects)||[];
+ if(!ps.length)return true;
+ if(ps.some(p=>p&&p.userEntered))return false; /* 직접 입력 보존 */
+ const titles=ps.map(p=>String((p&&p.title)||"").trim());
+ if(titles.every(t=>!t||V53_GENERIC_TITLE.test(t)||V53_SAMPLE_TITLE.test(t)))return true;
+ /* 투입 형태: 차시 연결도 핵심역량도 없이 주제명만 들어온 경우 */
+ const intakeShaped=ps.length<=4&&ps.every(p=>
+  !(p.ids&&p.ids.length)&&
+  (!String(p.competency||"").trim()||V53_SAMPLE_COMP.includes(String(p.competency).trim())));
+ if(intakeShaped)return true;
+ return false;
+}
+function v53AutoFive(grade,gd,cls){
+ const auto=window.__v51.autoProjects(grade,cls);
+ /* 투입된 주제 4개(저장 순서 진로·인성·인문·자연)는 영역 제목으로 이어받는다 */
+ const ps=(gd&&gd.projects)||[];
+ const titles=ps.map(p=>String((p&&p.title)||"").trim());
+ if(ps.length===4&&titles.every(t=>t&&!V53_SAMPLE_TITLE.test(t)&&!V53_GENERIC_TITLE.test(t))){
+  const map=[[4,titles[0]],[3,titles[1]],[2,titles[2]],[1,titles[3]]];
+  map.forEach(([i,t])=>{if(auto[i])auto[i].title=t;});
+ }
+ return auto;
+}
+let v53Depth=0;
+function v53WithProjects(grade,fn){
+ if(v53Depth>0)return fn();
+ grade=String(grade||curGradeStr());
+ const gd=S.grades[grade];
+ if(!gd||!v53NeedsAutoProjects(gd))return fn();
+ const cls=classesOfGrade(grade)[0]||curClass();
+ if(!cls)return fn();
+ const prev=gd.projects;
+ gd.projects=v53AutoFive(grade,gd,cls);
+ v53Depth++;
+ const restore=()=>{v53Depth--;gd.projects=prev;};
+ let result;
+ try{result=fn();}catch(e){restore();throw e;}
+ if(result&&typeof result.then==="function")
+  return result.then(v=>{restore();return v;},e=>{restore();throw e;});
+ restore();
+ return result;
+}
+
+/* ---------- 1) 앞부분 정리 (HTML) ---------- */
+function v53FixFrontHtml(html){
+ if(!v53RedOn())return html;
+ let out=String(html||"");
+ const m=out.match(/<h[1-6][^>]*>\s*3\.\s*학년\s*실태\s*분석\s*<\/h[1-6]>/);
+ if(!m)return out;
+ let front=out.slice(0,m.index),rest=out.slice(m.index);
+ let warn="";
+ const wm=front.match(/^<p><b>⚠ 샘플 잔존 경고:<\/b>[\s\S]*?<\/p>/);
+ if(wm){warn=wm[0];front=front.slice(warn.length);}
+ front=front.replace(/<span class="incomplete-red">([\s\S]*?)<\/span>/g,"$1")
+            .replace(/\(입력 필요\)/g,"");
+ return warn+front+rest;
+}
+
+/* ---------- 1) 앞부분 정리 (HWPX) ---------- */
+async function v53FixFrontHwpx(blob){
+ if(!v53RedOn())return blob;
+ const zip=await unzipEntries(new Uint8Array(await blob.arrayBuffer()));
+ const enc=new TextEncoder();
+ const entries=[];
+ let redToOrig={};
+ /* 1차: header에서 빨간 복제 charPr -> 원본 charPr 대응표 */
+ const hdrData=zip.names.includes("Contents/header.xml")?await zip.read("Contents/header.xml"):null;
+ if(hdrData){
+  const doc=xmlDoc(hdrData);
+  const cps=v53Desc(doc.documentElement,"charPr");
+  const sig=cp=>{
+   const clone=cp.cloneNode(true);
+   clone.removeAttribute("id");clone.removeAttribute("textColor");
+   return new XMLSerializer().serializeToString(clone);
+  };
+  const bySig={};
+  cps.forEach(cp=>{
+   if(String(cp.getAttribute("textColor")||"").toUpperCase()!==V53_RED)
+    bySig[sig(cp)]=cp.getAttribute("id");
+  });
+  cps.forEach(cp=>{
+   if(String(cp.getAttribute("textColor")||"").toUpperCase()===V53_RED){
+    const orig=bySig[sig(cp)];
+    if(orig!=null)redToOrig[cp.getAttribute("id")]=orig;
+   }
+  });
+ }
+ const secNames=zip.names.filter(n=>/^Contents\/section\d+\.xml$/i.test(n))
+  .sort((a,b)=>(+a.match(/section(\d+)/i)[1])-(+b.match(/section(\d+)/i)[1]));
+ const secDocs={};
+ for(const name of secNames){
+  const data=await zip.read(name);
+  if(data)secDocs[name]=xmlDoc(data);
+ }
+ /* 경계 찾기: 차례 줄(쪽번호 붙음)을 제외하고, 방향 제목 뒤의 실태 분석 제목 */
+ let boundarySec=null,boundaryIdx=-1;
+ for(const name of secNames){
+  const doc=secDocs[name];
+  if(!doc||doc.getElementsByTagName("parsererror").length)continue;
+  const ps=[...doc.documentElement.children];
+  const texts=ps.map(p=>v53Norm(v53PText(p)));
+  const dirIdx=texts.findIndex(t=>/^(1\.대구·서부교육의방향|2\..*교육의방향)$/.test(t));
+  let idx=-1;
+  for(let i=0;i<ps.length;i++){
+   if(!texts[i].startsWith("3.학년실태분석"))continue;
+   if(dirIdx>=0&&i>dirIdx){idx=i;break;}       /* 본문 제목(차례보다 뒤) */
+   if(texts[i]==="3.학년실태분석"&&idx<0)idx=i; /* 정확 일치 후보 */
+  }
+  if(idx>=0){boundarySec=name;boundaryIdx=idx;break;}
+ }
+ const cleanPara=p=>{
+  v53Desc(p,"t").forEach(t=>{
+   if((t.textContent||"").includes("(입력 필요)")){
+    t.textContent=t.textContent.replace(/\(입력 필요\)/g,"");
+    let anc=t.parentNode;
+    while(anc&&anc.nodeType===1){
+     if(anc.localName==="p"){if(typeof _stripLineseg==="function")_stripLineseg(anc);break;}
+     anc=anc.parentNode;
+    }
+   }
+  });
+  v53Desc(p,"run").forEach(run=>{
+   const cur=run.getAttribute("charPrIDRef");
+   if(cur!=null&&redToOrig[cur])run.setAttribute("charPrIDRef",redToOrig[cur]);
+  });
+ };
+ const changedSecs=new Set();
+ for(const name of secNames){
+  const doc=secDocs[name];
+  if(!doc||doc.getElementsByTagName("parsererror").length)continue;
+  const ps=[...doc.documentElement.children];
+  const isBeforeBoundary=boundarySec&&secNames.indexOf(name)<secNames.indexOf(boundarySec);
+  ps.forEach((p,i)=>{
+   const inFront=isBeforeBoundary||(name===boundarySec&&i<boundaryIdx);
+   const text=v53Norm(v53PText(p));
+   /* 경계를 못 찾아도 경운 방향 도표 문단은 반드시 정리 */
+   const isDiagram=text.includes("교육비전")&&text.includes("학습자상");
+   if(inFront||isDiagram){cleanPara(p);changedSecs.add(name);}
+  });
+ }
+ for(const name of zip.names){
+  let data=await zip.read(name);
+  if(changedSecs.has(name)&&secDocs[name])
+   data=enc.encode(v53Serialize(secDocs[name]));
+  else if(name==="Preview/PrvText.txt"&&data){
+   /* 미리보기 텍스트는 앞부분이라 (입력 필요) 토큰 제거 */
+   const txt=new TextDecoder().decode(data);
+   if(txt.includes("(입력 필요)"))
+    data=enc.encode(txt.replace(/\(입력 필요\)/g,""));
+  }
+  entries.push({name,data,store:name==="mimetype"||name==="version.xml"});
+ }
+ let out=await buildZipArchive(entries,"application/hwp+zip");
+ if(window.__v45&&typeof window.__v45.sanitizeHwpx==="function")
+  out=await window.__v45.sanitizeHwpx(out,"v53 앞부분 표시 제거");
+ return out;
+}
+
+/* ---------- 래핑 ---------- */
+const _v53BuildDocHtmlPrev=buildDocHtml;
+buildDocHtml=function(kind,opts={}){
+ const grade=String(opts.grade||curGradeStr());
+ return v53WithProjects(grade,()=>{
+  const html=_v53BuildDocHtmlPrev(kind,opts);
+  return kind==="curriculum"?v53FixFrontHtml(html):html;
+ });
+};
+const _v53BuildCurrPrev=window.buildCurriculumHwpxFromTemplate;
+if(typeof _v53BuildCurrPrev==="function"&&!_v53BuildCurrPrev.__v53){
+ const wrapped=async function(grade,...rest){
+  const g=String(grade||curGradeStr());
+  const blob=await v53WithProjects(g,()=>_v53BuildCurrPrev(g,...rest));
+  return v53FixFrontHwpx(blob);
+ };
+ wrapped.__v53=true;
+ window.buildCurriculumHwpxFromTemplate=wrapped;
+ buildCurriculumHwpxFromTemplate=wrapped;
+}
+/* 직접 입력 표시: 프로젝트 추가·차시 묶기 후 userEntered 기록 */
+const _v53RenderPrev=render;
+render=function(){
+ _v53RenderPrev();
+ const mark=()=>{
+  try{
+   const gd=curGradeObj();
+   const proj=(gd.projects||[]).find(p=>p.id===curProjectId)||(gd.projects||[])[gd.projects.length-1];
+   if(proj&&!proj.userEntered){proj.userEntered=true;save();}
+  }catch(e){}
+ };
+ const add=document.getElementById("addProjBtn");
+ if(add&&!add.dataset.v53){add.dataset.v53="1";add.addEventListener("click",mark);}
+ const pick=document.getElementById("projAutoPickBtn");
+ if(pick&&!pick.dataset.v53){pick.dataset.v53="1";pick.addEventListener("click",mark);}
+};
+
+window.__v53={needsAutoProjects:v53NeedsAutoProjects,autoFive:v53AutoFive,
+ withProjects:v53WithProjects,fixFrontHtml:v53FixFrontHtml,fixFrontHwpx:v53FixFrontHwpx};
 })();
 
 
